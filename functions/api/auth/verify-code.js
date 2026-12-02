@@ -34,5 +34,6 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await env.DB.prepare('UPDATE login_codes SET used_at = ? WHERE id = ?').bind(nowIso(), row.id).run();
   const token = await createSession(env.DB, person.id);
   await env.DB.prepare('INSERT INTO audit_log (actor_id, action) VALUES (?, ?)').bind(person.id, 'sign-in').run();
+  await env.DB.prepare('UPDATE people SET last_sign_in_at = ? WHERE id = ?').bind(nowIso(), person.id).run();
   return json({ ok: true }, 200, { 'set-cookie': sessionCookie(token) });
 });

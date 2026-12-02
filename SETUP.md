@@ -60,6 +60,7 @@ Each new stage that changes the database comes with a file in `d1-console/`. Run
 | `6-community-questions.sql` | Phase 1b: the first 64 Community questions (replaced by file 8; skip it on a new database) |
 | `7-blueprints.sql` | Exam blueprints: topic pools, difficulty mix, practice/exam use |
 | `9-review-fixes.sql` | Review fixes: "applies up to" level on questions, problem reports |
+| `10-pilot.sql` | Pilot: sign-in times, welcome emails, module feedback, the pilot survey |
 | `8-community-questions.sql` | All Community questions with their topics. Safe to run again whenever questions change |
 
 Check it worked: `SELECT COUNT(*) FROM accreditations;` should be at least 1 (your own); after file 8, `SELECT COUNT(*) FROM questions;` should be 72.
@@ -79,6 +80,7 @@ Cloudflare builds a preview site for every branch. Previews are switched off unt
 
 - **Email delivery:** add a DMARC record at WordPress.com so sign-in codes don't land in junk. A TXT record named `_dmarc` with the value `v=DMARC1; p=none; rua=mailto:you@kvpv.com.au` is a safe start. Resend's free plan has a daily sending limit; check it on Resend's pricing page before a big pre-season sign-in day.
 - **Backups:** D1 keeps a restorable history of the database (Time Travel). Check how far back it goes for your plan in the D1 dashboard. For a copy you hold yourself, `npx wrangler d1 export umpiring --remote --output backup.sql` once a month.
+- **Replies to portal emails:** welcome emails invite people to reply, and the privacy page gives `umpiring@kvpv.com.au` as the contact. Set up email forwarding for that address at WordPress.com (Domains → kvpv.com.au → Email forwarding) to your own inbox.
 - **A second admin:** give a trusted person the admin role (Admin → their page → Roles), so the portal isn't locked to one email address.
 - **Tests:** every pull request runs the tests automatically on GitHub (the Actions tab).
 

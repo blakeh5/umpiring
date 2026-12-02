@@ -10,7 +10,7 @@ export const onRequestGet = handle(async (ctx) => {
   const user = requireUser(ctx);
   const res = await ctx.env.DB.prepare(
     `SELECT m.id, m.title, m.level, m.stream, m.strands, m.main_format, m.game_focus, m.endorsement,
-            m.phase, m.status, m.pd_hours, COALESCE(mp.status, 'not started') AS my_status, mp.completed_at, mp.self_rating
+            m.phase, m.status, m.pd_hours, COALESCE(mp.status, 'not started') AS my_status, mp.completed_at, mp.self_rating, mp.clarity
        FROM modules m LEFT JOIN module_progress mp ON mp.module_id = m.id AND mp.person_id = ?
       ORDER BY m.sort_order`
   ).bind(user.id).all();
@@ -38,12 +38,15 @@ export const onRequestPost = handle(async (ctx) => {
   const rating = Number(b.rating);
   if (!(Number.isInteger(rating) && rating >= 1 && rating <= 4)) throw new HttpError(400, 'Rate how confident you feel, from 1 to 4.');
   const reflection = text(b.reflection, { max: 1000, label: 'Your note' });
+  const clarity = b.clarity == null || b.clarity === '' ? null : Number(b.clarity);
+  if (clarity !== null && !(Number.isInteger(clarity) && clarity >= 1 && clarity <= 4)) throw new HttpError(400, 'Rate how clear the module was, from 1 to 4.');
+  const feedback = text(b.feedback, { max: 2000, label: 'Your feedback' });
   await db.prepare(
-    `INSERT INTO module_progress (person_id, module_id, status, self_rating, completed_at, started_at, reflection)
-     VALUES (?, ?, 'completed', ?, ?, ?, ?)
+    `INSERT INTO module_progress (person_id, module_id, status, self_rating, completed_at, started_at, reflection, clarity, feedback)
+     VALUES (?, ?, 'completed', ?, ?, ?, ?, ?, ?)
      ON CONFLICT(person_id, module_id) DO UPDATE SET status = 'completed', self_rating = excluded.self_rating,
-       completed_at = excluded.completed_at, reflection = excluded.reflection`
-  ).bind(user.id, m.id, rating, now, now, reflection).run();
+       completed_at = excluded.completed_at, reflection = excluded.reflection, clarity = excluded.clarity, feedback = excluded.feedback`
+  ).bind(user.id, m.id, rating, now, now, reflection, clarity, feedback).run();
 
   // Training hours: once per window, and only once someone is accredited (the accreditation course itself is free).
   let hours = 0;

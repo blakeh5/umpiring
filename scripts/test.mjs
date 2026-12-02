@@ -471,6 +471,58 @@ await test('nobody can answer or read someone else\'s attempt', async () => {
   assert.equal((await call('/api/exam', { method: 'POST', cookie: umpire, body: { action: 'answer', attemptId: mine, position: 1, choice: 0 } })).status, 404);
 });
 
+/* ---------- pilot readiness ---------- */
+
+await test('admins add people in bulk; bad rows are reported, good rows added and welcomed', async () => {
+  const r = await call('/api/admin/person', { method: 'POST', cookie: admin, body: { welcome: true, bulk: [
+    { first_name: 'Pia', last_name: 'Pilot', email: 'pia.pilot@example.com', club: 'Northside' },
+    { first_name: 'Dup', last_name: 'Licate', email: 'alex.sample@example.com' },
+    { first_name: 'No', last_name: 'Email', email: 'nope' },
+  ] } });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.data.results.map((x) => x.ok), [true, false, false]);
+  assert.match(r.data.results[1].error, /already used/);
+  assert.equal(r.data.results[0].welcomed, true);
+  const mail = (env.OUTBOX || []).find((m) => m.to === 'pia.pilot@example.com');
+  assert.match(mail.subject, /Welcome/);
+  assert.match(mail.text, /6-digit code/);
+});
+
+await test('module feedback and the end-of-pilot survey', async () => {
+  const pia = await signIn('pia.pilot@example.com');
+  const bad = await call('/api/modules', { method: 'POST', cookie: pia, body: { moduleId: 'C-01', action: 'complete', rating: 3, clarity: 9 } });
+  assert.equal(bad.status, 400);
+  const ok = await call('/api/modules', { method: 'POST', cookie: pia, body: { moduleId: 'C-01', action: 'complete', rating: 3, clarity: 2, feedback: 'The ground check animation went too fast.' } });
+  assert.equal(ok.status, 200);
+  let sv = await call('/api/survey', { cookie: pia });
+  assert.equal(sv.data.open, false);
+  assert.equal((await call('/api/survey', { method: 'POST', cookie: pia, body: { answers: {} } })).status, 400);
+  await call('/api/admin/pilot', { method: 'POST', cookie: admin, body: { surveyOpen: true } });
+  const answers = { overall: 4, animations: 3, check: 4, ready: 3, recommend: 5, best: 'Animations', change: 'More clips' };
+  assert.equal((await call('/api/survey', { method: 'POST', cookie: pia, body: { answers: { ...answers, overall: 9 } } })).status, 400);
+  assert.equal((await call('/api/survey', { method: 'POST', cookie: pia, body: { answers } })).status, 200);
+  assert.equal((await call('/api/survey', { method: 'POST', cookie: pia, body: { answers } })).status, 409, 'once only');
+  const pilot = await call('/api/admin/pilot', { cookie: admin });
+  assert.equal(pilot.data.survey.responses.length, 1);
+  assert.ok(pilot.data.progress.some((x) => x.feedback && x.clarity === 2));
+  assert.ok(pilot.data.attempts.length >= 2);
+  assert.ok(pilot.data.missed.length > 0);
+  assert.ok(pilot.data.people.find((x) => x.first_name === 'Pia').last_sign_in_at, 'sign-in time recorded');
+  assert.equal((await call('/api/admin/pilot', { cookie: umpire })).status, 403);
+});
+
+await test('deleting a person removes them and everything about them', async () => {
+  const nova = (await env.DB.prepare('SELECT id FROM people WHERE email = ?').bind(newbieEmail).first()).id;
+  assert.equal((await call('/api/admin/person', { method: 'POST', cookie: admin, body: { personId: nova, action: 'delete' } })).status, 200);
+  for (const t of ['attempts', 'certificates', 'module_progress', 'accreditations', 'sessions']) {
+    const n = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE person_id = ?`).bind(nova).first()).n;
+    assert.equal(n, 0, `${t} cleared`);
+  }
+  assert.equal((await call(`/api/verify?code=${certCode}`)).data.found, false);
+  const self = (await call('/api/me', { cookie: admin })).data.person.id;
+  assert.equal((await call('/api/admin/person', { method: 'POST', cookie: admin, body: { personId: self, action: 'delete' } })).status, 400);
+});
+
 await test('signing out ends the session', async () => {
   const c = await signIn('jamie.basely@example.com');
   await call('/api/auth/sign-out', { method: 'POST', cookie: c });

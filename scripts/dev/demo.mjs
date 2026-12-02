@@ -33,5 +33,22 @@ export async function seedDemo(DB) {
   await run("UPDATE modules SET status = 'Live' WHERE id IN ('C-01','C-02','C-03','C-04')");
   await run("INSERT INTO module_progress (person_id, module_id, status, self_rating, completed_at) SELECT id, 'C-01', 'completed', 3, '2027-07-02' FROM people WHERE registration_id = 'SA-10200'");
   await run("INSERT INTO certificates (id, person_id, kind, level, title, issued_at, expires_on) SELECT 'DEMQA-CERTS', id, 'accreditation', 'Community', 'Community Umpire', '2027-07-03T01:00:00Z', '2029-06-30' FROM people WHERE registration_id = 'SA-10200'");
+  // Pilot activity: sign-ins, module feedback, check attempts and a survey answer.
+  const qids = (await DB.prepare("SELECT id FROM questions WHERE module_id IN ('C-01','C-03') ORDER BY id LIMIT 8").all()).results.map((r) => r.id);
+  for (const [i, id] of ids.slice(0, 14).entries()) {
+    if (i < 11) await run("UPDATE people SET last_sign_in_at = '2027-08-1' || ? || 'T09:00:00Z' WHERE id = ?", String(i % 9), id);
+    for (const [k, m] of ['C-01', 'C-02', 'C-03', 'C-04', 'C-SA'].entries()) {
+      if (k > (i % 6)) break;
+      await run("INSERT OR IGNORE INTO module_progress (person_id, module_id, status, self_rating, clarity, feedback, completed_at) VALUES (?, ?, 'completed', ?, ?, ?, '2027-08-10')",
+        id, m, 2 + ((i + k) % 3), m === 'C-04' ? 2 + (i % 2) : 3 + ((i + k) % 2), m === 'C-04' && i % 2 ? 'The base umpire animation could show where the plate umpire goes too.' : null);
+    }
+    if (i % 6 === 5 || i % 6 === 4) {
+      const aid = 'demo-attempt-' + i;
+      await run("INSERT INTO attempts (id, person_id, exam_id, started_at, submitted_at, score, passed) VALUES (?, ?, 'community-check', '2027-08-12T10:00:00Z', '2027-08-12T10:20:00Z', ?, ?)", aid, id, [0.73, 0.87, 0.93, 0.8][i % 4], [0, 1, 1, 1][i % 4]);
+      for (const [n, q] of qids.entries()) await run("INSERT INTO attempt_items (attempt_id, position, question_id, version, option_order_json, answer_given_json, correct) VALUES (?, ?, ?, 1, '[0,1,2,3]', '0', ?)", aid, n + 1, q, (n + i) % 3 ? 1 : 0);
+    }
+  }
+  await run("INSERT INTO app_settings (key, value) VALUES ('survey_open', '1')");
+  await run("INSERT INTO survey_responses (person_id, survey, answers_json) VALUES (?, 'pilot-2027', ?)", ids[4], JSON.stringify({ overall: 4, animations: 4, check: 3, ready: 3, recommend: 5, best: 'The animations of where to stand.', change: 'More on the plate meeting.' }));
   await run("INSERT INTO rules_updates (training_year, title, published_at) VALUES (2027, '2027 rule changes', '2027-07-01')");
 }
