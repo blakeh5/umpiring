@@ -6,7 +6,7 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "umpiring"
-database_id = "PASTE-THE-DATABASE-ID-HERE"   # from: npx wrangler d1 create umpiring
+database_id = "cc5879fd-9eb2-4686-a727-e622b8d8b7ad"
 migrations_dir = "migrations"
 
 [vars]
