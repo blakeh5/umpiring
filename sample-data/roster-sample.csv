@@ -1,0 +1,41 @@
+registration_id,first_name,last_name,email,mobile,club,state,level,accredited_on,expires_on,under_18,wwcc_expires,roles
+SA-10200,Sam,Example,sam.example@example.com,,Northside Baseball Club,SA,Community,2021-01-01,2024-01-01,yes,,
+SA-10237,Alex,Sample,alex.sample@example.com,0400 000 001,Southern Coast Baseball Club,SA,Community,2022-04-08,2025-04-08,no,2028-06-12,
+SA-10274,Jordan,Placeholder,jordan.placeholder@example.com,0400 000 002,Eastern Hills Baseball Club,SA,Community,2023-07-15,2026-07-15,no,2029-11-23,
+SA-10311,Casey,Testwood,casey.testwood@example.com,,Western Plains Baseball Club,SA,Community,2024-10-22,2027-10-22,no,2030-04-07,
+SA-10348,Riley,Fieldman,riley.fieldman@example.com,0400 000 004,Riverside Baseball Club,SA,Community,2025-01-02,2028-01-02,yes,,
+SA-10385,Taylor,Diamond,taylor.diamond@example.com,0400 000 005,Harbour Baseball Club,SA,Community,2021-04-09,2024-04-09,no,2028-02-02,
+SA-10422,Morgan,Plateau,morgan.plateau@example.com,,Valley Baseball Club,SA,Community,2022-07-16,2025-07-16,no,2029-07-13,
+SA-10459,Jamie,Basely,jamie.basely@example.com,0400 000 007,Central Baseball Club,SA,Community,2023-10-23,2026-10-23,no,2030-12-24,
+SA-10496,Charlie,Strikes,charlie.strikes@example.com,0400 000 008,Northside Baseball Club,SA,Community,2024-01-03,2027-01-03,yes,,
+SA-10533,Drew,Foulkes,drew.foulkes@example.com,,Southern Coast Baseball Club,SA,Community,2025-04-10,2028-04-10,no,2028-10-19,
+SA-10570,Harper,Innings,harper.innings@example.com,0400 000 010,Eastern Hills Baseball Club,SA,Community,2021-07-17,2024-07-17,no,2029-03-03,
+SA-10607,Quinn,Bunter,quinn.bunter@example.com,0400 000 011,Western Plains Baseball Club,SA,Community,2022-10-24,2025-10-24,no,2030-08-14,
+SA-10644,Reese,Catcher,reese.catcher@example.com,,Riverside Baseball Club,SA,Community,2023-01-04,2026-01-04,yes,,
+SA-10681,Rowan,Pitchley,rowan.pitchley@example.com,0400 000 013,Harbour Baseball Club,SA,Community,2024-04-11,2027-04-11,no,2028-06-09,
+SA-10718,Skye,Homer,skye.homer@example.com,0400 000 014,Valley Baseball Club,SA,Community,2025-07-18,2028-07-18,no,2029-11-20,
+SA-10755,Logan,Dugout,logan.dugout@example.com,,Central Baseball Club,SA,Community,2021-10-25,2024-10-25,no,2030-04-04,
+SA-10792,Avery,Glover,avery.glover@example.com,0400 000 016,Northside Baseball Club,SA,Community,2022-01-05,2025-01-05,yes,,
+SA-10829,Billie,Batson,billie.batson@example.com,0400 000 017,Southern Coast Baseball Club,SA,Community,2023-04-12,2026-04-12,no,2028-02-26,
+SA-10866,Darcy,Mounds,darcy.mounds@example.com,,Eastern Hills Baseball Club,SA,Community,2024-07-19,2027-07-19,no,2029-07-10,
+SA-10903,Eden,Runner,eden.runner@example.com,0400 000 019,Western Plains Baseball Club,SA,Community,2025-10-26,2028-10-26,no,2030-12-21,
+SA-10940,Frankie,Slider,frankie.slider@example.com,0400 000 020,Riverside Baseball Club,SA,Community,2021-01-06,2024-01-06,yes,,
+SA-10977,Hayden,Chalker,hayden.chalker@example.com,,Harbour Baseball Club,SA,Community,2022-04-13,2025-04-13,no,2028-10-16,
+SA-11014,Indi,Umpleby,indi.umpleby@example.com,0400 000 022,Valley Baseball Club,SA,Association,2023-07-20,2025-07-20,no,2029-03-27,
+SA-11051,Jesse,Tagg,jesse.tagg@example.com,0400 000 023,Central Baseball Club,SA,Association,2024-10-27,2026-10-27,no,2030-08-11,
+SA-11088,Kit,Fairlie,kit.fairlie@example.com,,Northside Baseball Club,SA,Association,2025-01-07,2027-01-07,no,2027-01-22,mentor
+SA-11125,Lane,Leadoff,lane.leadoff@example.com,0400 000 025,Southern Coast Baseball Club,SA,Association,2021-04-14,2023-04-14,no,2028-06-06,assessor
+SA-11162,Marley,Bullpen,marley.bullpen@example.com,0400 000 026,Eastern Hills Baseball Club,SA,Association,2022-07-21,2024-07-21,no,2029-11-17,
+SA-11199,Noah,Rosin,noah.rosin@example.com,,Western Plains Baseball Club,SA,Association,2023-10-01,2025-10-01,no,2030-04-01,mentor
+SA-11236,Oakley,Seamer,oakley.seamer@example.com,0400 000 028,Riverside Baseball Club,SA,Association,2024-01-08,2026-01-08,no,2027-09-12,
+SA-11273,Parker,Clutch,parker.clutch@example.com,0400 000 029,Harbour Baseball Club,SA,Association,2025-04-15,2027-04-15,no,2028-02-23,
+SA-11310,Remy,Walker,remy.walker@example.com,,Valley Baseball Club,SA,Association,2021-07-22,2023-07-22,no,2029-07-07,mentor;assessor
+SA-11347,Sasha,Steel,sasha.steel@example.com,0400 000 031,Central Baseball Club,SA,Association,2022-10-02,2024-10-02,no,2030-12-18,
+SA-11384,Tate,Infield,tate.infield@example.com,0400 000 032,Northside Baseball Club,SA,Association,2023-01-09,2025-01-09,no,2027-05-02,
+SA-11421,Wren,Outfield,wren.outfield@example.com,,Southern Coast Baseball Club,SA,State,2024-04-16,2027-04-16,no,2028-10-13,instructor
+SA-11458,Zac,Grounds,zac.grounds@example.com,0400 000 034,Eastern Hills Baseball Club,SA,State,2025-07-23,2028-07-23,no,2029-03-24,assessor
+SA-11495,Mia,Corner,mia.corner@example.com,0400 000 035,Western Plains Baseball Club,SA,State,2021-10-03,2024-10-03,no,2030-08-08,
+SA-11532,Leo,Backstop,leo.backstop@example.com,,Riverside Baseball Club,SA,State,2022-01-10,2025-01-10,no,2027-01-19,assessor;instructor
+SA-11569,Ivy,Lineup,ivy.lineup@example.com,0400 000 037,Harbour Baseball Club,SA,State,2023-04-17,2026-04-17,no,2028-06-03,
+SA-11606,Max,Rally,max.rally@example.com,0400 000 038,Valley Baseball Club,SA,None,,,yes,,
+SA-11643,Ella,Scorer,ella.scorer@example.com,,Central Baseball Club,SA,None,,,no,2030-04-25,

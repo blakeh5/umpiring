@@ -1,0 +1,54 @@
+# Putting the portal live at umpiring.kvpv.com.au
+
+About 30 minutes, all in a web browser. Nothing needs installing, and kvpv.com.au's DNS stays at WordPress.com.
+
+## 1. Put the code on GitHub
+
+1. Create a new **private** repository called `umpiring` on GitHub.
+2. Upload the contents of this folder to it (or attach the repo to a Claude session and Claude will push it).
+
+## 2. Create the database
+
+1. In the Cloudflare dashboard, go to **Storage & Databases → D1** and create a database called `umpiring`.
+2. Open its **Console** tab and paste in, one at a time:
+   1. everything in `migrations/0001_init.sql`
+   2. everything in `migrations/0002_seed.sql`
+3. Edit `scripts/first-admin.sql` with your registration number, name and email, and paste that in too.
+
+## 3. Create the Pages project
+
+1. Go to **Workers & Pages → Create → Pages → Connect to Git** and choose the `umpiring` repository.
+2. Build settings: framework preset **None**, build command left empty, build output directory **`public`**.
+3. Deploy. You'll get an address like `umpiring.pages.dev`.
+4. In the project's **Settings → Bindings**, add a **D1 database** binding named `DB` pointing at `umpiring`.
+5. In **Settings → Variables and secrets**, add:
+   - `MAIL_FROM`: `Umpire Education <umpiring@kvpv.com.au>`
+   - `DEV_MODE`: `0`
+   - `CODE_PEPPER` (type: secret): any long random string
+   - `RESEND_API_KEY` (type: secret): from step 4
+6. Redeploy so the settings take effect.
+
+## 4. Set up sign-in emails
+
+1. Create a free account at resend.com.
+2. Add the domain `kvpv.com.au`. Resend shows a few DNS records (TXT and MX).
+3. Add those records in **WordPress.com → Domains → kvpv.com.au → DNS records**. They don't affect your website or existing email.
+4. Once Resend says the domain is verified, create an API key and put it in `RESEND_API_KEY`.
+
+## 5. Point umpiring.kvpv.com.au at it
+
+1. In the Pages project, go to **Custom domains → Set up a custom domain** and enter `umpiring.kvpv.com.au`.
+2. Cloudflare asks for a CNAME record. In WordPress.com DNS, add: type **CNAME**, name **`umpiring`**, value **`umpiring.pages.dev`**.
+3. It goes live once the certificate is issued, usually within minutes.
+
+## 6. First sign-in
+
+1. Go to umpiring.kvpv.com.au and sign in with the email from `first-admin.sql`.
+2. Open **Admin**, choose the roster CSV, press **Check the file**, then **Import**.
+
+## Trying it locally first
+
+With Node 22 or newer: `node --no-warnings scripts/dev/server.mjs`, then open http://localhost:8788.
+It uses made-up people from `sample-data/roster-sample.csv`. Sign in as `sam.example@example.com` (an admin); the code shows on screen.
+
+Tests: `node --no-warnings scripts/test.mjs`.

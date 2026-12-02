@@ -1,0 +1,18 @@
+# Cloudflare Pages project for umpiring.kvpv.com.au
+name = "umpiring"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "umpiring"
+database_id = "PASTE-THE-DATABASE-ID-HERE"   # from: npx wrangler d1 create umpiring
+migrations_dir = "migrations"
+
+[vars]
+MAIL_FROM = "Umpire Education <umpiring@kvpv.com.au>"
+DEV_MODE = "0"
+
+# Secrets (set in the Cloudflare dashboard or with `npx wrangler pages secret put NAME`):
+#   RESEND_API_KEY  - from resend.com, for sign-in emails
+#   CODE_PEPPER     - any long random string; keeps stored code hashes useless if the database leaks
