@@ -1,0 +1,45 @@
+{
+  "id": "C-01",
+  "title": "Staying safe",
+  "can": "Keep players, spectators and yourself safe before and during a game.",
+  "minutes": 20,
+  "gameFocus": "Do a ground safety check before every game",
+  "outcomes": [
+    "Explain your duty of care to players (Know)",
+    "Check a ground for hazards before a game (Apply)",
+    "Stop play safely for weather, injury or unsafe equipment (Apply)"
+  ],
+  "sources": ["Official Baseball Rules 2026: General instructions to umpires; Rule 5.12", "Community Umpire Accreditation Handbook (Baseball SA)"],
+  "pages": [
+    { "heading": "You run the game",
+      "body": ["Players, coaches and parents want someone to take charge of the game. That's you. Your job is to keep the game safe, apply the rules the same way for both teams, and keep it moving.", "You're not there to coach, keep score or pick a side. Make every call as you see it and forget which team is which."],
+      "check": "Q-C010" },
+    { "heading": "Safety comes first, every time",
+      "body": ["You have a duty of care: you take reasonable steps to protect everyone from dangers you can see coming. That means enforcing the safety rules, warning players, and stopping play when something is unsafe.", "The younger the players, the more responsibility you carry. Juniors are less able to spot danger, so watch equipment, weather and injuries closely."],
+      "tip": "If you're not sure whether something is safe, treat it as unsafe until it's fixed." },
+    { "heading": "Walk the ground before every game",
+      "body": ["Arrive early and walk the field. Look for holes, sprinkler heads, loose bases, broken fences, and bats or gear left on the field. Check the backstop and the dugouts too.", "If you find a hazard, ask the home team to fix or cover it. The game doesn't start until the ground is safe."],
+      "anim": {
+        "title": "A ground check route", "view": "full", "duration": 14,
+        "description": "The umpire walks from home plate up the first-base line to the outfield fence, across the outfield, down the third-base line and back to home plate, checking each area.",
+        "actors": [
+          { "id": "PU", "role": "umpire", "path": [[0, 0, -18], [2.5, 63, 50], [5, 200, 200], [8, -200, 200], [11, -63, 50], [13.5, 0, -18]] }
+        ],
+        "captions": [[0, "Start at the backstop: no gaps or loose netting"], [2, "Bases fixed down; no holes on the base paths"], [4.5, "Outfield: holes, sprinklers, the fence"], [8, "Gates closed; nothing left on the field"], [11, "Dugouts: bats and helmets out of the way"]]
+      },
+      "check": "Q-C002" },
+    { "heading": "Gear that keeps you safe",
+      "body": ["Behind the catcher you're in the path of foul tips and wild pitches. Wear a mask, chest protector and shin guards, plus a protective cup.", "Working alone from behind the mound, you won't need the full gear, but wear a cap and sunscreen, and stay alert to batted balls.", "Players' gear matters too. A cracked bat or a broken helmet comes out of the game before the next pitch."],
+      "check": "Q-C008" },
+    { "heading": "Weather can stop the game",
+      "body": ["You can call time when weather makes play unsafe (Rule 5.12(b)(1) in the Official Baseball Rules 2026). Lightning means everyone off the field straight away. Don't wait for the end of the inning.", "On hot days, watch for heat illness: dizziness, confusion, no sweating. Get the person into shade, cool them down, and call an ambulance if they're confused or vomiting."],
+      "tip": "Local rules may set heat limits and who decides when a ground is fit. See your state endorsement.",
+      "check": "Q-C003" },
+    { "heading": "Injuries: finish the play first",
+      "body": ["You don't call time while a play is still going (5.12(b)(8)). If a player is hurt but it isn't serious, let the play finish, then call time and get them help.", "If waiting would put the player at real risk, safety comes first: stop the game.", "Once you've called time, the ball stays dead until the pitcher is on the pitcher's plate with the ball and you call \"play\"."],
+      "check": "Q-C006" },
+    { "heading": "Stay calm and stay fair",
+      "body": ["You'll make mistakes. Never try to even up a missed call by getting the next one wrong the other way. Call each play as you see it.", "Keep your temper, be polite, and be firm. Players respect an umpire who is calm and consistent."],
+      "check": "Q-C009" }
+  ]
+}

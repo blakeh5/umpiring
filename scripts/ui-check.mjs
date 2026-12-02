@@ -30,7 +30,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     await page.waitForSelector('.welcome');
     session = await ctx.storageState();
     }
-    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'settings']) {
+    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'admin/content', 'learn/C-01', 'exam/community-check', 'certificate/DEMQA-CERTS', 'verify/DEMQA-CERTS', 'settings']) {
       await page.goto(`${BASE}/#/${tab}`);
       await page.waitForTimeout(450);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -51,6 +51,37 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
       if (after !== before + 1) problems.push(`attendance add: count went ${before} -> ${after}`);
       const focused = await page.evaluate(() => document.activeElement && document.activeElement.id);
       if (focused !== 'find') problems.push('attendance add: search box lost focus');
+    }
+    // A lesson: step to the animation page, play it, answer the quick check.
+    if (scheme === 'light') {
+      await page.goto(`${BASE}/#/learn/C-03`);
+      await page.evaluate(() => localStorage.setItem('ue.page.C-03', '5'));
+      await page.goto(`${BASE}/#/learn/C-01`); await page.goto(`${BASE}/#/learn/C-03`);
+      await page.waitForSelector('.anim .pbtn');
+      await page.click('.anim .pbtn');
+      await page.waitForTimeout(2600);
+      await page.screenshot({ path: `${OUT}/${w}-lesson-anim.png`, fullPage: true });
+      await page.waitForSelector('#qc .opt');
+      await page.click('#qc .opt');
+      await page.waitForSelector('#qc .fbox');
+      await page.evaluate(() => localStorage.setItem('ue.page.C-02', '2'));
+      await page.goto(`${BASE}/#/learn/C-02`);
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${OUT}/${w}-lesson-figure.png`, fullPage: true });
+      // Admin preview of the check: answer every question and submit.
+      await page.goto(`${BASE}/#/exam/community-check`);
+      await page.waitForSelector('#go');
+      await page.click('#go');
+      for (let i = 0; i < 15; i++) {
+        await page.waitForSelector('#q .opt:not(:disabled)');
+        await page.click('#q .opt');
+        await page.waitForSelector('#q .fbox');
+        if (i < 14) await page.click('#next');
+      }
+      await page.screenshot({ path: `${OUT}/${w}-exam-question.png`, fullPage: true });
+      await page.click('#submit');
+      await page.waitForSelector('.ring');
+      await page.screenshot({ path: `${OUT}/${w}-exam-result.png`, fullPage: true });
     }
     // Sticky bar: after scrolling, the logo moves into the bar.
     await page.goto(`${BASE}/#/learn`);

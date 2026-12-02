@@ -1,0 +1,397 @@
+{
+ "id": "C-03",
+ "title": "The basic calls: strike zone, fair or foul, safe or out, catch",
+ "can": "Make the four calls you'll make most often, the way the rule book defines them.",
+ "minutes": 35,
+ "gameFocus": "See the whole play, then call",
+ "outcomes": [
+  "Call strikes from the rule-book strike zone (Apply)",
+  "Rule fair or foul from where the ball is when it matters (Apply)",
+  "Rule safe or out on force plays and tags (Apply)",
+  "Rule whether a fly ball is caught (Apply)"
+ ],
+ "sources": [
+  "Official Baseball Rules 2026: Definitions (catch, fair ball, foul ball, foul tip, strike, strike zone, tag); Rules 5.05(b)(2), 5.09(a)(1), 5.09(b)(6)",
+  "Community Umpire Accreditation Handbook (Baseball SA): Common misbeliefs"
+ ],
+ "pages": [
+  {
+   "heading": "The zone is over the plate",
+   "body": [
+    "The strike zone is the space over home plate. Its top is halfway between the top of the batter's shoulders and the top of their pants. Its bottom is the hollow just below the kneecap (Definitions, \"strike zone\", Official Baseball Rules 2026).",
+    "It's a box, not a flat window: a pitch that passes through any part of it is in."
+   ],
+   "figure": "zone",
+   "check": "Q-C021"
+  },
+  {
+   "heading": "Any part of the ball counts",
+   "body": [
+    "If any part of the ball passes through any part of the zone and the batter doesn't swing, it's a strike. Half a ball over the edge of the plate is a strike.",
+    "Set the zone from the stance the batter takes as they get ready to swing, not from an exaggerated crouch."
+   ],
+   "check": "Q-C023"
+  },
+  {
+   "heading": "A bounced pitch is a ball",
+   "body": [
+    "A pitch that touches the ground before reaching the plate can't be a called strike, even if it bounces through the zone.",
+    "The batter can still swing at it. A swing and a miss is a strike."
+   ],
+   "check": "Q-C025"
+  },
+  {
+   "heading": "Myth: the hands are the bat",
+   "body": [
+    "Myth: a pitch that hits the batter's hands is a foul ball.",
+    "What the rule says: the hands are part of the batter. A pitch that hits a batter who isn't swinging is a hit by pitch: dead ball, batter to first (Rule 5.05(b)(2)). If the batter swings and is hit, it's a strike and the ball is dead."
+   ],
+   "check": "Q-C027"
+  },
+  {
+   "heading": "The runner must beat the ball",
+   "body": [
+    "Myth: a tie goes to the runner.",
+    "What the rule says: on a force play the runner must reach the base before the fielder with the ball touches it (Rule 5.09(b)(6)). If they don't beat the ball, they're out."
+   ],
+   "anim": {
+    "title": "Force play at first: a tie",
+    "view": "infield",
+    "duration": 5.5,
+    "description": "The batter hits a ground ball to the shortstop. The shortstop throws to first. The ball reaches the first baseman's glove at the same moment the batter-runner's foot touches first base. The call is out.",
+    "actors": [
+     {
+      "id": "F6",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        -38,
+        118
+       ],
+       [
+        1.2,
+        -32,
+        108
+       ]
+      ]
+     },
+     {
+      "id": "F3",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        72,
+        80
+       ],
+       [
+        1.4,
+        66,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "F1",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        60.5
+       ]
+      ]
+     },
+     {
+      "id": "F2",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        -3
+       ]
+      ]
+     },
+     {
+      "id": "BR",
+      "role": "runner",
+      "path": [
+       [
+        0,
+        -3,
+        0
+       ],
+       [
+        0.4,
+        2,
+        3
+       ],
+       [
+        4.3,
+        62,
+        62
+       ],
+       [
+        5.5,
+        74,
+        74
+       ]
+      ]
+     },
+     {
+      "id": "PU",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        0,
+        -19
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "role": "ball",
+      "path": [
+       [
+        0,
+        0,
+        4
+       ],
+       [
+        1.2,
+        -32,
+        108
+       ],
+       [
+        2.6,
+        -31,
+        107
+       ],
+       [
+        4.3,
+        65,
+        64
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     [
+      4.3,
+      "Ball and foot arrive together"
+     ]
+    ],
+    "captions": [
+     [
+      0,
+      "Ground ball to F6"
+     ],
+     [
+      2.6,
+      "F6 throws to F3 at 1B"
+     ],
+     [
+      4.3,
+      "Same moment: BR didn't beat the ball. Out."
+     ]
+    ]
+   },
+   "check": "Q-C029"
+  },
+  {
+   "heading": "Before 1B: where it stops",
+   "body": [
+    "Before the ball passes 1B or 3B, fair or foul depends on where it settles or is first touched. A ball that bounces fair, then rolls into foul territory and stops there, is foul.",
+    "The lines and the bases are fair territory."
+   ],
+   "anim": {
+    "title": "Bounces fair, stops foul",
+    "view": "infield",
+    "duration": 4,
+    "description": "A slow ground ball bounces in fair territory halfway to first base, then spins across the line and stops in foul territory before reaching first. The call is foul.",
+    "actors": [
+     {
+      "id": "PU",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        0,
+        -19
+       ],
+       [
+        1.5,
+        10,
+        -14
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "role": "ball",
+      "path": [
+       [
+        0,
+        0,
+        3
+       ],
+       [
+        1.6,
+        28,
+        38
+       ],
+       [
+        3.2,
+        44,
+        39
+       ],
+       [
+        4,
+        46,
+        39
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     [
+      3.2,
+      "Settles in foul territory"
+     ]
+    ],
+    "captions": [
+     [
+      0,
+      "Bounces fair halfway to 1B"
+     ],
+     [
+      1.8,
+      "Spins across the line"
+     ],
+     [
+      3.2,
+      "Stops in foul territory before 1B: foul"
+     ]
+    ]
+   },
+   "check": "Q-C032"
+  },
+  {
+   "heading": "Past 1B: where it passes",
+   "body": [
+    "Once the ball reaches 1B or 3B, what counts is where it is as it passes the base. Over fair territory at the base means fair, even if it rolls foul afterwards.",
+    "A ball that touches a base is fair. A fly ball that first lands fair beyond 1B or 3B is fair."
+   ],
+   "anim": {
+    "title": "Fair as it passes the base",
+    "view": "infield",
+    "duration": 4,
+    "description": "A ground ball travels over fair territory as it passes first base, then curves into foul territory in the outfield. The call is fair.",
+    "actors": [
+     {
+      "id": "PU",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        0,
+        -19
+       ],
+       [
+        1.5,
+        10,
+        -14
+       ]
+      ]
+     },
+     {
+      "id": "F3",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        72,
+        82
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "role": "ball",
+      "path": [
+       [
+        0,
+        0,
+        3
+       ],
+       [
+        1.5,
+        55,
+        62
+       ],
+       [
+        2.2,
+        62,
+        70
+       ],
+       [
+        4,
+        108,
+        100
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     [
+      2.2,
+      "Over fair territory at 1B"
+     ]
+    ],
+    "captions": [
+     [
+      0,
+      "Hard ground ball down the line"
+     ],
+     [
+      2.2,
+      "Over fair territory as it passes 1B: fair"
+     ],
+     [
+      3.2,
+      "Rolling foul now doesn't change it"
+     ]
+    ]
+   },
+   "check": "Q-C033"
+  },
+  {
+   "heading": "A catch needs control",
+   "body": [
+    "A catch is secure possession of the ball, and the fielder's release must be voluntary and intentional (Definitions, \"catch\"). There's no count of seconds or steps.",
+    "If the fielder drops it because they fall or crash into a fence straight after, it's no catch. If they drop it while taking it out of the glove to throw, it's a catch."
+   ],
+   "tip": "After every catch or tag, look for the ball before you signal.",
+   "check": "Q-C031"
+  },
+  {
+   "heading": "Tags: the ball must stay in",
+   "body": [
+    "A tag is touching the runner, or the base, with the ball held securely in the hand or glove. If the ball falls out as the tag is made, or straight after, there's no tag.",
+    "On force plays at 1B, watch the base for the runner's foot and listen for the ball hitting the glove."
+   ],
+   "check": "Q-C040"
+  },
+  {
+   "heading": "A foul tip is a strike",
+   "body": [
+    "A foul tip goes sharp and direct from the bat into the catcher's hands and is held. It's a strike and the ball stays live, so runners can keep going.",
+    "If the catcher doesn't hold it, it's just a foul ball."
+   ],
+   "check": "Q-C038"
+  }
+ ]
+}

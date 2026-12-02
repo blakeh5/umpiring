@@ -29,5 +29,9 @@ export async function seedDemo(DB) {
   await run("INSERT INTO accreditations (person_id, level, accredited_on) VALUES (?, 'Association', '2027-07-05')", ids[1]);
   await run("UPDATE people SET level = 'Association' WHERE id = ?", ids[1]);
   await run('UPDATE people SET window_start = 2025 WHERE id = ?', ids[2]);
+  await run("UPDATE questions SET status = 'Approved' WHERE module_id IN ('C-01','C-02','C-03','C-04')");
+  await run("UPDATE modules SET status = 'Live' WHERE id IN ('C-01','C-02','C-03','C-04')");
+  await run("INSERT INTO module_progress (person_id, module_id, status, self_rating, completed_at) SELECT id, 'C-01', 'completed', 3, '2027-07-02' FROM people WHERE registration_id = 'SA-10200'");
+  await run("INSERT INTO certificates (id, person_id, kind, level, title, issued_at, expires_on) SELECT 'DEMQA-CERTS', id, 'accreditation', 'Community', 'Community Umpire', '2027-07-03T01:00:00Z', '2029-06-30' FROM people WHERE registration_id = 'SA-10200'");
   await run("INSERT INTO rules_updates (training_year, title, published_at) VALUES (2027, '2027 rule changes', '2027-07-01')");
 }

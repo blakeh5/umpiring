@@ -1,0 +1,606 @@
+{
+ "id": "C-04",
+ "title": "Where to stand: alone, or as plate or base umpire with a partner",
+ "can": "Start in the right spot and move to see each play from a good angle.",
+ "minutes": 30,
+ "gameFocus": "Be set in position before every pitch",
+ "outcomes": [
+  "Stand in the right place to call pitches when working alone (Apply)",
+  "Move to see plays from a good angle, then stop before the call (Apply)",
+  "Start and move as base umpire in the simplified two-umpire system (Apply)",
+  "Split the calls with a partner so you never both call one play (Know)"
+ ],
+ "sources": [
+  "Community Umpire Accreditation Handbook (Baseball SA): One-umpire system; Base umpire responsibilities; Working with another umpire"
+ ],
+ "pages": [
+  {
+   "heading": "Alone: behind the pitcher",
+   "body": [
+    "Working alone, you call pitches from behind the mound. Stand 4 to 6 metres behind the pitcher, just to the side of their throwing arm, facing home plate.",
+    "From there you can see the strike zone past the pitcher and reach any base quickly."
+   ],
+   "anim": {
+    "title": "Solo starting position",
+    "view": "infield",
+    "duration": 3,
+    "description": "A right-handed pitcher on the mound. The umpire stands about 5 metres behind the pitcher, slightly to the third-base side, which is the pitcher's throwing-arm side, facing home plate.",
+    "actors": [
+     {
+      "id": "F1",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        60.5
+       ]
+      ]
+     },
+     {
+      "id": "F2",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        -3
+       ]
+      ]
+     },
+     {
+      "id": "B1",
+      "role": "runner",
+      "path": [
+       [
+        0,
+        -14,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "U",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        -5,
+        78
+       ]
+      ]
+     }
+    ],
+    "captions": [
+     [
+      0,
+      "4 to 6 metres behind the pitcher, throwing-arm side"
+     ]
+    ]
+   },
+   "check": "Q-C041"
+  },
+  {
+   "heading": "Six spots cover most plays",
+   "body": [
+    "Most calls happen at 6 key positions: 1B, 2B, 3B, home plate and each foul line. When the ball is hit, move towards the one where the next play will be.",
+    "Then be ready to move again: one play often leads to another."
+   ],
+   "check": "Q-C042"
+  },
+  {
+   "heading": "Angle beats distance",
+   "body": [
+    "A good angle matters more than being close. Line yourself up so you can see the gap between the ball and the runner, or the foot and the base.",
+    "Close up at a poor angle, a fielder's body can hide the whole play."
+   ],
+   "anim": {
+    "title": "Solo: ground ball to the shortstop",
+    "view": "infield",
+    "duration": 5,
+    "description": "The batter hits a ground ball to the shortstop. The umpire moves from behind the mound towards the first-base side of the infield and stops, facing first base, before the throw arrives.",
+    "actors": [
+     {
+      "id": "F1",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        60.5
+       ]
+      ]
+     },
+     {
+      "id": "F6",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        -38,
+        118
+       ],
+       [
+        1.2,
+        -32,
+        108
+       ]
+      ]
+     },
+     {
+      "id": "F3",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        72,
+        80
+       ],
+       [
+        1.4,
+        66,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "BR",
+      "role": "runner",
+      "path": [
+       [
+        0,
+        -3,
+        0
+       ],
+       [
+        4.4,
+        63,
+        63
+       ]
+      ]
+     },
+     {
+      "id": "U",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        -5,
+        78
+       ],
+       [
+        1,
+        8,
+        86
+       ],
+       [
+        2.6,
+        30,
+        92
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "role": "ball",
+      "path": [
+       [
+        0,
+        0,
+        4
+       ],
+       [
+        1.2,
+        -32,
+        108
+       ],
+       [
+        2.4,
+        -31,
+        107
+       ],
+       [
+        4.2,
+        65,
+        64
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     [
+      2.6,
+      "Umpire set"
+     ],
+     [
+      4.2,
+      "The play"
+     ]
+    ],
+    "captions": [
+     [
+      0,
+      "Ground ball to F6"
+     ],
+     [
+      1,
+      "Move towards 1B, inside the diamond"
+     ],
+     [
+      2.6,
+      "Stop and face 1B before the throw"
+     ],
+     [
+      4.2,
+      "See the whole play, then call"
+     ]
+    ]
+   },
+   "check": "Q-C043"
+  },
+  {
+   "heading": "Stop, then call",
+   "body": [
+    "Be set before the play happens. When you're moving, your head bounces and the play blurs.",
+    "Stop, see the play, pause, then signal."
+   ],
+   "check": "Q-C044"
+  },
+  {
+   "heading": "With a partner: split the calls",
+   "body": [
+    "With two umpires, the plate umpire has home plate and every fair or foul call. As base umpire, you have every play on a runner at 1B, 2B and 3B.",
+    "Splitting it this way means you never both call the same play. Association training adds more detail to this split."
+   ],
+   "check": "Q-C048"
+  },
+  {
+   "heading": "Bases empty: behind 1B",
+   "body": [
+    "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind the first baseman and no closer than 3 metres to the base.",
+    "On a ground ball in the infield, take a few steps into fair territory, stop, face 1B and call the play."
+   ],
+   "anim": {
+    "title": "Base umpire, bases empty: ground ball",
+    "view": "infield",
+    "duration": 5,
+    "description": "The base umpire starts in foul territory behind the first baseman. On a ground ball to the shortstop, the base umpire steps into fair territory, stops and faces first base for the throw.",
+    "actors": [
+     {
+      "id": "F1",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        60.5
+       ]
+      ]
+     },
+     {
+      "id": "F6",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        -38,
+        118
+       ],
+       [
+        1.2,
+        -32,
+        108
+       ]
+      ]
+     },
+     {
+      "id": "F3",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        74,
+        84
+       ],
+       [
+        1.4,
+        66,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "PU",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        0,
+        -19
+       ]
+      ]
+     },
+     {
+      "id": "BR",
+      "role": "runner",
+      "path": [
+       [
+        0,
+        -3,
+        0
+       ],
+       [
+        4.4,
+        63,
+        63
+       ]
+      ]
+     },
+     {
+      "id": "U1",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        96,
+        92
+       ],
+       [
+        1.2,
+        88,
+        96
+       ],
+       [
+        2.4,
+        78,
+        100
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "role": "ball",
+      "path": [
+       [
+        0,
+        0,
+        4
+       ],
+       [
+        1.2,
+        -32,
+        108
+       ],
+       [
+        2.4,
+        -31,
+        107
+       ],
+       [
+        4.2,
+        65,
+        64
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     [
+      2.4,
+      "U1 set"
+     ]
+    ],
+    "captions": [
+     [
+      0,
+      "U1 starts behind F3, outside the line"
+     ],
+     [
+      1,
+      "A few steps into fair territory"
+     ],
+     [
+      2.4,
+      "Stop, face 1B, then call"
+     ]
+    ]
+   },
+   "check": "Q-C046"
+  },
+  {
+   "heading": "Base hit: come inside",
+   "body": [
+    "On a hit to the outfield with the bases empty, run inside the diamond towards the back of the mound. You'll have BR at 2B and any later play.",
+    "Don't chase the ball: your partner watches it and tells you if it's caught."
+   ],
+   "anim": {
+    "title": "Base umpire, bases empty: base hit",
+    "view": "infield",
+    "duration": 6,
+    "description": "A base hit to left-centre field. The base umpire runs from behind first base into the infield towards the back edge of the mound, then turns to watch the batter-runner round first and head for second.",
+    "actors": [
+     {
+      "id": "PU",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        0,
+        -19
+       ],
+       [
+        2,
+        0,
+        -14
+       ]
+      ]
+     },
+     {
+      "id": "BR",
+      "role": "runner",
+      "path": [
+       [
+        0,
+        -3,
+        0
+       ],
+       [
+        3.8,
+        63,
+        63
+       ],
+       [
+        4.4,
+        66,
+        72
+       ],
+       [
+        6,
+        40,
+        102
+       ]
+      ]
+     },
+     {
+      "id": "U1",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        96,
+        92
+       ],
+       [
+        2.2,
+        30,
+        80
+       ],
+       [
+        3.4,
+        14,
+        82
+       ],
+       [
+        6,
+        10,
+        88
+       ]
+      ]
+     },
+     {
+      "id": "ball",
+      "role": "ball",
+      "path": [
+       [
+        0,
+        0,
+        4
+       ],
+       [
+        2.5,
+        -100,
+        200
+       ]
+      ]
+     }
+    ],
+    "captions": [
+     [
+      0,
+      "Base hit to the outfield"
+     ],
+     [
+      1,
+      "U1 runs inside towards the back of the mound"
+     ],
+     [
+      3.4,
+      "Turn and watch BR touch 1B"
+     ],
+     [
+      4.4,
+      "U1 has BR at 2B"
+     ]
+    ]
+   },
+   "check": "Q-C047"
+  },
+  {
+   "heading": "Runners on: behind the mound",
+   "body": [
+    "With runners on base, start behind the mound, about halfway to 2B and a little to one side. From there you can reach any base.",
+    "If you're unsure what happened, let the play finish, then talk with your partner. It's easier to sort out afterwards than to guess where runners would have ended up."
+   ],
+   "anim": {
+    "title": "Base umpire, runner on first",
+    "view": "infield",
+    "duration": 3,
+    "description": "With a runner on first base, the base umpire stands behind the mound, about halfway between the mound and second base, a little to the first-base side.",
+    "actors": [
+     {
+      "id": "F1",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        0,
+        60.5
+       ]
+      ]
+     },
+     {
+      "id": "F3",
+      "role": "fielder",
+      "path": [
+       [
+        0,
+        66,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "R1",
+      "role": "runner",
+      "path": [
+       [
+        0,
+        58,
+        70
+       ]
+      ]
+     },
+     {
+      "id": "PU",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        0,
+        -19
+       ]
+      ]
+     },
+     {
+      "id": "U1",
+      "role": "umpire",
+      "path": [
+       [
+        0,
+        12,
+        94
+       ]
+      ]
+     }
+    ],
+    "captions": [
+     [
+      0,
+      "Halfway between the mound and 2B, a little to one side"
+     ]
+    ]
+   },
+   "check": "Q-C049"
+  }
+ ]
+}
