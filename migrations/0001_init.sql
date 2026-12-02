@@ -1,7 +1,6 @@
 -- Umpire Education portal: core schema (Cloudflare D1 / SQLite)
 -- Phase 0. Later phases add to this with new numbered migrations; never edit a migration once applied.
 
-PRAGMA foreign_keys = ON;
 
 -- People on the roster. Only people imported here can sign in.
 CREATE TABLE people (

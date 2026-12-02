@@ -10,10 +10,13 @@ About 30 minutes, all in a web browser. Nothing needs installing, and kvpv.com.a
 ## 2. Create the database
 
 1. In the Cloudflare dashboard, go to **Storage & Databases → D1** and create a database called `umpiring`.
-2. Open its **Console** tab and paste in, one at a time:
-   1. everything in `migrations/0001_init.sql`
-   2. everything in `migrations/0002_seed.sql`
-3. Edit `scripts/first-admin.sql` with your registration number, name and email, and paste that in too.
+2. Open its **Console** tab and paste in the files from the `d1-console` folder, one at a time, pressing **Execute** after each:
+   1. `d1-console/1-schema.sql`: should report the statements ran, with no errors
+   2. `d1-console/2-seed.sql`
+   3. `d1-console/3-first-admin.sql`, after changing the four `CHANGE` values to your registration number, name and email
+3. Check it worked: run `SELECT COUNT(*) FROM modules;` and it should say **31**.
+
+(These are the files in `migrations` with the comments taken out, because the console reads a pasted file as one long line.)
 
 ## 3. Create the Pages project
 
