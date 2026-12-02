@@ -811,7 +811,8 @@
    "explanation": "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind F3 and at least 3 metres from the base. You're out of the way and looking straight across at 1B.",
    "topic": "Positioning",
    "use": "both",
-   "group": "base-umpire-start"
+   "group": "base-umpire-start",
+   "upTo": "Community"
   },
   {
    "id": "Q-C046",
@@ -829,7 +830,8 @@
    "answer": 1,
    "explanation": "Step a few paces into fair territory, stop and face 1B square-on, about where the throw will arrive. That gives you a clear look at the foot and the ball. If BR is safe, move inside the diamond for the next play.",
    "topic": "Positioning",
-   "use": "both"
+   "use": "both",
+   "upTo": "Community"
   },
   {
    "id": "Q-C047",
@@ -848,7 +850,8 @@
    "explanation": "In the simplified two-umpire system you learn at Community level, the base umpire has every play on a runner at 1B, 2B and 3B. The plate umpire has home plate and the fair or foul calls.",
    "topic": "Positioning",
    "use": "both",
-   "group": "two-umpire-split"
+   "group": "two-umpire-split",
+   "upTo": "Community"
   },
   {
    "id": "Q-C048",
@@ -867,7 +870,8 @@
    "explanation": "The plate umpire calls fair or foul, and the base umpire looks after the runners. Splitting it this way means you never both call the same thing. Association training adds more detail to this split.",
    "topic": "Positioning",
    "use": "both",
-   "group": "two-umpire-split"
+   "group": "two-umpire-split",
+   "upTo": "Community"
   },
   {
    "id": "Q-C049",
@@ -886,7 +890,8 @@
    "explanation": "With runners on, start behind the mound, roughly halfway between the mound and 2B, a little to one side. From there you can move to any base for plays on runners.",
    "topic": "Positioning",
    "use": "both",
-   "group": "base-umpire-start"
+   "group": "base-umpire-start",
+   "upTo": "Community"
   },
   {
    "id": "Q-C050",

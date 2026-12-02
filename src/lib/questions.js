@@ -20,9 +20,15 @@ export function shuffle(list) {
 }
 
 // Loads questions at their current version. statuses = null loads every status (admin preview).
-export async function loadQuestions(db, { ids = null, moduleId = null, level = null, scopes = null, statuses = USABLE, usage = null, difficulties = null } = {}) {
+const LEVEL_ORDER = ['Community', 'Association', 'State', 'National'];
+export async function loadQuestions(db, { ids = null, moduleId = null, level = null, scopes = null, statuses = USABLE, usage = null, difficulties = null, forLevel = null } = {}) {
   const where = [];
   const bind = [];
+  // forLevel: leave out questions limited to lower levels (max_level), e.g. Community-only simplifications.
+  if (forLevel) {
+    const ok = LEVEL_ORDER.slice(LEVEL_ORDER.indexOf(forLevel));
+    where.push(`(q.max_level IS NULL OR q.max_level IN (${ok.map(() => '?').join(',')}))`); bind.push(...ok);
+  }
   if (usage) { where.push(`q.usage IN (${usage.map(() => '?').join(',')})`); bind.push(...usage); }
   if (difficulties) { where.push(`q.difficulty IN (${difficulties.map(() => '?').join(',')})`); bind.push(...difficulties); }
   if (ids) { where.push(`q.id IN (${ids.map(() => '?').join(',')})`); bind.push(...ids); }
@@ -30,7 +36,7 @@ export async function loadQuestions(db, { ids = null, moduleId = null, level = n
   if (level) { where.push('q.level = ?'); bind.push(level); }
   if (scopes) { where.push(`q.scope IN (${scopes.map(() => '?').join(',')})`); bind.push(...scopes); }
   if (statuses) { where.push(`q.status IN (${statuses.map(() => '?').join(',')})`); bind.push(...statuses); }
-  const sql = `SELECT q.id, q.module_id, q.level, q.difficulty, q.type, q.strand, q.scope, q.rules, q.status, q.topic, q.usage, q.point_group,
+  const sql = `SELECT q.id, q.module_id, q.level, q.difficulty, q.type, q.strand, q.scope, q.rules, q.status, q.topic, q.usage, q.point_group, q.max_level,
                       v.version, v.stem, v.options_json, v.answer_json, v.explanation
                  FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
                 ${where.length ? 'WHERE ' + where.join(' AND ') : ''}`;
@@ -48,6 +54,10 @@ export async function loadVersion(db, id, version) {
 // What the browser sees: the stem and options in a shuffled order, no answer.
 export function forBrowser(q, order) {
   return { id: q.id, version: q.version, module: q.module_id, type: q.type, stem: q.stem, options: order.map((i) => q.options[i]) };
+}
+// In an exam the browser gets even less: no question number or version, so nothing can be looked up elsewhere.
+export function forExam(q, order) {
+  return { module: q.module_id, type: q.type, stem: q.stem, options: order.map((i) => q.options[i]) };
 }
 // True/false keeps its order; other questions are shuffled.
 export const orderFor = (q) => (q.type === 'tf' ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i)));
