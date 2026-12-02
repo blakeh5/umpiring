@@ -16,7 +16,8 @@ export const onRequestGet = handle(async (ctx) => {
   const bp = await loadBlueprint(db, exam);
   const all = await loadQuestions(db, { statuses: null });
   const range = difficultyRange(bp.mix);
-  const forExam = all.filter((q) => q.usage !== 'practice' && q.status !== 'Retired' && range.includes(q.difficulty));
+  const LV = ['Community', 'Association', 'State', 'National'];
+  const forExam = all.filter((q) => q.usage !== 'practice' && q.status !== 'Retired' && range.includes(q.difficulty) && (!q.max_level || LV.indexOf(q.max_level) >= LV.indexOf(exam.level)));
   const topics = [...new Set(all.map((q) => q.topic).filter(Boolean))].sort();
   const cover = (topicsIn) => {
     const inPool = forExam.filter((q) => topicsIn.includes(q.topic));

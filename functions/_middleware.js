@@ -16,6 +16,13 @@ export async function onRequest(ctx) {
   const url = new URL(request.url);
   ctx.data = ctx.data || {};
 
+  // Preview builds (branch-name.umpiring.pages.dev) share the settings of the live site, including its
+  // database, unless a separate preview database is set up. Until then, previews are switched off.
+  const preview = url.hostname.endsWith('.umpiring.pages.dev');
+  if (preview && env.PREVIEW_DATABASE !== '1') {
+    return new Response('Preview sites are switched off until they have their own database. See SETUP.md.', { status: 503, headers: { 'content-type': 'text/plain' } });
+  }
+
   if (url.pathname.startsWith('/api/')) {
     if (request.method !== 'GET' && request.method !== 'HEAD' && !sameOrigin(request)) {
       return problem(403, 'Requests must come from this site.');

@@ -51,7 +51,7 @@ About 30 minutes, all in a web browser. Nothing needs installing, and kvpv.com.a
 
 ## Database updates
 
-Each new stage that changes the database comes with a file in `d1-console/`. Run it in the D1 console **before** merging the pull request that needs it (the old code ignores the new tables, so running it early is safe).
+Each new stage that changes the database comes with a file in `d1-console/`. Run the new ones in the D1 console, in the order the pull request gives, **before** merging the pull request that needs it (the old code ignores the new tables, so running it early is safe).
 
 | File | For |
 | --- | --- |
@@ -59,11 +59,28 @@ Each new stage that changes the database comes with a file in `d1-console/`. Run
 | `5-learning.sql` | Phase 1b: module progress notes, exam previews, certificate links |
 | `6-community-questions.sql` | Phase 1b: the first 64 Community questions (replaced by file 8; skip it on a new database) |
 | `7-blueprints.sql` | Exam blueprints: topic pools, difficulty mix, practice/exam use |
+| `9-review-fixes.sql` | Review fixes: "applies up to" level on questions, problem reports |
 | `8-community-questions.sql` | All Community questions with their topics. Safe to run again whenever questions change |
 
 Check it worked: `SELECT COUNT(*) FROM accreditations;` should be at least 1 (your own); after file 8, `SELECT COUNT(*) FROM questions;` should be 72.
 
 `8-community-questions.sql` is generated from `content/questions/community.json` by `node scripts/build-content.mjs`. It can be run again safely after questions are edited: it updates them in place.
+
+## Preview database (optional, for trying pull requests before merging)
+
+Cloudflare builds a preview site for every branch. Previews are switched off until they have their own database, so they can never touch live data. To turn them on:
+
+1. In Cloudflare: **Storage & databases → D1 → Create**, name it `umpiring-preview`.
+2. In its Console, run the `d1-console` files in number order (skip 6), then `3-first-admin.sql` with your details.
+3. Send the preview database's ID to Claude (or uncomment the block at the end of `wrangler.toml` and paste it in).
+4. In the Pages project, add the `RESEND_API_KEY` and `CODE_PEPPER` secrets to the **Preview** environment too.
+
+## Keeping it safe
+
+- **Email delivery:** add a DMARC record at WordPress.com so sign-in codes don't land in junk. A TXT record named `_dmarc` with the value `v=DMARC1; p=none; rua=mailto:you@kvpv.com.au` is a safe start. Resend's free plan has a daily sending limit; check it on Resend's pricing page before a big pre-season sign-in day.
+- **Backups:** D1 keeps a restorable history of the database (Time Travel). Check how far back it goes for your plan in the D1 dashboard. For a copy you hold yourself, `npx wrangler d1 export umpiring --remote --output backup.sql` once a month.
+- **A second admin:** give a trusted person the admin role (Admin → their page → Roles), so the portal isn't locked to one email address.
+- **Tests:** every pull request runs the tests automatically on GitHub (the Actions tab).
 
 ## Trying it locally first
 

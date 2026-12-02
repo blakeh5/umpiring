@@ -4,7 +4,8 @@
 // POST { action: 'start', examId } | { action: 'answer', attemptId, position, choice } | { action: 'submit', attemptId }
 
 import { handle, json, readJson, requireUser, HttpError } from '../../src/lib/http.js';
-import { loadQuestions, loadVersion, forBrowser, orderFor, mark, buildPaper, loadBlueprint, difficultyRange } from '../../src/lib/questions.js';
+import { loadQuestions, loadVersion, forExam, orderFor, mark, buildPaper, loadBlueprint, difficultyRange } from '../../src/lib/questions.js';
+import { sendEmail } from '../../src/lib/mail.js';
 import { randomToken, randomCertCode } from '../../src/lib/crypto.js';
 import { loadPd, syncLevel, today } from '../../src/lib/pd-data.js';
 import { rank } from '../../src/lib/pd.js';
@@ -17,7 +18,7 @@ async function getExam(db, id) {
 const scopesFor = (exam, user) => (exam.scope === 'core+state' ? ['core', user.state] : [exam.scope]);
 
 async function examQuestions(db, exam, user, bp, statuses) {
-  const opts = { scopes: scopesFor(exam, user), usage: ['exam', 'both'], difficulties: difficultyRange(bp.mix) };
+  const opts = { scopes: scopesFor(exam, user), usage: ['exam', 'both'], difficulties: difficultyRange(bp.mix), forLevel: exam.level };
   if (statuses !== undefined) opts.statuses = statuses;
   const qs = await loadQuestions(db, opts);
   if (bp.pools.length) return qs;
@@ -46,22 +47,23 @@ async function readiness(db, exam, user) {
 }
 
 async function attemptView(db, attempt) {
-  const items = (await db.prepare('SELECT * FROM attempt_items WHERE attempt_id = ? ORDER BY position').bind(attempt.id).all()).results;
-  const out = [];
-  for (const it of items) {
-    const v = await db.prepare(
-      `SELECT v.stem, v.options_json, v.answer_json, v.explanation, q.module_id, q.type FROM question_versions v JOIN questions q ON q.id = v.question_id
-        WHERE v.question_id = ? AND v.version = ?`
-    ).bind(it.question_id, it.version).first();
-    const q = { id: it.question_id, version: it.version, module_id: v.module_id, type: v.type, options: JSON.parse(v.options_json), answer: JSON.parse(v.answer_json), explanation: v.explanation, stem: v.stem };
-    const order = JSON.parse(it.option_order_json);
-    const row = { position: it.position, ...forBrowser(q, order) };
-    if (it.answer_given_json !== null) {
-      const choice = JSON.parse(it.answer_given_json);
+  // One read for the whole paper, at the versions actually sat.
+  const rows = (await db.prepare(
+    `SELECT i.position, i.option_order_json, i.answer_given_json, v.stem, v.options_json, v.answer_json, v.explanation, q.module_id, q.type
+       FROM attempt_items i JOIN question_versions v ON v.question_id = i.question_id AND v.version = i.version
+       JOIN questions q ON q.id = i.question_id
+      WHERE i.attempt_id = ? ORDER BY i.position`
+  ).bind(attempt.id).all()).results;
+  const out = rows.map((r) => {
+    const q = { module_id: r.module_id, type: r.type, stem: r.stem, options: JSON.parse(r.options_json), answer: JSON.parse(r.answer_json), explanation: r.explanation };
+    const order = JSON.parse(r.option_order_json);
+    const row = { position: r.position, ...forExam(q, order) };
+    if (r.answer_given_json !== null) {
+      const choice = JSON.parse(r.answer_given_json);
       Object.assign(row, { choice, ...mark(q, order, choice) });
     }
-    out.push(row);
-  }
+    return row;
+  });
   return { id: attempt.id, examId: attempt.exam_id, startedAt: attempt.started_at, submittedAt: attempt.submitted_at,
     score: attempt.score, passed: attempt.passed, preview: !!attempt.preview, items: out };
 }
@@ -162,7 +164,14 @@ export const onRequestPost = handle(async (ctx) => {
     const done = await db.prepare('UPDATE attempts SET submitted_at = ?, score = ?, passed = ? WHERE id = ? AND submitted_at IS NULL').bind(now, score, passed, a.id).run();
     if (!done.meta.changes) throw new HttpError(409, 'That attempt has already been submitted.');
     let certificate = null;
-    if (passed && !a.preview) certificate = await award(db, ctx.env, user, exam, a.id);
+    if (passed && !a.preview) {
+      certificate = await award(db, ctx.env, user, exam, a.id);
+      const link = `${new URL(ctx.request.url).origin}/#/certificate/${certificate.id}`;
+      try {
+        await sendEmail(ctx.env, user.email, `Your certificate: ${certificate.title}`,
+          `Hi ${user.first_name},\n\nCongratulations on passing the ${exam.title}.\n\nYour certificate (${certificate.title}) is ready to view, print or save:\n${link}\n\nAnyone can check it's genuine with the code ${certificate.id}.`);
+      } catch (e) { console.error('certificate email', e); } // a mail failure never undoes a pass
+    }
     return json({ score, right: s.n_right, total: s.n, passed: !!passed, passMark: exam.pass_mark, preview: !!a.preview, certificate });
   }
   throw new HttpError(400, 'Unknown action.');

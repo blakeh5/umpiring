@@ -26,9 +26,19 @@ export const onRequestGet = handle(async (ctx) => {
 });
 
 export const onRequestPost = handle(async (ctx) => {
-  requireUser(ctx);
+  const user = requireUser(ctx);
+  const db = ctx.env.DB;
   const b = await readJson(ctx.request);
-  const q = await loadVersion(ctx.env.DB, String(b.id || ''), Number(b.version));
+  const id = String(b.id || '');
+  const meta = await db.prepare('SELECT usage, status FROM questions WHERE id = ?').bind(id).first();
+  const admin = user.roles.includes('admin');
+  // Practice only marks practice questions, and never one sitting in the person's unfinished exam.
+  if (!meta || meta.usage === 'exam' || (!admin && !USABLE.includes(meta.status))) throw new HttpError(404, 'That question was not found.');
+  const inExam = await db.prepare(
+    'SELECT 1 FROM attempt_items i JOIN attempts a ON a.id = i.attempt_id WHERE a.person_id = ? AND a.submitted_at IS NULL AND i.question_id = ?'
+  ).bind(user.id, id).first();
+  if (inExam) throw new HttpError(409, 'Finish your exam first.');
+  const q = await loadVersion(db, id, Number(b.version));
   if (!q) throw new HttpError(404, 'That question was not found.');
   const order = Array.isArray(b.order) ? b.order.map(Number) : [];
   const valid = order.length === q.options.length && [...order].sort().every((v, i) => v === i);

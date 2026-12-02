@@ -16,3 +16,15 @@ DEV_MODE = "0"
 # Secrets (set in the Cloudflare dashboard or with `npx wrangler pages secret put NAME`):
 #   RESEND_API_KEY  - from resend.com, for sign-in emails
 #   CODE_PEPPER     - any long random string; keeps stored code hashes useless if the database leaks
+
+# Preview builds (one per branch) must not use the live database. Until the block below is filled in,
+# preview sites answer "switched off" (see functions/_middleware.js). To turn them on, follow SETUP.md,
+# "Preview database", then remove the # from each line below and paste the preview database's ID.
+# [env.preview.vars]
+# MAIL_FROM = "Umpire Education <umpiring@kvpv.com.au>"
+# DEV_MODE = "0"
+# PREVIEW_DATABASE = "1"
+# [[env.preview.d1_databases]]
+# binding = "DB"
+# database_name = "umpiring-preview"
+# database_id = "PASTE-THE-PREVIEW-DATABASE-ID-HERE"

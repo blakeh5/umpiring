@@ -38,6 +38,13 @@ await test('health check sees 31 modules', async () => {
   assert.equal(r.data.modules, 31);
 });
 
+await test('preview sites are switched off until they have their own database', async () => {
+  const res = await app(new Request('https://some-branch.umpiring.pages.dev/api/health'));
+  assert.equal(res.status, 503);
+  const live = await app(new Request('https://umpiring.kvpv.com.au/api/health'));
+  assert.equal(live.status, 200);
+});
+
 await test('security headers are set', async () => {
   const r = await call('/api/health');
   assert.match(r.headers.get('content-security-policy'), /frame-ancestors 'none'/);
@@ -362,6 +369,7 @@ await test('the check stays locked until every Community module is completed', a
   assert.equal((await call('/api/exam?id=community-check', { cookie: newbie })).data.ready, true);
 });
 
+const paperIds = async (attemptId) => (await env.DB.prepare('SELECT question_id FROM attempt_items WHERE attempt_id = ? ORDER BY position').bind(attemptId).all()).results.map((r) => r.question_id);
 const answerKey = async (it) => {
   const row = await env.DB.prepare('SELECT a.option_order_json, v.answer_json FROM attempt_items a JOIN question_versions v ON v.question_id = a.question_id AND v.version = a.version WHERE a.attempt_id = ? AND a.position = ?').bind(it.attempt, it.position).first();
   return JSON.parse(row.option_order_json).indexOf(JSON.parse(row.answer_json)[0]);
@@ -375,9 +383,11 @@ await test('a failed check gives feedback but no certificate', async () => {
   assert.ok(!JSON.stringify(s.data).includes('answer'), 'no answers sent at the start');
   assert.equal(new Set(at.items.map((i) => i.module)).size, 5, 'questions spread over every module');
   const topics = {};
-  for (const it of at.items) { const t = (await env.DB.prepare('SELECT topic, difficulty FROM questions WHERE id = ?').bind(it.id).first()); topics[t.topic] = (topics[t.topic] || 0) + 1; assert.equal(t.difficulty, 1, 'Community mix is all difficulty 1'); }
+  assert.ok(at.items.every((i) => i.id === undefined && i.version === undefined), 'exam items carry no question number');
+  const ids = await paperIds(at.id);
+  for (const qid of ids) { const t = (await env.DB.prepare('SELECT topic, difficulty FROM questions WHERE id = ?').bind(qid).first()); topics[t.topic] = (topics[t.topic] || 0) + 1; assert.equal(t.difficulty, 1, 'Community mix is all difficulty 1'); }
   assert.deepEqual(topics, { 'Safety and game management': 2, 'Signals and voice': 2, 'Strike zone and pitches': 3, 'Fair or foul': 2, 'Safe or out, catches and tags': 4, 'Positioning': 1, 'Plate meeting and SA conditions': 1 });
-  firstPaper = at.items.map((i) => i.id);
+  firstPaper = ids;
   assert.ok(!firstPaper.includes('Q-C032'), 'practice-only question not drawn');
   for (const it of at.items) {
     const right = await answerKey({ attempt: at.id, position: it.position });
@@ -395,8 +405,13 @@ let certCode;
 await test('passing the check makes them a Community umpire and issues a certificate', async () => {
   const s = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'start', examId: 'community-check' } });
   const at = s.data.attempt;
-  assert.equal(at.items.filter((i) => firstPaper.includes(i.id)).length, 0, 'a resit gets questions not seen before');
-  assert.ok(!at.items.some((i) => i.id === 'Q-C032'), 'practice-only question not drawn');
+  const ids2 = await paperIds(at.id);
+  assert.equal(ids2.filter((q) => firstPaper.includes(q)).length, 0, 'a resit gets questions not seen before');
+  assert.ok(!ids2.includes('Q-C032'), 'practice-only question not drawn');
+  // The loophole found in review: practice must not mark a question from an unfinished exam.
+  const v = (await env.DB.prepare('SELECT version FROM questions q JOIN question_versions v ON v.question_id = q.id WHERE q.id = ?').bind(ids2[0]).first()).version;
+  const peek = await call('/api/practice', { method: 'POST', cookie: newbie, body: { id: ids2[0], version: v, order: [0, 1, 2, 3].slice(0, at.items[0].options.length), choice: 0 } });
+  assert.equal(peek.status, 409, 'no peeking at exam answers through practice');
   const early = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'submit', attemptId: at.id } });
   assert.equal(early.status, 400, 'every question must be answered');
   for (const it of at.items) {
@@ -407,6 +422,7 @@ await test('passing the check makes them a Community umpire and issues a certifi
   assert.equal(sub.data.passed, true, '14 of 15');
   assert.equal(sub.data.certificate.title, 'Community Umpire');
   certCode = sub.data.certificate.id;
+  assert.ok((env.OUTBOX || []).some((m) => m.to === newbieEmail && m.text.includes(certCode)), 'certificate emailed');
   const me = await call('/api/me', { cookie: newbie });
   assert.equal(me.data.person.level, 'Community');
   assert.equal(me.data.pd.phase, 'accreditation-year');
@@ -423,6 +439,30 @@ await test('anyone can verify a certificate; only its owner or an admin can open
   assert.equal((await call(`/api/certificate?code=${certCode}`, { cookie: newbie })).status, 200);
   assert.equal((await call(`/api/certificate?code=${certCode}`, { cookie: umpire })).status, 404);
   assert.equal((await call(`/api/certificate?code=${certCode}`, { cookie: admin })).status, 200);
+});
+
+await test('problem reports reach the admins, and exam reports never reveal the question to the umpire', async () => {
+  const att = (await env.DB.prepare("SELECT a.id FROM attempts a JOIN people p ON p.id = a.person_id WHERE p.email = ? ORDER BY started_at LIMIT 1").bind(newbieEmail).first()).id;
+  const r = await call('/api/report', { method: 'POST', cookie: newbie, body: { kind: 'question', attemptId: att, position: 2, message: 'Option C looks right too.' } });
+  assert.equal(r.status, 200);
+  assert.ok(!JSON.stringify(r.data).includes('Q-'));
+  const l = await call('/api/report', { method: 'POST', cookie: newbie, body: { kind: 'lesson', ref: 'C-03', page: 'A catch needs control', message: 'Typo in the second paragraph.' } });
+  assert.equal(l.status, 200);
+  assert.equal((await call('/api/report', { method: 'POST', cookie: umpire, body: { kind: 'question', attemptId: att, position: 2, message: 'x' } })).status, 404, "can't report on someone else's attempt");
+  const list = await call('/api/admin/reports', { cookie: admin });
+  assert.equal(list.data.reports.length, 2);
+  assert.match(list.data.reports.find((x) => x.kind === 'question').ref, /^Q-C/);
+  assert.ok((env.OUTBOX || []).some((m) => /Problem reported/.test(m.subject)));
+  assert.equal((await call('/api/admin/reports', { cookie: umpire })).status, 403);
+});
+
+await test('Community-only questions are left out of higher-level exams', async () => {
+  const { loadQuestions } = await import('../src/lib/questions.js');
+  const comm = await loadQuestions(env.DB, { statuses: null, forLevel: 'Community' });
+  const assoc = await loadQuestions(env.DB, { statuses: null, forLevel: 'Association' });
+  assert.ok(comm.some((q) => q.id === 'Q-C048'));
+  assert.ok(!assoc.some((q) => q.id === 'Q-C048'));
+  assert.equal(comm.length - assoc.length, 5);
 });
 
 await test('nobody can answer or read someone else\'s attempt', async () => {
