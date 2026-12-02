@@ -132,6 +132,14 @@ export async function importRoster(db, people) {
   }
   if (roleStmts.length) await db.batch(roleStmts);
 
+  // A level in the file becomes part of the accreditation history if it isn't there already.
+  const accStmts = people.filter((p) => p.level !== 'None').map((p) => db.prepare(
+    `INSERT INTO accreditations (person_id, level, accredited_on)
+     SELECT id, ?, ? FROM people WHERE registration_id = ?
+        AND NOT EXISTS (SELECT 1 FROM accreditations a WHERE a.person_id = people.id AND a.level = ?)`
+  ).bind(p.level, p.accredited_on, p.registration_id, p.level));
+  if (accStmts.length) await db.batch(accStmts);
+
   const notInFile = [...existing.keys()].filter((id) => !ids.includes(id));
   return { added, updated, notInFile: notInFile.length, errors: [] };
 }

@@ -1,6 +1,6 @@
 # Umpire Education portal
 
-Training and accreditation for Australian baseball umpires: lessons, animations, practice quizzes, exams and certificates. Phase 0: the portal skeleton.
+Training and accreditation for Australian baseball umpires: lessons, animations, practice quizzes, exams and certificates. Phase 1a: the portal, umpires entered by hand, training sessions with replies and attendance, and ongoing training hours.
 
 ## What's here
 
@@ -14,6 +14,8 @@ Training and accreditation for Australian baseball umpires: lessons, animations,
 | `sample-data/roster-sample.csv` | Made-up roster for testing; no real people |
 | `scripts/dev/` | Local preview server that imitates Cloudflare |
 | `scripts/test.mjs` | API and security tests |
+| `scripts/test-pd.mjs` | Tests for the ongoing-training rules |
+| `src/lib/pd.js` | The ongoing-training rules: windows, grace period, dropping and restoring a level |
 | `scripts/ui-check.mjs` | Browser check at 390px and 1280px, light and dark |
 
 ## How sign-in works
@@ -40,6 +42,22 @@ Roles: umpire, mentor, assessor, instructor, admin. A roster import can set any 
 | `GET /api/admin/people` | admin | Everyone on the roster |
 | `POST /api/admin/people` | admin | Grant or remove a role |
 | `POST /api/admin/roster` | admin | Import a roster CSV (`?dryRun=1` to check only) |
+| `GET /api/sessions` | signed in | Training sessions with your reply and attendance |
+| `POST /api/sessions` | signed in | Reply going / can't make it |
+| `POST /api/staff/sessions` | admin, instructor | Publish, edit, cancel a session |
+| `GET/POST /api/staff/attendance` | admin, instructor | Mark attendance; add a new person on the spot |
+| `GET /api/staff/people` | admin, instructor | Names, for choosing instructors |
+| `GET/POST /api/admin/person` | admin | One person: details, accreditations, hours, rules checks |
+| `GET/POST /api/admin/compliance` | admin | Everyone's training standing; rules updates |
 | `GET /api/health` | anyone | Health check |
+
+## Ongoing training rules
+
+- Training years run 1 July to 30 June. The year someone is accredited in is their accreditation year: nothing is owed.
+- Then fixed two-year windows: Community 2 hours; Association and above 8 hours plus the rules-update check for each year of the window that had one published.
+- Short on 30 June: still accredited until 30 September. Hours in that grace period count to the closed window only.
+- Still short on 1 October: drop to Community (if 2+ hours) or lapsed. Later hours fill the shortfall first; with the check done, the level comes back.
+- Instructors earn double a session's hours. Hours never carry between windows.
+- Everyone accredited before the portal started is in the 2026/27 accreditation year, so their first window is 2027/28 and 2028/29.
 
 Setup: see `SETUP.md`.

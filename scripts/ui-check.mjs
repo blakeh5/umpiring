@@ -30,12 +30,27 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     await page.waitForSelector('.welcome');
     session = await ctx.storageState();
     }
-    for (const tab of ['home', 'learn', 'record', 'admin', 'settings']) {
+    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'settings']) {
       await page.goto(`${BASE}/#/${tab}`);
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(450);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (over > 1) problems.push(`${w}/${scheme} ${tab}: page is ${over}px wider than the screen`);
-      await page.screenshot({ path: `${OUT}/${w}-${scheme}-${tab}.png`, fullPage: true });
+      await page.screenshot({ path: `${OUT}/${w}-${scheme}-${tab.replace(/\//g, '_')}.png`, fullPage: true });
+    }
+    // Attendance: search for someone and add them with one tap; the search box keeps focus for the next name.
+    if (w === 390 && scheme === 'light') {
+      await page.goto(`${BASE}/#/training/2`);
+      await page.waitForSelector('#find');
+      const before = Number(await page.textContent('.band .count'));
+      await page.fill('#find', 'Ri');
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: `${OUT}/390-attendance-search.png`, fullPage: false });
+      await page.click('[data-add]');
+      await page.waitForTimeout(300);
+      const after = Number(await page.textContent('.band .count'));
+      if (after !== before + 1) problems.push(`attendance add: count went ${before} -> ${after}`);
+      const focused = await page.evaluate(() => document.activeElement && document.activeElement.id);
+      if (focused !== 'find') problems.push('attendance add: search box lost focus');
     }
     // Sticky bar: after scrolling, the logo moves into the bar.
     await page.goto(`${BASE}/#/learn`);

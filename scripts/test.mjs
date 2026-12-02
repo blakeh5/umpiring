@@ -177,6 +177,117 @@ await test('admin can grant a role, and cannot remove their own admin', async ()
   assert.equal(self.status, 400);
 });
 
+/* ---------- Phase 1a: people, accreditations, sessions, attendance, hours ---------- */
+
+let newId;
+await test('admin adds an umpire by hand, with a generated registration number', async () => {
+  const r = await call('/api/admin/person', { method: 'POST', cookie: admin, body: { person: { first_name: 'Robin', last_name: 'Handentry', email: 'Robin.Handentry@example.com', club: 'Northside', state: 'SA' } } });
+  assert.equal(r.status, 200);
+  newId = r.data.id;
+  const g = await call(`/api/admin/person?id=${newId}`, { cookie: admin });
+  assert.equal(g.data.person.registration_id, 'UE-0001');
+  assert.equal(g.data.person.email, 'robin.handentry@example.com');
+  assert.deepEqual(g.data.person.roles, ['umpire']);
+  assert.equal(g.data.pd.phase, 'none');
+});
+
+await test('a duplicate email is refused with a clear message', async () => {
+  const r = await call('/api/admin/person', { method: 'POST', cookie: admin, body: { person: { first_name: 'X', last_name: 'Y', email: 'alex.sample@example.com' } } });
+  assert.equal(r.status, 409);
+  assert.match(r.data.error, /already used/);
+});
+
+await test('adding an accreditation sets the level and the first window', async () => {
+  const a = await call('/api/admin/person', { method: 'POST', cookie: admin, body: { personId: newId, action: 'add-accreditation', level: 'Association', accredited_on: '2026-09-01' } });
+  assert.equal(a.status, 200);
+  const g = await call(`/api/admin/person?id=${newId}`, { cookie: admin });
+  assert.equal(g.data.person.level, 'Association');
+  assert.equal(g.data.pd.phase, 'accreditation-year');
+  assert.equal(g.data.pd.expiresOn, '2029-06-30');
+});
+
+await test('an umpire cannot use the admin person routes', async () => {
+  assert.equal((await call(`/api/admin/person?id=${newId}`, { cookie: umpire })).status, 403);
+  assert.equal((await call('/api/staff/sessions', { method: 'POST', cookie: umpire, body: { action: 'save', session: {} } })).status, 403);
+  assert.equal((await call('/api/staff/attendance?session=1', { cookie: umpire })).status, 403);
+});
+
+let sessionId;
+const adminId = (await call('/api/me', { cookie: admin })).data.person.id;
+await test('admin publishes a session with an instructor', async () => {
+  env.TODAY = '2027-07-20';
+  const bad = await call('/api/staff/sessions', { method: 'POST', cookie: admin, body: { action: 'save', session: { title: 'X', kind: 'theory', session_date: '2027-08-14', hours: 0 } } });
+  assert.equal(bad.status, 400);
+  const r = await call('/api/staff/sessions', { method: 'POST', cookie: admin, body: { action: 'save', instructorIds: [adminId],
+    session: { title: 'Pre-season rules night', kind: 'theory', level: 'All', session_date: '2027-08-14', start_time: '19:00', hours: 2, venue: 'Clubrooms' } } });
+  assert.equal(r.status, 200);
+  sessionId = r.data.id;
+});
+
+await test('umpires see sessions and reply', async () => {
+  const list = await call('/api/sessions', { cookie: umpire });
+  assert.equal(list.data.sessions.length, 1);
+  assert.equal(list.data.sessions[0].instructors, 'Sam Example');
+  const r = await call('/api/sessions', { method: 'POST', cookie: umpire, body: { sessionId, response: 'going' } });
+  assert.equal(r.status, 200);
+  const again = await call('/api/sessions', { cookie: umpire });
+  assert.equal(again.data.sessions[0].my_response, 'going');
+  assert.equal(again.data.sessions[0].going, 1);
+});
+
+await test('attendance cannot be marked before the day', async () => {
+  const r = await call('/api/staff/attendance', { method: 'POST', cookie: admin, body: { sessionId, allGoing: true } });
+  assert.equal(r.status, 400);
+});
+
+await test('on the day: all going are marked, others added by tap and a new person added on the spot', async () => {
+  env.TODAY = '2027-08-14';
+  const all = await call('/api/staff/attendance', { method: 'POST', cookie: admin, body: { sessionId, allGoing: true } });
+  assert.equal(all.data.added, 1);
+  const add = await call('/api/staff/attendance', { method: 'POST', cookie: admin, body: { sessionId, personId: newId, present: true } });
+  assert.equal(add.status, 200);
+  const fresh = await call('/api/staff/attendance', { method: 'POST', cookie: admin, body: { sessionId, newPerson: { first_name: 'Walk', last_name: 'In', email: 'walk.in@example.com' } } });
+  assert.equal(fresh.data.existing, false);
+  const same = await call('/api/staff/attendance', { method: 'POST', cookie: admin, body: { sessionId, newPerson: { first_name: 'Walk', last_name: 'In', email: 'WALK.IN@example.com' } } });
+  assert.equal(same.data.existing, true, 'an email already on the roster is matched, not duplicated');
+  const g = await call(`/api/staff/attendance?session=${sessionId}`, { cookie: admin });
+  assert.equal(g.data.people.filter((p) => p.present).length, 3);
+});
+
+await test('attendance earns hours; instructors earn double', async () => {
+  env.TODAY = '2027-09-01';
+  const g = await call(`/api/admin/person?id=${newId}`, { cookie: admin });
+  assert.equal(g.data.pd.window.hours, 2);
+  assert.equal(g.data.pd.standing, 'on-track');
+  const me = await call('/api/me', { cookie: admin });
+  assert.equal(me.data.pdEntries.find((e) => e.kind === 'instructor').hours, 4);
+});
+
+await test('other training and rules checks are recorded by an admin', async () => {
+  await call('/api/admin/compliance', { method: 'POST', cookie: admin, body: { year: 2027, title: '2027/28 rule changes', publish: true } });
+  const h = await call('/api/admin/person', { method: 'POST', cookie: admin, body: { personId: newId, action: 'add-hours', date: '2027-08-20', hours: 6, description: 'Interstate clinic' } });
+  assert.equal(h.status, 200);
+  let g = await call(`/api/admin/person?id=${newId}`, { cookie: admin });
+  assert.equal(g.data.pd.window.hours, 8);
+  assert.equal(g.data.pd.window.met, false, 'the 2027 rules check is still needed');
+  await call('/api/admin/person', { method: 'POST', cookie: admin, body: { personId: newId, action: 'rules-check', year: 2027, on: true } });
+  g = await call(`/api/admin/person?id=${newId}`, { cookie: admin });
+  assert.equal(g.data.pd.window.met, true);
+});
+
+await test('the compliance view lists accredited umpires with their standing', async () => {
+  const r = await call('/api/admin/compliance', { cookie: admin });
+  const robin = r.data.people.find((p) => p.id === newId);
+  assert.equal(robin.standing, 'met');
+  assert.ok(r.data.people.length >= 40);
+});
+
+await test('replies are refused once a session has passed', async () => {
+  const r = await call('/api/sessions', { method: 'POST', cookie: umpire, body: { sessionId, response: 'not_going' } });
+  assert.equal(r.status, 400);
+  delete env.TODAY;
+});
+
 await test('signing out ends the session', async () => {
   const c = await signIn('jamie.basely@example.com');
   await call('/api/auth/sign-out', { method: 'POST', cookie: c });
