@@ -14,7 +14,7 @@
 <link rel="icon" href="/img/abu-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="app-version" content="0.2.0">
+<meta name="app-version" content="0.3.0">
 <style>
 :root{
   --g:#1b6b23;--g2:#14532d;--g3:#0f3d22;--gold:#ffc800;--gold2:#e0a800;
@@ -194,6 +194,79 @@ textarea{min-height:90px;resize:vertical}
 .mini i{display:block;height:100%;background:var(--g)}
 td a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--muted)}
 
+/* Lessons, quizzes, animations */
+.lesson h3{margin:0 0 8px;font-size:1.2rem}
+.lesson h4{margin:16px 0 6px}
+.lesson p{margin:0 0 10px}
+.lesson .lead{font-size:1.08rem;font-weight:600}
+.lprog{display:flex;align-items:center;gap:10px;margin:-4px 2px 12px}
+.lprog .meter{flex:1;margin:0}
+.lprog span{font-size:.85rem;white-space:nowrap}
+.tipbox{background:#fff7d6;border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;margin:12px 0;color:#3d3200}
+:root[data-theme=dark] .tipbox{background:#2e2810;color:#f3e3a3}
+.qhead{margin-top:18px}
+.quiz .qstem{font-weight:650;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 13px;min-height:46px;cursor:pointer;font:inherit;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--g)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#1b6b23;background:#e5f4e4;color:#0f3d14;font-weight:650}
+.opt.wrong{border-color:#c0392b;background:#fbe1de;color:#6b1a12}
+:root[data-theme=dark] .opt.right{background:#1d3a20;color:#c7f0c9}
+:root[data-theme=dark] .opt.wrong{background:#3f1a17;color:#ffc4bd}
+.fbox{border-radius:10px;padding:11px 13px;margin-top:10px;background:var(--tint)}
+.fbox.ok{border-left:4px solid var(--g)}
+.fbox.no{border-left:4px solid #c0392b}
+.anim{margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.anim svg{display:block;width:100%;height:auto;max-height:420px;cursor:pointer;background:#6aa35a}
+.anim .cap{min-height:2.6em;padding:8px 12px;font-weight:650;border-top:1px solid var(--line)}
+.anim.moment .cap{background:#fff4c7;color:#3d3200}
+:root[data-theme=dark] .anim.moment .cap{background:#3a3214;color:#ffe48a}
+.anim .ctl{display:flex;align-items:center;gap:10px;padding:6px 10px 10px}
+.anim .pbtn,.anim .sbtn{flex:none;min-width:44px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.anim .pbtn{background:var(--g);border-color:var(--g);color:#fff}
+.anim .pbtn svg{width:20px;height:20px}
+.anim .sbtn.on{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.anim .scrub{position:relative;flex:1}
+.anim .scrub input{width:100%;accent-color:var(--g)}
+.anim .scrub i{position:absolute;top:-4px;width:3px;height:8px;background:var(--gold2);border-radius:2px;pointer-events:none}
+.anim .desc{padding:0 12px 10px;font-size:.88rem;color:var(--ink2)}
+.fig{margin:12px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;font-weight:600;margin-top:4px}
+.mod.open{cursor:pointer}
+.mod.open:hover{border-color:var(--g)}
+.examcard{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;margin:8px 0 4px;border-color:var(--g)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);font-weight:700;font-size:.82rem;cursor:pointer}
+.dot.ok{background:#1b6b23;border-color:#1b6b23;color:#fff}
+.dot.no{background:#c0392b;border-color:#c0392b;color:#fff}
+.dot.cur{outline:3px solid var(--gold);outline-offset:1px}
+.pager{justify-content:space-between}
+.pager:has(> :only-child){justify-content:flex-end}
+.qrev .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.qrev .id{font-size:.78rem;color:var(--muted);font-weight:700}
+.qopts{margin:0 0 8px;padding-left:22px}
+.qopts li{margin:3px 0}
+.qopts li.right{color:var(--g);font-weight:650}
+/* Certificate */
+.cert{background:#fff;color:#111;border:2px solid #1b6b23;outline:6px solid #e8f2e9;outline-offset:-12px;border-radius:6px;max-width:760px;margin:10px auto;padding:44px 40px 34px;text-align:center}
+.cert .clogo{height:120px}
+.cert .ckind{letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#1b6b23;font-weight:700;margin-top:14px}
+.cert .cname{font-size:2rem;font-weight:800;margin:12px 0 4px}
+.cert .ctext{color:#555}
+.cert .ctitle{font-size:1.5rem;font-weight:750;color:#1b6b23;margin:4px 0 12px}
+.cert .cmeta{color:#444;font-size:.92rem}
+.cert .cfoot{display:flex;gap:16px;align-items:center;justify-content:center;text-align:left;margin-top:22px;font-size:.85rem;color:#333}
+.cert .ccode{font-family:ui-monospace,monospace;font-size:1.05rem;font-weight:700;letter-spacing:.08em}
+@media (max-width:640px){.cert{padding:30px 18px 24px}.cert .cname{font-size:1.5rem}.cert .clogo{height:90px}.cert .cfoot{flex-direction:column;text-align:center}}
+@media print{
+  header.hero,nav.bar,footer,.noprint,.toast{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .cert{margin:0 auto;border-width:2px}
+}
+
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--g3);color:#fff;padding:11px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:50;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px)}
 .toast button{background:var(--gold);color:#1a1a1a;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
 footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.82rem}
@@ -231,6 +304,8 @@ footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -313,7 +388,7 @@ document.addEventListener('click', (e) => {
 });
 
 function drawTabs() {
-  const r = route();
+  const r = { exam: 'learn', certificate: 'record' }[route()] || route();
   const roles = state.me ? state.me.person.roles : [];
   const tabs = state.me ? TABS.filter((t) => !t.role || roles.includes(t.role)) : [];
   $('#tabscroll').innerHTML = tabs.map((t) =>
@@ -330,13 +405,18 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('compact', !e.i
 
 async function render() {
   const r = route();
+  if (r === 'verify' && !state.me) {
+    const s0 = await api('/api/session', { quiet: true });
+    if (s0.data.signedIn) state.me = (await api('/api/me')).data;
+    return renderVerify();
+  }
   if (!state.me && r !== 'signin') {
     const s = await api('/api/session', { quiet: true });
     if (s.data.signedIn) state.me = (await api('/api/me')).data;
     if (!state.me) { location.replace('#/signin'); return renderSignIn(); }
   }
   drawTabs();
-  const views = { home: renderHome, learn: renderLearn, training: renderTraining, record: renderRecord, admin: renderAdmin, settings: renderSettings, signin: renderSignIn };
+  const views = { home: renderHome, learn: renderLearn, training: renderTraining, record: renderRecord, admin: renderAdmin, settings: renderSettings, signin: renderSignIn, exam: renderExam, certificate: renderCertificate, verify: renderVerify };
   (views[r] || renderHome)();
   $('#app').focus({ preventScroll: true });
 }
@@ -485,31 +565,12 @@ async function renderHome() {
     <h2 class="band">${icon('record')}Your pathway</h2>
     <div class="path" role="list">${steps.map((s, i) => `${i ? '<span class="arrow" aria-hidden="true"></span>' : ''}<div role="listitem" class="step ${i === at ? 'now' : i < at ? 'done' : ''}"><b>${s}</b><small>${i === at ? 'Your level' : i < at ? 'Done' : i === at + 1 ? 'Next step' : ''}</small></div>`).join('')}</div>
     <h2 class="band">${icon('learn')}Up next</h2>
-    ${nm ? `<div class="card mod"><a class="linkr" href="#/learn" onclick="buzz()">All modules ›</a>
+    ${nm ? `<div class="card mod ${modOpen(nm) ? 'open' : ''}" ${modOpen(nm) ? `data-mod="${nm.id}" role="link" tabindex="0"` : ''}><a class="linkr" href="#/learn" onclick="event.stopPropagation();buzz()">All modules ›</a>
       <div class="id">${esc(nm.id)} · ${esc(nm.level)}${nm.stream !== 'Both' ? ' · ' + esc(nm.stream) + ' stream' : ''}</div>
-      <h3>${esc(nm.title)}</h3><div class="meta"><span class="tag soon">Coming in the pilot</span>${nm.main_format.split(', ').map((f) => `<span class="tag">${esc(f[0].toUpperCase() + f.slice(1))}</span>`).join('')}</div>
+      <h3>${esc(nm.title)}</h3><div class="meta">${STATUS_TAG(nm)}${nm.main_format.split(', ').map((f) => `<span class="tag">${esc(f[0].toUpperCase() + f.slice(1))}</span>`).join('')}</div>
       <div class="focus"><b>Game focus:</b> ${esc(nm.game_focus)}</div></div>` : `<div class="card empty">You're up to date.</div>`}`;
   bindSessRows();
-}
-
-async function renderLearn() {
-  if (!state.modules) state.modules = (await api('/api/modules')).data.modules || [];
-  const levels = ['Community', 'Association', 'State'];
-  const mods = state.modules.filter((m) => m.level === state.level);
-  const groups = state.level === 'Association'
-    ? [['Base stream', mods.filter((m) => m.stream === 'Base')], ['Plate stream', mods.filter((m) => m.stream === 'Plate')], ['SA endorsement', mods.filter((m) => m.endorsement)]]
-    : [['Core modules', mods.filter((m) => !m.endorsement)], ['SA endorsement', mods.filter((m) => m.endorsement)]];
-  $('#app').innerHTML = `
-    <h2 class="band">${icon('learn')}Learn</h2>
-    <p class="muted" style="margin:0 2px 8px">Each module is 20 to 45 minutes: watch, try it, use it in your next game, then rate how it went. Lessons open as the pilot goes live.</p>
-    <div class="chips" role="tablist">${levels.map((l) => `<button class="chip ${l === state.level ? 'on' : ''}" role="tab" aria-selected="${l === state.level}" data-level="${l}">${l}</button>`).join('')}</div>
-    ${groups.filter((g) => g[1].length).map(([name, list]) => `<h3 class="sub">${name}</h3>
-      <div class="grid g2">${list.map((m) => `<article class="card mod">
-        <div class="top"><span class="id">${esc(m.id)}</span><span class="tag soon">Coming soon</span></div>
-        <h3>${esc(m.title)}</h3>
-        <div class="meta">${m.main_format.split(', ').map((f) => `<span class="tag">${esc(f[0].toUpperCase() + f.slice(1))}</span>`).join('')}</div>
-        <div class="focus"><b>Game focus:</b> ${esc(m.game_focus)}</div></article>`).join('')}</div>`).join('')}`;
-  document.querySelectorAll('[data-level]').forEach((b) => b.onclick = () => { buzz(); state.level = b.dataset.level; store.set('learnLevel', state.level); renderLearn(); });
+  document.querySelectorAll('[data-mod]').forEach((el) => { el.onclick = () => { buzz(); go('learn/' + el.dataset.mod); window.scrollTo({ top: 0 }); }; });
 }
 
 async function renderRecord() {
@@ -535,7 +596,7 @@ async function renderRecord() {
     ${endorsements.length ? `<div class="grid g4">${endorsements.map((e) => `<div class="card"><b>${esc(e.code)}</b> · ${esc(e.level)}<div class="muted">Valid until ${fmtDate(e.valid_until)}</div></div>`).join('')}</div>`
       : `<div class="card empty">${icon('diamond')}<div>Your state endorsement will show here once you complete it.</div></div>`}
     <h2 class="band">${icon('cert')}Certificates</h2>
-    ${certificates.length ? `<div class="grid g2">${certificates.map((c) => `<div class="card"><b>${esc(c.title)}</b><div class="muted">Issued ${fmtDate(c.issued_at.slice(0,10))} · code ${esc(c.id)}</div></div>`).join('')}</div>`
+    ${certificates.length ? `<div class="grid g2">${certificates.map((c) => `<a class="card" href="#/certificate/${c.id}" onclick="buzz()" style="color:inherit;text-decoration:none"><b>${esc(c.title)}</b><div class="muted">Issued ${fmtDate(c.issued_at.slice(0,10))} · code ${esc(c.id)}</div><span class="linkr">View and print ›</span></a>`).join('')}</div>`
       : `<div class="card empty">${icon('cert')}<div>Your certificates will appear here the moment you pass an exam.</div></div>`}
     <h2 class="band">${icon('learn')}Exams</h2>
     ${exams.length ? `<div class="tablewrap"><table><thead><tr><th>Exam</th><th>Attempts</th><th>Result</th></tr></thead><tbody>${exams.map((x) => `<tr><td>${esc(x.exam_id)}</td><td class="n">${x.tries}</td><td>${x.passed ? 'Passed' : 'Not yet'}</td></tr>`).join('')}</tbody></table></div>`
@@ -803,7 +864,7 @@ async function sessionForm(id) {
 
 /* ---------- admin ---------- */
 function adminChips(cur) {
-  const c = [['admin', 'Umpires'], ['admin/hours', 'Training hours'], ['admin/import', 'Import']];
+  const c = [['admin', 'Umpires'], ['admin/hours', 'Training hours'], ['admin/content', 'Content'], ['admin/import', 'Import']];
   return `<div class="chips" role="tablist">${c.map(([r, l]) => `<a class="chip ${cur === r ? 'on' : ''}" role="tab" aria-selected="${cur === r}" href="#/${r}" onclick="buzz()" style="text-decoration:none">${l}</a>`).join('')}</div>`;
 }
 
@@ -813,6 +874,7 @@ async function renderAdmin() {
   if (p[1] === 'person') return personPage(p[2] === 'new' ? null : Number(p[2]));
   if (p[1] === 'hours') return adminHours();
   if (p[1] === 'import') return adminImport();
+  if (p[1] === 'content') return adminContent();
   state.people = (await api('/api/admin/people')).data.people || [];
   const ppl = state.people.filter((x) => x.active);
   const byLevel = ['Community', 'Association', 'State', 'National', 'None'].map((l) => ({ label: l === 'None' ? 'Not yet' : l, value: ppl.filter((x) => x.level === l).length }));
@@ -1001,6 +1063,611 @@ function adminImport() {
   };
   $('#check').onclick = () => send(true);
   $('#import').onclick = () => send(false);
+}
+
+/* ---------- QR code (byte mode, error correction M, versions 1 to 10) ---------- */
+const QR = (() => {
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+  const BLOCKS = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const rawModules = (v) => {
+    let r = (16 * v + 128) * v + 64;
+    if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+    return r;
+  };
+  const dataCodewords = (v) => Math.floor(rawModules(v) / 8) - ECC[v] * BLOCKS[v];
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= ((y >>> i) & 1) * x; } return z; };
+  const divisor = (d) => {
+    const r = new Array(d).fill(0); r[d - 1] = 1; let root = 1;
+    for (let i = 0; i < d; i++) { for (let j = 0; j < d; j++) { r[j] = mul(r[j], root); if (j + 1 < d) r[j] ^= r[j + 1]; } root = mul(root, 2); }
+    return r;
+  };
+  const remainder = (data, div) => {
+    const r = div.map(() => 0);
+    for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); }
+    return r;
+  };
+  const alignPos = (v) => {
+    if (v === 1) return [];
+    const n = Math.floor(v / 7) + 2;
+    const step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2;
+    const r = [6];
+    for (let p = v * 4 + 10; r.length < n; p -= step) r.splice(1, 0, p);
+    return r;
+  };
+  function encode(text) {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 1;
+    for (; v <= 10; v++) if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= dataCodewords(v) * 8) break;
+    if (v > 10) throw new Error('Text too long for this QR encoder');
+    const bits = [];
+    const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach((b) => put(b, 8));
+    const cap = dataCodewords(v) * 8;
+    put(0, Math.min(4, cap - bits.length));
+    put(0, (8 - (bits.length % 8)) % 8);
+    for (let pad = 0xec; bits.length < cap; pad ^= 0xec ^ 0x11) put(pad, 8);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+    // Error correction, then interleave the blocks.
+    const nb = BLOCKS[v], el = ECC[v], raw = Math.floor(rawModules(v) / 8);
+    const nShort = nb - (raw % nb), shortLen = Math.floor(raw / nb), div = divisor(el);
+    const blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) {
+      const dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length;
+      const ecc = remainder(dat, div); if (i < nShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    const words = [];
+    for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - el || j >= nShort) words.push(b[i]); });
+    // Function patterns.
+    const size = v * 4 + 17;
+    const m = Array.from({ length: size }, () => new Array(size).fill(false));
+    const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+    const set = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    const finder = (x, y) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x + dx, yy = y + dy; if (xx >= 0 && xx < size && yy >= 0 && yy < size) set(xx, yy, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    const ap = alignPos(v), last = ap.length - 1;
+    ap.forEach((a, i) => ap.forEach((b, j) => {
+      if ((i === 0 && j === 0) || (i === 0 && j === last) || (i === last && j === 0)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }));
+    const format = (mask) => {
+      const d = (0 << 3) | mask; // level M = 0
+      let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412, bit = (i) => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+      set(8, size - 8, true);
+    };
+    format(0);
+    if (v >= 7) {
+      let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1f25);
+      const b = (v << 12) | r;
+      for (let i = 0; i < 18; i++) { const d = ((b >>> i) & 1) === 1, a = size - 11 + (i % 3), c = Math.floor(i / 3); set(a, c, d); set(c, a, d); }
+    }
+    // Data, in the zig-zag order.
+    let i = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!fn[y][x] && i < words.length * 8) { m[y][x] = ((words[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    const masks = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+      (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+      (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0];
+    const apply = (k) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && masks[k](x, y)) m[y][x] = !m[y][x]; };
+    const penalty = () => {
+      let p = 0, dark = 0;
+      for (let y = 0; y < size; y++) for (let dir = 0; dir < 2; dir++) {
+        let run = 1;
+        for (let x = 1; x <= size; x++) {
+          const same = x < size && (dir ? m[x][y] === m[x - 1][y] : m[y][x] === m[y][x - 1]);
+          if (same) run++; else { if (run >= 5) p += run - 2; run = 1; }
+        }
+      }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = m[y][x]; if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) p += 3; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (m[y][x]) dark++;
+      return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    };
+    let best = 0, bestP = Infinity;
+    for (let k = 0; k < 8; k++) { apply(k); format(k); const p = penalty(); if (p < bestP) { bestP = p; best = k; } apply(k); }
+    apply(best); format(best);
+    return m;
+  }
+  function svg(text, px = 4, label = '') {
+    const m = encode(text), n = m.length, q = 4, s = n + q * 2;
+    let d = '';
+    m.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x + q} ${y + q}h1v1h-1z`; }));
+    return `<svg viewBox="0 0 ${s} ${s}" width="${s * px}" height="${s * px}" role="img" aria-label="${esc(label || 'QR code')}" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  }
+  return { encode, svg };
+})();
+
+/* ---------- animation engine: plays from data (positions over time, in feet, home plate at 0,0) ---------- */
+const VIEWS = { infield: [-118, -32, 236, 190], full: [-265, -42, 530, 400] };
+const ROLE = {
+  umpire: { fill: '#111', text: '#fff', r: 7.5 },
+  fielder: { fill: '#1b6b23', text: '#fff', r: 7.5 },
+  runner: { fill: '#ffc800', text: '#1a1a1a', r: 7.5 },
+};
+function fieldSvg(view) {
+  const P = (x, y) => `${x},${-y}`;
+  const b1 = [63.64, 63.64], b2 = [0, 127.28], b3 = [-63.64, 63.64];
+  const far = view === 'full' ? 300 : 160;
+  const base = ([x, y]) => `<rect x="${x - 2.5}" y="${-y - 2.5}" width="5" height="5" fill="#fff" stroke="#8a7a5a" stroke-width=".6" transform="rotate(45 ${x} ${-y})"/>`;
+  return `
+    <rect x="-400" y="-400" width="800" height="800" fill="#6aa35a"/>
+    ${view === 'full' ? `<path d="M0,0 L${P(-212, 212)} A300,300 0 0 1 ${P(212, 212)} Z" fill="#79b265" stroke="#e7f0dc" stroke-width="2"/>` : ''}
+    <path d="M0,0 L${P(-95, 95)} A134,134 0 0 1 ${P(95, 95)} Z" fill="#c9a46a"/>
+    <path d="M${P(0, 15)} L${P(48, 63.6)} L${P(0, 112)} L${P(-48, 63.6)} Z" fill="#79b265"/>
+    <circle cx="0" cy="-60.5" r="9" fill="#c9a46a"/>
+    <rect x="-1.2" y="-61" width="2.4" height=".9" fill="#fff"/>
+    <circle cx="0" cy="0" r="13" fill="#c9a46a"/>
+    <line x1="0" y1="0" x2="${far * .707}" y2="${-far * .707}" stroke="#fff" stroke-width="1.2"/>
+    <line x1="0" y1="0" x2="${-far * .707}" y2="${-far * .707}" stroke="#fff" stroke-width="1.2"/>
+    ${base(b1)}${base(b2)}${base(b3)}
+    <path d="M-1.7,0 L1.7,0 L1.7,1.4 L0,2.8 L-1.7,1.4 Z" fill="#fff" transform="translate(0,-1) scale(1,-1)"/>`;
+}
+function at(path, t) { // linear interpolation between keyframes [t, x, y]
+  if (t <= path[0][0]) return [path[0][1], path[0][2]];
+  for (let i = 1; i < path.length; i++) {
+    const [t1, x1, y1] = path[i - 1], [t2, x2, y2] = path[i];
+    if (t <= t2) { const f = t2 === t1 ? 1 : (t - t1) / (t2 - t1); return [x1 + (x2 - x1) * f, y1 + (y2 - y1) * f]; }
+  }
+  const l = path[path.length - 1]; return [l[1], l[2]];
+}
+function mountAnim(box, scene) {
+  const [vx, vy, vw, vh] = VIEWS[scene.view] || VIEWS.infield;
+  const D = scene.duration;
+  const marks = scene.marks || [];
+  box.classList.add('anim');
+  box.innerHTML = `
+    <svg viewBox="${vx} ${-(vy + vh)} ${vw} ${vh}" role="img" aria-label="${esc(scene.title)}">${fieldSvg(scene.view)}<g class="trail"></g><g class="actors"></g></svg>
+    <div class="cap" aria-live="polite"></div>
+    <div class="ctl">
+      <button class="pbtn" aria-label="Play">${icon('play')}</button>
+      <div class="scrub"><input type="range" min="0" max="${D}" step="0.02" value="0" aria-label="Position in the play">
+        ${marks.map(([t, l]) => `<i style="left:${(100 * t / D).toFixed(2)}%" title="${esc(l)}"></i>`).join('')}</div>
+      <button class="sbtn" aria-pressed="false" title="Half speed">½×</button>
+    </div>
+    <details class="desc"><summary>Describe this play</summary><p>${esc(scene.description)}</p></details>`;
+  const svg = box.querySelector('svg'), g = box.querySelector('.actors'), tr = box.querySelector('.trail');
+  const cap = box.querySelector('.cap'), range = box.querySelector('input'), pbtn = box.querySelector('.pbtn'), sbtn = box.querySelector('.sbtn');
+  let t = 0, playing = false, last = 0, speed = 1, raf = 0;
+  const draw = () => {
+    let html = '', trail = '';
+    for (const a of scene.actors) {
+      if (a.path[0][0] > t + 1e-6 && a.role !== 'ball') continue;
+      const [x, y] = at(a.path, t);
+      if (a.role === 'ball') {
+        const pts = []; for (let k = 6; k >= 0; k--) { const p = at(a.path, Math.max(0, t - k * 0.05)); pts.push(`${p[0].toFixed(1)},${(-p[1]).toFixed(1)}`); }
+        trail += `<polyline points="${pts.join(' ')}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
+        html += `<circle cx="${x}" cy="${-y}" r="2.6" fill="#fff" stroke="#333" stroke-width=".7"/>`;
+      } else {
+        const st = ROLE[a.role] || ROLE.fielder;
+        html += `<g transform="translate(${x.toFixed(1)},${(-y).toFixed(1)})"><circle r="${st.r}" fill="${st.fill}" stroke="#fff" stroke-width="1.2"/><text text-anchor="middle" dy="2.6" font-size="7" font-weight="700" fill="${st.text}">${esc(a.id)}</text></g>`;
+      }
+    }
+    g.innerHTML = html; tr.innerHTML = trail;
+    const c = (scene.captions || []).filter(([ct]) => ct <= t + 1e-6).pop();
+    cap.textContent = c ? c[1] : '';
+    range.value = t;
+    const hit = marks.find(([mt]) => Math.abs(mt - t) < 0.12);
+    box.classList.toggle('moment', !!hit);
+  };
+  const frame = (now) => {
+    if (!playing) return;
+    t = Math.min(D, t + ((now - last) / 1000) * speed); last = now;
+    draw();
+    if (t >= D) { setPlaying(false); return; }
+    raf = requestAnimationFrame(frame);
+  };
+  const setPlaying = (p) => {
+    playing = p;
+    pbtn.innerHTML = icon(p ? 'pause' : (t >= D ? 'replay' : 'play'));
+    pbtn.setAttribute('aria-label', p ? 'Pause' : t >= D ? 'Replay' : 'Play');
+    if (p) { if (t >= D) t = 0; last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
+  };
+  pbtn.onclick = () => { buzz(); setPlaying(!playing); };
+  sbtn.onclick = () => { buzz(); speed = speed === 1 ? 0.5 : 1; sbtn.setAttribute('aria-pressed', speed !== 1); sbtn.classList.toggle('on', speed !== 1); };
+  range.oninput = () => { setPlaying(false); t = Number(range.value); draw(); pbtn.innerHTML = icon('play'); };
+  svg.onclick = () => { buzz(); setPlaying(!playing); };
+  // Motion only when asked: start paused, and with reduced motion show the end state.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) t = D;
+  draw(); setPlaying(false);
+}
+
+/* ---------- signal figures and the strike zone ---------- */
+const FIG = {
+  strike: { r: [[36, 44], [34, 20]], l: [[74, 66], [74, 86]], fist: 'r', cap: 'Strike or out: right arm up, fist closed, like knocking on a door' },
+  safe: { r: [[34, 45], [8, 45]], l: [[86, 45], [112, 45]], cap: 'Safe: both arms swept out, palms down' },
+  fair: { r: [[34, 44], [8, 40]], l: [[74, 66], [74, 86]], point: 'r', cap: 'Fair: point into fair territory, no voice' },
+  foul: { r: [[44, 24], [40, 2]], l: [[76, 24], [80, 2]], open: true, cap: 'Foul or time: both arms up, palms forward' },
+  play: { r: [[40, 52], [18, 46]], l: [[74, 66], [74, 86]], point: 'r', cap: 'Play: point at the pitcher and call "play"' },
+  count: { r: [[38, 30], [34, 8]], l: [[82, 30], [86, 8]], open: true, nums: ['1', '2'], cap: 'Count 2 and 1: strikes on your right hand, balls on your left' },
+};
+function figure(key) {
+  if (key === 'zone') return zoneFigure();
+  const f = FIG[key];
+  if (!f) return '';
+  const arm = (a, side) => `<polyline points="60,44 ${a[0][0]},${a[0][1]} ${a[1][0]},${a[1][1]}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<circle cx="${a[1][0]}" cy="${a[1][1]}" r="${(f.fist === side) ? 6 : 5}" fill="${f.fist === side ? 'var(--g)' : 'currentColor'}"/>`;
+  const nums = f.nums ? `<g font-size="11" font-weight="800" text-anchor="middle">
+      <circle cx="${f.r[1][0]}" cy="${f.r[1][1] - 2}" r="9" fill="var(--gold)"/><text x="${f.r[1][0]}" y="${f.r[1][1] + 2}" fill="#1a1a1a">${f.nums[0]}</text>
+      <circle cx="${f.l[1][0]}" cy="${f.l[1][1] - 2}" r="9" fill="var(--gold)"/><text x="${f.l[1][0]}" y="${f.l[1][1] + 2}" fill="#1a1a1a">${f.nums[1]}</text></g>
+      <text x="${f.r[1][0]}" y="138" font-size="8" text-anchor="middle" fill="var(--muted)">strikes</text><text x="${f.l[1][0]}" y="138" font-size="8" text-anchor="middle" fill="var(--muted)">balls</text>` : '';
+  return `<figure class="fig"><svg viewBox="-4 -6 128 150" width="190" role="img" aria-label="${esc(f.cap)}" style="color:var(--ink)">
+      <circle cx="60" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="5"/>
+      <rect x="52" y="9" width="16" height="6" rx="3" fill="currentColor"/>
+      <line x1="60" y1="38" x2="60" y2="92" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <polyline points="47,130 60,92 73,130" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      ${arm(f.r, 'r')}${arm(f.l, 'l')}${nums}</svg>
+    <figcaption>${esc(f.cap)}<br><span class="muted">Drawn facing you, so the umpire's right arm is on your left.</span></figcaption></figure>`;
+}
+function zoneFigure() {
+  return `<figure class="fig"><svg viewBox="0 0 260 230" width="300" role="img" aria-label="Strike zone from behind the catcher: the zone is the box over home plate, from the hollow below the kneecap to halfway between the top of the shoulders and the top of the pants. A pitch clipping the edge is a strike; a high pitch and a bounced pitch are balls." style="color:var(--ink);font-size:9px">
+    <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+      <circle cx="40" cy="38" r="12"/><path d="M40 50 V128 M40 70 L64 86 M40 128 L28 196 M40 128 L54 196"/></g>
+    <line x1="18" y1="62" x2="250" y2="62" stroke="var(--muted)" stroke-dasharray="4 3"/>
+    <line x1="18" y1="92" x2="250" y2="92" stroke="var(--muted)" stroke-dasharray="4 3"/>
+    <line x1="18" y1="77" x2="250" y2="77" stroke="var(--g)" stroke-width="1.5"/>
+    <line x1="18" y1="168" x2="250" y2="168" stroke="var(--g)" stroke-width="1.5"/>
+    <rect x="98" y="77" width="64" height="91" fill="var(--g)" fill-opacity=".14" stroke="var(--g)" stroke-width="2"/>
+    <path d="M98 204 H162 V210 L130 222 L98 210 Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="98" y1="168" x2="98" y2="204" stroke="var(--g)" stroke-dasharray="3 3"/><line x1="162" y1="168" x2="162" y2="204" stroke="var(--g)" stroke-dasharray="3 3"/>
+    <text x="170" y="58" fill="var(--muted)">top of shoulders</text><text x="170" y="74" fill="var(--g)" font-weight="700">top of the zone</text>
+    <text x="170" y="102" fill="var(--muted)">top of the pants</text><text x="170" y="164" fill="var(--g)" font-weight="700">hollow below kneecap</text>
+    <circle cx="164" cy="120" r="7" fill="#fff" stroke="#1b6b23" stroke-width="2"/><text x="176" y="124" fill="#1b6b23" font-weight="700">strike: clips the edge</text>
+    <circle cx="130" cy="62" r="7" fill="#fff" stroke="#b42318" stroke-width="2"/><text x="112" y="50" fill="#b42318" font-weight="700">ball: too high</text>
+    <path d="M70 150 Q86 196 100 198 Q116 170 128 140" fill="none" stroke="#b42318" stroke-dasharray="3 3"/><circle cx="128" cy="140" r="7" fill="#fff" stroke="#b42318" stroke-width="2"/>
+    <text x="40" y="214" fill="#b42318" font-weight="700">ball: bounced first</text>
+  </svg><figcaption>The zone from behind the catcher: a box over the plate, set from the batter's stance as they get ready to swing.</figcaption></figure>`;
+}
+
+/* ---------- learning ---------- */
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const canPreview = () => hasRole('admin');
+const modOpen = (m) => m.status === 'Live' || canPreview();
+const STATUS_TAG = (m) => m.my_status === 'completed' ? '<span class="tag done">Completed ✓</span>'
+  : m.my_status === 'started' ? '<span class="tag">In progress</span>'
+  : m.status === 'Live' ? '<span class="tag">Start</span>'
+  : m.status === 'In review' && canPreview() ? '<span class="tag soon">In review: preview</span>' : '<span class="tag soon">Coming soon</span>';
+
+async function renderLearn() {
+  const p = parts();
+  if (p[1]) return modulePage(p[1]);
+  state.modules = (await api('/api/modules')).data.modules || [];
+  const levels = ['Community', 'Association', 'State'];
+  const mods = state.modules.filter((m) => m.level === state.level);
+  const groups = state.level === 'Association'
+    ? [['Base stream', mods.filter((m) => m.stream === 'Base')], ['Plate stream', mods.filter((m) => m.stream === 'Plate')], ['SA endorsement', mods.filter((m) => m.endorsement)]]
+    : [['Core modules', mods.filter((m) => !m.endorsement)], ['SA endorsement', mods.filter((m) => m.endorsement)]];
+  const comm = state.level === 'Community' ? state.modules.filter((m) => m.level === 'Community' && (!m.endorsement || m.endorsement === state.me.person.state)) : [];
+  const done = comm.filter((m) => m.my_status === 'completed').length;
+  $('#app').innerHTML = `
+    <h2 class="band">${icon('learn')}Learn</h2>
+    <p class="muted" style="margin:0 2px 8px">Each module is 20 to 45 minutes: watch, try it, use it in your next game, then rate how it went.</p>
+    <div class="chips" role="tablist">${levels.map((l) => `<button class="chip ${l === state.level ? 'on' : ''}" role="tab" aria-selected="${l === state.level}" data-level="${l}">${l}</button>`).join('')}</div>
+    ${state.level === 'Community' ? `<a class="card examcard" href="#/exam/community-check" onclick="buzz()">${donut(done, comm.length, 56)}
+      <div><b>Community online check</b><div class="muted">${done < comm.length ? `Complete all ${comm.length} modules to unlock it: ${done} done.` : 'Unlocked: 15 questions, open book, 80% to pass.'}</div></div><span class="linkr" style="margin-left:auto">›</span></a>` : ''}
+    ${groups.filter((g) => g[1].length).map(([name, list]) => `<h3 class="sub">${name}</h3>
+      <div class="grid g2">${list.map((m) => `<article class="card mod ${modOpen(m) ? 'open' : ''}" ${modOpen(m) ? `data-mod="${m.id}" role="link" tabindex="0"` : ''}>
+        <div class="top"><span class="id">${esc(m.id)}</span>${STATUS_TAG(m)}</div>
+        <h3>${esc(m.title)}</h3>
+        <div class="meta">${m.main_format.split(', ').map((f) => `<span class="tag">${esc(f[0].toUpperCase() + f.slice(1))}</span>`).join('')}</div>
+        <div class="focus"><b>Game focus:</b> ${esc(m.game_focus)}</div></article>`).join('')}</div>`).join('')}`;
+  document.querySelectorAll('[data-level]').forEach((b) => b.onclick = () => { buzz(); state.level = b.dataset.level; store.set('learnLevel', state.level); renderLearn(); });
+  document.querySelectorAll('[data-mod]').forEach((el) => {
+    const open = () => { buzz(); go('learn/' + el.dataset.mod); window.scrollTo({ top: 0 }); };
+    el.onclick = open; el.onkeydown = (e) => { if (e.key === 'Enter') open(); };
+  });
+}
+
+// One question, marked by the server. onDone(correct) runs after the umpire answers.
+function quizBox(el, q, onDone) {
+  el.innerHTML = `<div class="quiz"><p class="qstem">${md(q.stem)}</p>
+    <div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${md(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`;
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = async () => {
+    buzz();
+    el.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+    const r = await (q.attemptId
+      ? api('/api/exam', { method: 'POST', body: { action: 'answer', attemptId: q.attemptId, position: q.position, choice: Number(b.dataset.i) } })
+      : api('/api/practice', { method: 'POST', body: { id: q.id, version: q.version, order: q.order, choice: Number(b.dataset.i) } }));
+    if (!r.ok) { toast(r.data.error); el.querySelectorAll('.opt').forEach((x) => (x.disabled = false)); return; }
+    showFeedback(el, Number(b.dataset.i), r.data);
+    if (onDone) onDone(r.data.correct, r.data, Number(b.dataset.i));
+  });
+}
+function showFeedback(el, choice, res) {
+  el.querySelectorAll('.opt').forEach((x, i) => {
+    x.disabled = true;
+    if (i === res.correctIndex) x.classList.add('right');
+    else if (i === choice) x.classList.add('wrong');
+  });
+  el.querySelector('.fb').innerHTML = `<div class="fbox ${res.correct ? 'ok' : 'no'}"><b>${res.correct ? 'Correct.' : 'Not quite.'}</b> ${md(res.explanation)}</div>`;
+}
+
+async function modulePage(id) {
+  const [lr, mods] = await Promise.all([fetch(`/lessons/${encodeURIComponent(id)}.json`, { cache: 'no-cache' }), state.modules ? Promise.resolve(null) : api('/api/modules')]);
+  if (mods) state.modules = mods.data.modules || [];
+  const m = (state.modules || []).find((x) => x.id === id);
+  if (!lr.ok || !m) { $('#app').innerHTML = `<a class="back" href="#/learn">‹ Learn</a><div class="card empty">This module isn't written yet.</div>`; return; }
+  if (!modOpen(m)) { $('#app').innerHTML = `<a class="back" href="#/learn">‹ Learn</a><div class="card empty">This module opens once it has been reviewed.</div>`; return; }
+  const L = await lr.json();
+  const key = 'page.' + id;
+  const total = L.pages.length + 2; // intro, pages, then practice and finish
+  let page = Math.min(store.get(key, 0), total - 1);
+  if (m.my_status === 'not started' && m.status === 'Live') api('/api/modules', { method: 'POST', body: { moduleId: id, action: 'start' } });
+  const show = async () => {
+    store.set(key, page);
+    const pct = Math.round((100 * page) / (total - 1));
+    let body = '';
+    if (page === 0) {
+      body = `<div class="card lesson">${m.status !== 'Live' ? '<p class="note">Preview: this module is still in review, so umpires can\'t see it yet.</p>' : ''}
+        <h3>${esc(L.title)}</h3><p class="lead">${esc(L.can)}</p>
+        <p class="muted">About ${L.minutes} minutes · ${L.pages.length} short pages, a practice quiz, then your game focus.</p>
+        <h4>You'll be able to</h4><ul>${L.outcomes.map((o) => `<li>${esc(o.replace(/ \((Know|Apply|Master)\)$/, ''))}</li>`).join('')}</ul>
+        <p class="hint">Sources: ${L.sources.map(esc).join('; ')}.</p></div>`;
+    } else if (page <= L.pages.length) {
+      const pg = L.pages[page - 1];
+      body = `<div class="card lesson"><h3>${esc(pg.heading)}</h3>${pg.body.map((t) => `<p>${md(t)}</p>`).join('')}
+        ${pg.figure ? figure(pg.figure) : ''}${pg.anim ? '<div id="anim"></div>' : ''}
+        ${pg.tip ? `<div class="tipbox"><b>Tip</b> ${md(pg.tip)}</div>` : ''}
+        ${pg.check ? '<h4 class="qhead">Quick check</h4><div id="qc"></div>' : ''}</div>`;
+    } else {
+      body = `<div class="card lesson"><h3>Practice quiz</h3><p class="muted">5 questions from this module. They don't count for anything: get them wrong here, not in a game.</p><div id="pq"></div></div>
+        <div class="card lesson" style="margin-top:12px"><h3>Your game focus</h3><p class="lead">${esc(L.gameFocus)}</p>
+          <p>Work on this in your next game or drill. How confident do you feel about it right now?</p>
+          <div class="seg rate" role="group" aria-label="Confidence">${[[1, 'Not yet'], [2, 'A bit'], [3, 'Mostly'], [4, 'Confident']].map(([v, l]) => `<button data-r="${v}" class="${m.self_rating === v ? 'on' : ''}" aria-pressed="${m.self_rating === v}">${l}</button>`).join('')}</div>
+          <label for="refl">A note to yourself (optional)</label><textarea id="refl" maxlength="1000" placeholder="What will you try next game?"></textarea>
+          <div class="actions"><button class="btn" id="finish" ${m.self_rating ? '' : 'disabled'}>${m.my_status === 'completed' ? 'Update' : 'Finish module'}</button></div><div id="fm"></div></div>`;
+    }
+    $('#app').innerHTML = `
+      <a class="back" href="#/learn" onclick="buzz()">‹ Learn</a>
+      <h2 class="band">${icon('learn')}<span style="min-width:0">${esc(m.id)} · ${esc(m.title)}</span></h2>
+      <div class="lprog"><div class="meter"><i style="width:${pct}%"></i></div><span class="muted">${page === 0 ? 'Overview' : page <= L.pages.length ? `Page ${page} of ${L.pages.length}` : 'Practice and finish'}</span></div>
+      ${body}
+      <div class="actions pager">${page > 0 ? '<button class="btn ghost" id="prev">‹ Back</button>' : ''}${page < total - 1 ? `<button class="btn" id="next">${page === 0 ? 'Start' : 'Next ›'}</button>` : ''}</div>`;
+    if ($('#prev')) $('#prev').onclick = () => { buzz(); page--; show(); window.scrollTo({ top: 0 }); };
+    if ($('#next')) $('#next').onclick = () => { buzz(); page++; show(); window.scrollTo({ top: 0 }); };
+    const pg = L.pages[page - 1];
+    if (pg && pg.anim && $('#anim')) mountAnim($('#anim'), pg.anim);
+    if (pg && pg.check && $('#qc')) {
+      const r = await api(`/api/practice?ids=${pg.check}`);
+      const q = (r.data.questions || [])[0];
+      if (q) quizBox($('#qc'), q); else $('#qc').innerHTML = '<p class="muted">This question is still being reviewed.</p>';
+    }
+    if (page === total - 1) {
+      const r = await api(`/api/practice?module=${encodeURIComponent(id)}&n=5`);
+      const qs = r.data.questions || [];
+      let i = 0, right = 0;
+      const next = () => {
+        if (i >= qs.length) { $('#pq').innerHTML = qs.length ? `<div class="fbox ${right === qs.length ? 'ok' : ''}"><b>${right} of ${qs.length} right.</b> ${right === qs.length ? 'Nice work.' : 'Have another look at the pages you were unsure about.'} <button class="linkbtn" id="again">Try 5 more</button></div>` : '<p class="muted">No practice questions yet.</p>'; if ($('#again')) $('#again').onclick = () => show(); return; }
+        const holder = document.createElement('div');
+        $('#pq').innerHTML = `<div class="muted" style="font-size:.85rem;margin-bottom:6px">Question ${i + 1} of ${qs.length}</div>`;
+        $('#pq').appendChild(holder);
+        quizBox(holder, qs[i], (ok) => {
+          if (ok) right++;
+          const b = document.createElement('button'); b.className = 'btn ghost small'; b.style.marginTop = '10px'; b.textContent = i + 1 < qs.length ? 'Next question ›' : 'See my score';
+          b.onclick = () => { buzz(); i++; next(); };
+          holder.appendChild(b);
+        });
+      };
+      next();
+      let rating = m.self_rating || 0;
+      document.querySelectorAll('.rate button').forEach((b) => b.onclick = () => {
+        buzz(); rating = Number(b.dataset.r);
+        document.querySelectorAll('.rate button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+        $('#finish').disabled = false;
+      });
+      $('#finish').onclick = async () => {
+        buzz();
+        const r2 = await api('/api/modules', { method: 'POST', body: { moduleId: id, action: 'complete', rating, reflection: $('#refl').value } });
+        if (!r2.ok) { $('#fm').innerHTML = `<p class="err">${esc(r2.data.error)}</p>`; return; }
+        m.my_status = 'completed'; m.self_rating = rating;
+        state.me = (await api('/api/me')).data;
+        const left = state.modules.filter((x) => x.level === m.level && (!x.endorsement || x.endorsement === state.me.person.state) && x.my_status !== 'completed').length;
+        $('#fm').innerHTML = `<div class="fbox ok"><b>Module complete.</b> ${r2.data.hours ? `${hrs(r2.data.hours)} added to your training record. ` : ''}${m.level === 'Community' ? (left ? `${left} more to unlock the Community check.` : '<a href="#/exam/community-check">The Community check is unlocked ›</a>') : ''}</div>`;
+        toast('Module complete.');
+      };
+    }
+  };
+  show();
+}
+
+/* ---------- exams ---------- */
+async function renderExam() {
+  const p = parts();
+  const examId = p[1] || 'community-check';
+  const d = (await api(`/api/exam?id=${encodeURIComponent(examId)}`)).data;
+  if (!d.exam) { $('#app').innerHTML = `<div class="card empty">${esc(d.error || 'Not found.')}</div>`; return; }
+  const open = d.attempts.find((a) => !a.submitted_at);
+  const passed = d.attempts.find((a) => a.passed && !a.preview);
+  const canStart = (d.ready && d.open) || d.canPreview;
+  $('#app').innerHTML = `
+    <a class="back" href="#/learn" onclick="buzz()">‹ Learn</a>
+    <h2 class="band">${icon('cert')}${esc(d.exam.title)}</h2>
+    <div class="card">
+      <div class="tiles">
+        <div><div class="count">${d.exam.questions}</div><div class="muted">questions</div></div>
+        <div><div class="count">${Math.round(d.exam.passMark * 100)}%</div><div class="muted">to pass</div></div>
+        <div><div class="count">${d.exam.timeLimit ? d.exam.timeLimit + 'm' : '∞'}</div><div class="muted">${d.exam.timeLimit ? 'time limit' : 'no time limit'}</div></div>
+      </div>
+      <p>${d.exam.openBook ? 'Open book: you can look things up. ' : ''}Each question is marked as soon as you answer it, and you'll see why. Answers can't be changed once given. Pass and you're a Community umpire, with your certificate on the spot.</p>
+      ${passed ? `<p class="note">You've passed this check. You can sit it again for practice, but it won't change your record.</p>` : ''}
+      <h4>Modules to complete first</h4>
+      <ul class="att">${d.modules.map((m) => `<li><span class="tick ${m.my_status === 'completed' ? 'on' : ''}" aria-hidden="true">${icon('check')}</span><span class="nm"><a href="#/learn/${m.id}">${esc(m.id)} · ${esc(m.title)}</a></span></li>`).join('')}</ul>
+      ${!d.open && !d.canPreview ? '<p class="note">The check opens once its questions have been approved.</p>' : ''}
+      ${!d.ready && d.canPreview ? '<p class="note">Admin preview: you can sit it now to try it out. Nothing is recorded against you or awarded.</p>' : ''}
+      <div class="actions">${canStart ? `<button class="btn" id="go">${open ? 'Carry on where you left off' : passed ? 'Sit it again' : (!d.ready && d.canPreview ? 'Preview the check' : 'Start the check')}</button>` : ''}</div>
+    </div>
+    ${d.attempts.filter((a) => a.submitted_at).length ? `<h3 class="sub">Your attempts</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th style="text-align:right">Score</th><th>Result</th></tr></thead><tbody>
+      ${d.attempts.filter((a) => a.submitted_at).map((a) => `<tr><td><a href="#/exam/${examId}/${a.id}">${fmtDate(a.submitted_at.slice(0, 10))}</a></td><td class="n">${Math.round(a.score * 100)}%</td><td>${a.preview ? 'Preview' : a.passed ? '<span class="tag done">Passed</span>' : 'Not yet'}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+  if (p[2]) return attemptPage(p[2]);
+  if ($('#go')) $('#go').onclick = async () => {
+    buzz();
+    const r = await api('/api/exam', { method: 'POST', body: { action: 'start', examId } });
+    if (!r.ok) return toast(r.data.error);
+    go(`exam/${examId}/${r.data.attempt.id}`);
+  };
+}
+
+async function attemptPage(id) {
+  const d = (await api(`/api/exam?attempt=${encodeURIComponent(id)}`)).data;
+  if (!d.attempt) { $('#app').innerHTML = `<div class="card empty">${esc(d.error || 'Not found.')}</div>`; return; }
+  const A = d.attempt;
+  const items = A.items;
+  let pos = (items.find((it) => it.choice === undefined) || items[items.length - 1]).position;
+  const dots = () => `<div class="dots" aria-label="Progress">${items.map((it) => `<button class="dot ${it.choice === undefined ? '' : it.correct ? 'ok' : 'no'} ${it.position === pos ? 'cur' : ''}" data-p="${it.position}" aria-label="Question ${it.position}${it.choice === undefined ? '' : it.correct ? ', right' : ', wrong'}">${it.position}</button>`).join('')}</div>`;
+  const result = (r) => {
+    $('#app').innerHTML = `<h2 class="band">${icon('cert')}Your result</h2>
+      <div class="card"><div class="ring">${donut(r.right, r.total, 96)}<div><div class="big">${r.right} of ${r.total} <span class="muted" style="font-size:1rem">(${Math.round(r.score * 100)}%)</span></div>
+        <span class="tag ${r.passed ? 'done' : 'warn'}">${r.passed ? 'Passed' : `Not yet: ${Math.round(r.passMark * 100)}% needed`}</span></div></div>
+        ${r.preview ? '<p class="note">This was an admin preview, so nothing was recorded or awarded.</p>' : ''}
+        ${r.certificate ? `<p style="margin-top:14px"><b>Congratulations.</b> ${r.certificate.title === 'Community Umpire' ? "You're now an accredited Community umpire." : ''}</p><div class="actions"><a class="btn gold" href="#/certificate/${r.certificate.id}" onclick="buzz()">${icon('cert').replace('<svg', '<svg width="18" height="18"')} View your certificate</a></div>` : ''}
+        ${!r.passed && !r.preview ? '<p>Have another look at the modules for the questions you missed, then try again. You can resit straight away.</p>' : ''}
+        <div class="actions"><a class="btn ghost" href="#/exam/${A.examId}/${A.id}" onclick="buzz()">Review your answers</a></div></div>`;
+  };
+  const draw = () => {
+    const it = items.find((x) => x.position === pos);
+    const answered = items.filter((x) => x.choice !== undefined).length;
+    $('#app').innerHTML = `
+      <a class="back" href="#/exam/${A.examId}" onclick="buzz()">‹ ${A.submittedAt ? 'Back to the check' : 'Save and leave'}</a>
+      <h2 class="band">${icon('cert')}${A.submittedAt ? 'Review' : 'Community check'}${A.preview ? ' (preview)' : ''}<span style="margin-left:auto;font-size:.95rem">${answered}/${items.length}</span></h2>
+      ${dots()}
+      <div class="card lesson"><div class="muted" style="font-size:.85rem">Question ${pos} of ${items.length}</div><div id="q"></div></div>
+      <div class="actions pager">${pos > 1 ? '<button class="btn ghost" id="prev">‹ Back</button>' : ''}
+        ${pos < items.length ? '<button class="btn" id="next">Next ›</button>' : !A.submittedAt ? `<button class="btn gold" id="submit" ${answered < items.length ? 'disabled' : ''}>Submit</button>` : ''}</div>
+      ${!A.submittedAt && pos === items.length && answered < items.length ? `<p class="hint">Answer every question to submit: ${items.length - answered} to go.</p>` : ''}`;
+    const box = $('#q');
+    if (it.choice === undefined && !A.submittedAt) {
+      quizBox(box, { ...it, attemptId: A.id }, (correct, res, choice) => {
+        Object.assign(it, res, { choice });
+        $('.dots').outerHTML = dots(); bindDots();
+        if ($('#submit') && items.every((x) => x.choice !== undefined)) { $('#submit').disabled = false; const h = $('.hint'); if (h) h.remove(); }
+      });
+    } else {
+      box.innerHTML = `<div class="quiz"><p class="qstem">${md(it.stem)}</p><div class="opts">${it.options.map((o, i) => `<button class="opt" data-i="${i}">${md(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+      if (it.correctIndex !== undefined) showFeedback(box, it.choice, it);
+      else box.querySelectorAll('.opt').forEach((b) => (b.disabled = true));
+    }
+    bindDots();
+    if ($('#prev')) $('#prev').onclick = () => { buzz(); pos--; draw(); };
+    if ($('#next')) $('#next').onclick = () => { buzz(); pos++; draw(); };
+    if ($('#submit')) $('#submit').onclick = async () => {
+      buzz();
+      const r = await api('/api/exam', { method: 'POST', body: { action: 'submit', attemptId: A.id } });
+      if (!r.ok) return toast(r.data.error);
+      state.me = (await api('/api/me')).data;
+      result(r.data);
+    };
+  };
+  const bindDots = () => document.querySelectorAll('.dot').forEach((b) => b.onclick = () => { buzz(); pos = Number(b.dataset.p); draw(); });
+  draw();
+}
+
+/* ---------- certificates and verification ---------- */
+const SITE = location.origin;
+async function renderCertificate() {
+  const code = parts()[1] || '';
+  const r = await api(`/api/certificate?code=${encodeURIComponent(code)}`);
+  if (!r.ok) { $('#app').innerHTML = `<div class="card empty">${esc(r.data.error)}</div>`; return; }
+  const c = r.data.certificate;
+  const url = `${SITE}/#/verify/${c.id}`;
+  $('#app').innerHTML = `
+    <a class="back noprint" href="#/record" onclick="buzz()">‹ My record</a>
+    <div class="cert" id="cert">
+      <img src="/img/abu-full.svg" alt="Australian Baseball Umpires" class="clogo">
+      <div class="ckind">${c.kind === 'accreditation' ? 'Certificate of accreditation' : 'Certificate'}</div>
+      <div class="cname">${esc(c.first_name)} ${esc(c.last_name)}</div>
+      <div class="ctext">${c.kind === 'accreditation' ? 'is accredited as a' : 'has passed the'}</div>
+      <div class="ctitle">${esc(c.title)}</div>
+      <div class="cmeta">Issued ${fmtDate(c.issued_at.slice(0, 10))}${c.expires_on ? ` · Current to ${fmtDate(c.expires_on)}, subject to ongoing training` : ''}<br>Registration ${esc(c.registration_id)} · ${esc(c.state)}</div>
+      <div class="cfoot"><div>${QR.svg(url, 3, 'QR code to verify this certificate')}</div>
+        <div><b>Verify this certificate</b><br>Scan the code, or go to ${esc(SITE.replace(/^https?:\/\//, ''))}/#/verify and enter<br><span class="ccode">${esc(c.id)}</span></div></div>
+      ${c.revoked_at ? '<p class="err">This certificate has been withdrawn.</p>' : ''}
+    </div>
+    <div class="actions noprint"><button class="btn" id="print">Print or save as PDF</button><a class="btn ghost" href="#/verify/${c.id}">Check it as others see it</a></div>`;
+  $('#print').onclick = () => { buzz(); window.print(); };
+}
+
+async function renderVerify() {
+  drawTabs();
+  const code = (parts()[1] || '').toUpperCase();
+  $('#app').innerHTML = `
+    <h2 class="band">${icon('cert')}Verify a certificate</h2>
+    <form class="card" id="vf" style="max-width:520px"><label for="vc" style="margin-top:0">Certificate code</label>
+      <input id="vc" type="text" autocomplete="off" autocapitalize="characters" placeholder="e.g. ABCDE-FGHJK" value="${esc(code)}" class="code" style="letter-spacing:.15em">
+      <div class="actions"><button class="btn" type="submit">Check</button></div><div id="vr" aria-live="polite"></div></form>
+    ${state.me ? '' : '<p class="muted" style="margin-top:14px">Umpire? <a href="#/signin">Sign in</a> to see your own record.</p>'}`;
+  const check = async (c) => {
+    const r = await api(`/api/verify?code=${encodeURIComponent(c)}`, { quiet: true });
+    const v = r.data;
+    $('#vr').innerHTML = !r.ok ? `<p class="err">${esc(v.error)}</p>` : !v.found ? '<p class="err">No certificate has that code. Check it against the certificate and try again.</p>'
+      : `<div class="fbox ${v.revoked ? 'no' : 'ok'}" style="margin-top:14px"><b>${v.revoked ? 'Withdrawn' : 'Genuine'}</b>: ${esc(v.title)} issued to <b>${esc(v.name)}</b> (${esc(v.state)}) on ${fmtDate(v.issuedOn)}.
+        ${v.current ? `<br>${v.current.onHold ? `Their ${esc(v.current.held)} accreditation is on hold; they're currently ${esc(v.current.level)}.` : `Currently accredited as ${esc(v.current.level)} until ${fmtDate(v.current.until)}.`}` : ''}</div>`;
+  };
+  $('#vf').onsubmit = (e) => { e.preventDefault(); buzz(); const c = $('#vc').value.trim().toUpperCase(); history.replaceState(null, '', '#/verify/' + c); check(c); };
+  if (code) check(code);
+}
+
+/* ---------- admin: content review ---------- */
+async function adminContent() {
+  const d = (await api('/api/admin/content?level=Community')).data;
+  const filter = state.cfilter || (state.cfilter = { module: 'C-01' });
+  const draw = () => {
+    const qs = d.questions.filter((q) => q.module === filter.module);
+    const m = d.modules.find((x) => x.id === filter.module);
+    const counts = (list) => ['In review', 'Approved', 'Live', 'Retired', 'Draft'].map((s) => [s, list.filter((q) => q.status === s).length]).filter(([, n]) => n);
+    $('#app').innerHTML = `
+      ${adminChips('admin/content')}
+      <h2 class="band">${icon('learn')}Community content</h2>
+      <p class="muted" style="margin:0 2px 10px">Nothing reaches umpires until you approve it. Open a module to read it as umpires will (you can preview modules still in review). Approve its questions, then make the module Live.</p>
+      <div class="tablewrap"><table><thead><tr><th>Module</th><th>Questions</th><th>Module status</th><th></th></tr></thead><tbody>
+        ${d.modules.map((x) => { const mq = d.questions.filter((q) => q.module === x.id); return `<tr><td><a href="#/learn/${x.id}">${esc(x.id)} · ${esc(x.title)}</a></td>
+          <td>${counts(mq).map(([s, n]) => `<span class="tag ${s === 'Approved' || s === 'Live' ? 'done' : s === 'In review' ? 'soon' : ''}">${n} ${s.toLowerCase()}</span>`).join(' ')}</td>
+          <td><div class="seg" role="group">${['In review', 'Live'].map((s) => `<button data-ms="${x.id}" data-s="${s}" class="${x.status === s ? 'on' : ''}" aria-pressed="${x.status === s}">${s}</button>`).join('')}</div></td>
+          <td><button class="linkbtn" data-pick="${x.id}">${filter.module === x.id ? 'Showing' : 'Review questions'}</button></td></tr>`; }).join('')}</tbody></table></div>
+      <h2 class="band">${icon('check')}${esc(m.id)} questions<span style="margin-left:auto"><button class="btn gold small" id="approveall" ${qs.some((q) => q.status === 'In review' || q.status === 'Draft') ? '' : 'disabled'}>Approve all in review</button></span></h2>
+      <div class="grid">${qs.map((q) => `<div class="card qrev">
+        <div class="top"><span class="id">${esc(q.id)} · v${q.version} · difficulty ${q.difficulty} · ${esc(q.strand)}${q.scope !== 'core' ? ' · ' + esc(q.scope) : ''}</span>
+          <span class="tag ${q.status === 'Approved' || q.status === 'Live' ? 'done' : q.status === 'Retired' ? 'bad' : 'soon'}">${esc(q.status)}</span></div>
+        <p class="qstem">${md(q.stem)}</p>
+        <ol class="qopts" type="A">${q.options.map((o, i) => `<li class="${i === q.answer ? 'right' : ''}">${md(o)}${i === q.answer ? ' <b>✓</b>' : ''}</li>`).join('')}</ol>
+        <p class="hint"><b>Explanation:</b> ${md(q.explanation)}<br><b>Source:</b> ${esc(q.rules || '—')}</p>
+        ${q.answered ? `<p class="hint">Answered ${q.answered} times in real checks, ${Math.round(100 * q.correct / q.answered)}% correct.</p>` : ''}
+        <div class="actions">${q.status !== 'Approved' && q.status !== 'Live' ? `<button class="btn small" data-qs="${q.id}" data-s="Approved">Approve</button>` : `<button class="btn ghost small" data-qs="${q.id}" data-s="In review">Back to review</button>`}
+          ${q.status !== 'Retired' ? `<button class="btn danger small" data-qs="${q.id}" data-s="Retired">Retire</button>` : ''}</div></div>`).join('')}</div>`;
+    document.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => { buzz(); filter.module = b.dataset.pick; draw(); });
+    document.querySelectorAll('[data-ms]').forEach((b) => b.onclick = async () => {
+      buzz();
+      if (b.dataset.s === 'Live' && !confirm(`Open ${b.dataset.ms} to umpires?`)) return;
+      const r = await api('/api/admin/content', { method: 'POST', body: { action: 'module-status', id: b.dataset.ms, status: b.dataset.s } });
+      if (!r.ok) return toast(r.data.error);
+      d.modules.find((x) => x.id === b.dataset.ms).status = b.dataset.s; state.modules = null; draw();
+    });
+    document.querySelectorAll('[data-qs]').forEach((b) => b.onclick = async () => {
+      buzz();
+      const r = await api('/api/admin/content', { method: 'POST', body: { action: 'question-status', id: b.dataset.qs, status: b.dataset.s } });
+      if (!r.ok) return toast(r.data.error);
+      d.questions.find((q) => q.id === b.dataset.qs).status = b.dataset.s; draw();
+    });
+    $('#approveall').onclick = async () => {
+      buzz();
+      if (!confirm(`Approve every question in ${filter.module} that's still in review? Approve only once you've read them all.`)) return;
+      const r = await api('/api/admin/content', { method: 'POST', body: { action: 'approve-module', id: filter.module } });
+      if (!r.ok) return toast(r.data.error);
+      d.questions.filter((q) => q.module === filter.module && (q.status === 'In review' || q.status === 'Draft')).forEach((q) => (q.status = 'Approved'));
+      toast(`${r.data.approved} approved.`); draw();
+    };
+  };
+  draw();
 }
 
 function renderSettings() {

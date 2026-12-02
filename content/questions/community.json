@@ -1,0 +1,1038 @@
+{
+ "edition": "OBR 2026; Baseball SA Local Playing Rules and Conditions 2026/27",
+ "questions": [
+  {
+   "id": "Q-C001",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "Duty of care",
+   "stem": "When should you walk the ground to check for hazards?",
+   "options": [
+    "At the start of each season",
+    "Before every game, and again if conditions change",
+    "Only when a team asks you to",
+    "Only at grounds you haven't umpired before"
+   ],
+   "answer": 1,
+   "explanation": "A ground can change from one week to the next: holes, loose bases, gear left lying around. Check before every game, and look again if something changes, such as rain. Checking once a season misses most hazards."
+  },
+  {
+   "id": "Q-C002",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "Duty of care",
+   "stem": "During your ground check you find a sprinkler head sticking up just behind 2B. What do you do?",
+   "options": [
+    "Warn the fielders and start the game",
+    "Ask the home team to fix or cover it before the game starts",
+    "Move 2B a metre so it's out of the way",
+    "Abandon the game straight away"
+   ],
+   "answer": 1,
+   "explanation": "The home team is responsible for making the ground safe, and you don't start until it is. A warning doesn't remove the hazard, and you never move a base. Abandoning is a last resort if the home team can't fix it in reasonable time."
+  },
+  {
+   "id": "Q-C003",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "5.12(b)(1)",
+   "stem": "Midway through an inning you see lightning in the distance. What do you do?",
+   "options": [
+    "Finish the inning, then decide",
+    "Call time and get everyone off the field to shelter",
+    "Keep playing unless it starts to rain",
+    "Ask both managers whether they want to keep going"
+   ],
+   "answer": 1,
+   "explanation": "Lightning is a danger to everyone on an open field, so you stop play straight away. The rules let you call time when weather makes play unsafe (Rule 5.12(b)(1)). Waiting for the end of the inning or for rain puts people at risk, and safety isn't a vote."
+  },
+  {
+   "id": "Q-C004",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "type": "tf",
+   "rules": "Duty of care",
+   "stem": "The younger the players, the more responsibility you have for keeping them safe.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explanation": "True. Young players are less able to spot danger or look after themselves, so your duty of care grows as their age drops. That's why junior games need extra attention to equipment, weather and injuries."
+  },
+  {
+   "id": "Q-C005",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "Umpire equipment",
+   "stem": "You're umpiring behind the catcher. Which gear do you need?",
+   "options": [
+    "A cap and sunglasses",
+    "A mask and shin guards only",
+    "A mask, chest protector and shin guards (and a protective cup)",
+    "Whatever the catcher is wearing"
+   ],
+   "answer": 2,
+   "explanation": "Behind the catcher you're in the path of foul tips and wild pitches, so you need a mask, chest protector and shin guards, plus a protective cup. A mask alone leaves your chest and throat exposed."
+  },
+  {
+   "id": "Q-C006",
+   "module": "C-01",
+   "difficulty": 2,
+   "strand": "Game management",
+   "rules": "5.12(b)(3), 5.12(b)(8)",
+   "stem": "Bases empty. A ground ball takes a bad hop and hits F6 on the arm. The ball rolls into the outfield and BR heads for 2B. F6 is hurt but it doesn't look serious. When do you call time?",
+   "options": [
+    "Straight away, while BR is still running",
+    "Once the play is over and no further action is possible",
+    "At the end of the inning",
+    "Only if F6 asks for it"
+   ],
+   "answer": 1,
+   "explanation": "You don't call time while a play is in progress, so you let the play finish, then call time to look after F6 (Rules 5.12(b)(3) and (8)). Calling it mid-play would take away whatever BR or the defence was about to do. A serious injury where waiting would put the player at risk is different: safety comes first."
+  },
+  {
+   "id": "Q-C007",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "Duty of care",
+   "stem": "Between innings on a hot day, the catcher looks dizzy and seems confused. What do you do?",
+   "options": [
+    "Tell them to drink some water and keep playing",
+    "Get them off the field into shade, cool them down and call an ambulance",
+    "Wait to see if it passes by the next inning",
+    "Let the manager decide"
+   ],
+   "answer": 1,
+   "explanation": "Confusion is a sign of heat stroke, which is a medical emergency. Get the player into shade, remove the gear, cool them down and call an ambulance. Water alone isn't enough, and waiting can be dangerous."
+  },
+  {
+   "id": "Q-C008",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "Duty of care",
+   "stem": "Before a pitch you notice the batter's bat has a crack along the handle. What do you do?",
+   "options": [
+    "Nothing: equipment is the team's problem",
+    "Have the batter use a different bat",
+    "Let them finish the at-bat, then replace it",
+    "Call the batter out for an illegal bat"
+   ],
+   "answer": 1,
+   "explanation": "A cracked bat can break and fly into players or spectators, so it comes out of the game before the next pitch. Part of your duty of care is making sure only safe equipment is used. There's no penalty for the batter; they just swap bats."
+  },
+  {
+   "id": "Q-C009",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "General instructions to umpires",
+   "stem": "In the 2nd inning you realise you missed a call that went against the home team. In the 4th, a close play goes the other way. What do you call?",
+   "options": [
+    "Give it to the home team to even things up",
+    "Call exactly what you see",
+    "Ask the home team's manager what they think",
+    "Call it the same way as last time"
+   ],
+   "answer": 1,
+   "explanation": "Every call stands on its own: you call what you see and forget which team is which. Trying to even things up means making a second wrong call on purpose, and both teams lose trust in you."
+  },
+  {
+   "id": "Q-C010",
+   "module": "C-01",
+   "difficulty": 1,
+   "strand": "Game management",
+   "rules": "Role of the umpire",
+   "stem": "Which best describes your main job as a Community umpire?",
+   "options": [
+    "Make sure the home team gets a fair go",
+    "Keep the game safe, fair and moving",
+    "Teach players the rules during the game",
+    "Keep the score"
+   ],
+   "answer": 1,
+   "explanation": "You manage the game: you keep it safe, apply the rules the same way for both teams, and keep it moving. Coaching players or keeping score isn't your job, and both teams get exactly the same treatment."
+  },
+  {
+   "id": "Q-C011",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "How do you signal a called strike?",
+   "options": [
+    "Point at the batter with your right hand",
+    "Raise your right arm and close your fist, as if knocking on a door",
+    "Raise both arms above your head",
+    "Hold up your right thumb"
+   ],
+   "answer": 1,
+   "explanation": "A strike (and an out) is your right arm raised, bent at the elbow, closing your fist as your forearm comes up, like knocking on a door. Both arms up is foul or time."
+  },
+  {
+   "id": "Q-C012",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "How do you signal that a runner is safe?",
+   "options": [
+    "Both arms straight out to the sides, palms down",
+    "Both arms above your head",
+    "Right arm pointing at the base",
+    "A thumbs up to the runner"
+   ],
+   "answer": 0,
+   "explanation": "Safe is both arms swept out to the sides, level with the ground and palms down, with a call of \"safe\". Both arms above your head means foul or time, which would stop play by mistake."
+  },
+  {
+   "id": "Q-C013",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "A ground ball rolls past 1B, on the line. How do you signal it's fair?",
+   "options": [
+    "Point towards fair territory without saying anything",
+    "Point towards fair territory and call \"fair\" loudly",
+    "Raise both arms and call \"fair\"",
+    "Signal safe"
+   ],
+   "answer": 0,
+   "explanation": "A fair ball stays live, so you point to fair territory and say nothing. Your voice is for when play stops or has stopped. Calling \"fair\" loudly can sound like \"foul\" and stop players."
+  },
+  {
+   "id": "Q-C014",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "How do you signal a foul ball?",
+   "options": [
+    "Point to foul territory",
+    "Raise both arms above your head, palms forward, and call \"foul\"",
+    "Signal safe and call \"foul\"",
+    "Wave one arm side to side"
+   ],
+   "answer": 1,
+   "explanation": "Foul is both arms raised above your head, a little wider than your shoulders, palms forward, with a loud \"foul\". Foul stops play, so everyone needs to see and hear it. Pointing is the fair signal."
+  },
+  {
+   "id": "Q-C015",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "When you give the count with your hands, which hand shows the balls?",
+   "options": [
+    "Your left hand",
+    "Your right hand",
+    "Either, as long as you say it",
+    "Neither: you only say the count"
+   ],
+   "answer": 0,
+   "explanation": "Balls go on your left hand and strikes on your right. Your right hand is your strike hand, the same arm you use to call a strike, which makes it easy to remember."
+  },
+  {
+   "id": "Q-C016",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "The count is 2 balls and 1 strike. How do you say it?",
+   "options": [
+    "\"1 and 2\"",
+    "\"2 and 1\"",
+    "\"1 strike, 2 balls\"",
+    "\"Count is 3\""
+   ],
+   "answer": 1,
+   "explanation": "Balls always come first, so 2 balls and 1 strike is \"2 and 1\". Saying strikes first (\"1 and 2\") describes a completely different count."
+  },
+  {
+   "id": "Q-C017",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "How do you call a pitch that's a ball?",
+   "options": [
+    "Say \"ball\", with no arm signal",
+    "Point to first base",
+    "Signal safe",
+    "Hold up your left hand"
+   ],
+   "answer": 0,
+   "explanation": "A ball is called with your voice only. No signal means no strike, so players know straight away. Holding up a hand is for giving the count."
+  },
+  {
+   "id": "Q-C018",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "General instructions to umpires",
+   "stem": "There's a close play at 1B. When do you make your call?",
+   "options": [
+    "As the runner reaches the base, even before the ball arrives",
+    "After you've seen the whole play: pause, then call",
+    "When the fielder looks at you",
+    "As soon as the throw leaves the fielder's hand"
+   ],
+   "answer": 1,
+   "explanation": "See the whole play, then call it. A short pause lets you check the ball is held and the runner's foot is on the base. Calling early is how umpires miss dropped balls."
+  },
+  {
+   "id": "Q-C019",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "5.12(a)",
+   "stem": "After time out, how do you restart the game?",
+   "options": [
+    "Wait for the pitcher to pitch",
+    "When the pitcher has the ball on the pitcher's plate, point at the pitcher and call \"play\"",
+    "Call \"play\" as soon as anyone is ready",
+    "Blow a whistle"
+   ],
+   "answer": 1,
+   "explanation": "The ball is dead between \"time\" and \"play\". Once the pitcher is on the pitcher's plate with the ball, you point and call \"play\" to make it live again (Rule 5.12(a)). Without the call, the ball stays dead."
+  },
+  {
+   "id": "Q-C020",
+   "module": "C-02",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Signals",
+   "stem": "A fielder dives and the ball pops out of the glove as they land. How do you signal it?",
+   "options": [
+    "Signal an out and call \"that's a catch\"",
+    "Signal safe and call \"no catch, no catch\"",
+    "Point to fair territory only",
+    "Call time"
+   ],
+   "answer": 1,
+   "explanation": "Use the safe signal with \"no catch\" so everyone knows the ball wasn't caught and play goes on. Calling time would stop a live play."
+  },
+  {
+   "id": "Q-C021",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: strike zone",
+   "stem": "Where is the top of the strike zone?",
+   "options": [
+    "The batter's shoulders",
+    "The letters on the batter's shirt",
+    "Halfway between the top of the shoulders and the top of the pants",
+    "The batter's armpits"
+   ],
+   "answer": 2,
+   "explanation": "The top of the zone is a line halfway between the top of the batter's shoulders and the top of their pants (Definitions, \"strike zone\"). The shoulders are too high, and the letters vary with the uniform."
+  },
+  {
+   "id": "Q-C022",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: strike zone",
+   "stem": "Where is the bottom of the strike zone?",
+   "options": [
+    "The top of the knees",
+    "The hollow just below the kneecap",
+    "The batter's ankles",
+    "The bottom of the batter's pants"
+   ],
+   "answer": 1,
+   "explanation": "The bottom of the zone is the hollow just below the kneecap (Definitions, \"strike zone\"). A pitch at the top of the knees is still a strike."
+  },
+  {
+   "id": "Q-C023",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: strike",
+   "type": "tf",
+   "stem": "A pitch is a strike if any part of the ball passes through any part of the strike zone and the batter doesn't swing.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explanation": "True. The ball only needs to clip the zone; it doesn't need to be fully inside it (Definitions, \"strike\"). The zone is the whole area above home plate, not just its front edge."
+  },
+  {
+   "id": "Q-C024",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: strike zone",
+   "stem": "The batter crouches very low while waiting for the pitch. Where do you set the strike zone?",
+   "options": [
+    "From the crouch, so the zone is very small",
+    "From the stance the batter takes as they get ready to swing",
+    "From how tall the batter is standing up straight",
+    "Halfway between the two"
+   ],
+   "answer": 1,
+   "explanation": "The zone comes from the batter's stance as they're prepared to swing, not an exaggerated crouch (Definitions, \"strike zone\"). Otherwise a batter could squat to make the zone tiny."
+  },
+  {
+   "id": "Q-C025",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: strike",
+   "stem": "A pitch bounces in front of home plate, then passes through the strike zone. The batter doesn't swing. What's the call?",
+   "options": [
+    "Strike",
+    "Ball",
+    "Dead ball, pitch again",
+    "Foul"
+   ],
+   "answer": 1,
+   "explanation": "A pitch that touches the ground first can't be a called strike, even if it bounces through the zone. It's only a strike if the batter swings and misses."
+  },
+  {
+   "id": "Q-C026",
+   "module": "C-03",
+   "difficulty": 2,
+   "strand": "Judgement",
+   "rules": "Definition: strike zone",
+   "stem": "A pitch crosses the outside edge of home plate at belt height, with only part of the ball over the plate. The batter doesn't swing. What's the call?",
+   "options": [
+    "Strike: part of the ball passed over the plate in the zone",
+    "Ball: the whole ball has to be over the plate",
+    "Ball, unless the catcher catches it inside the zone",
+    "Strike only if it also crosses the front of the plate"
+   ],
+   "answer": 0,
+   "explanation": "Any part of the ball passing through any part of the zone is a strike (Definitions, \"strike\"), so a pitch that clips the edge counts. It doesn't need to be fully over the plate. Judge where the ball goes, not where the catcher catches it."
+  },
+  {
+   "id": "Q-C027",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "5.05(b)(2)",
+   "stem": "The pitch hits the batter on the hands. The batter didn't swing and was trying to get out of the way. What's the ruling?",
+   "options": [
+    "Foul ball, because the hands are part of the bat",
+    "Dead ball; the batter is awarded first base",
+    "Strike, and the ball stays live",
+    "Ball, and play continues"
+   ],
+   "answer": 1,
+   "explanation": "The batter's hands are part of the batter, not the bat, so this is a hit by pitch: the ball is dead and the batter goes to first (Rule 5.05(b)(2)). It would only be a strike if the batter had swung, or if the pitch was in the strike zone."
+  },
+  {
+   "id": "Q-C028",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: strike (e)",
+   "stem": "The batter swings and misses, and the pitch hits them on the leg. What's the ruling?",
+   "options": [
+    "Hit by pitch: batter to first",
+    "Strike; the ball is dead",
+    "Foul ball",
+    "Ball"
+   ],
+   "answer": 1,
+   "explanation": "A pitch that touches the batter while they're swinging is a strike, and the ball is dead (Definitions, \"strike\" (e)). The batter only gets first when they're hit without swinging."
+  },
+  {
+   "id": "Q-C029",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "5.09(b)(6)",
+   "stem": "Ground ball to F6. The throw and BR arrive at 1B at exactly the same moment. What's the call?",
+   "options": [
+    "Safe: a tie goes to the runner",
+    "Out: the runner had to get there before the ball",
+    "Replay the pitch",
+    "Safe, but only if BR slid"
+   ],
+   "answer": 1,
+   "explanation": "On a force play the runner must reach the base before the ball does (Rule 5.09(b)(6)). If they don't beat it, they're out. \"Tie goes to the runner\" isn't in the rule book."
+  },
+  {
+   "id": "Q-C030",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: catch",
+   "stem": "What does a fielder need for a legal catch?",
+   "options": [
+    "Hold the ball for at least 2 seconds",
+    "Take 3 steps with the ball in the glove",
+    "Secure possession, then a voluntary and intentional release",
+    "Show the ball to the umpire"
+   ],
+   "answer": 2,
+   "explanation": "A catch needs secure possession, and the fielder's release of the ball must be voluntary and intentional (Definitions, \"catch\"). There's no time limit or step count, and showing you the ball isn't required."
+  },
+  {
+   "id": "Q-C031",
+   "module": "C-03",
+   "difficulty": 2,
+   "strand": "Judgement",
+   "rules": "Definition: catch",
+   "stem": "F8 catches a fly ball, takes 3 steps, runs into the fence and drops the ball. What's the ruling?",
+   "options": [
+    "Catch: they held it for 3 steps",
+    "No catch: the ball came out because of the collision",
+    "Catch, because the ball was in the glove",
+    "Dead ball, replay"
+   ],
+   "answer": 1,
+   "explanation": "If a fielder drops the ball because of a collision or fall straight after the catch, it isn't a catch (Definitions, \"catch\"). The steps don't matter. What matters is whether the release was voluntary."
+  },
+  {
+   "id": "Q-C032",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: foul ball",
+   "stem": "A slow ground ball bounces fair halfway to 1B, then spins into foul territory and stops there before reaching 1B. Nobody touches it. Fair or foul?",
+   "options": [
+    "Fair, because it first bounced in fair territory",
+    "Foul, because it settled in foul territory before reaching 1B",
+    "Fair, because it was hit hard enough",
+    "Replay the pitch"
+   ],
+   "answer": 1,
+   "explanation": "Before the ball reaches 1B or 3B, what counts is where it settles or is first touched. This one stopped in foul territory, so it's foul (Definitions, \"foul ball\"). Where it first bounced doesn't decide it."
+  },
+  {
+   "id": "Q-C033",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: fair ball",
+   "stem": "A ground ball bounces fair in the infield, passes over 1B, then rolls into foul territory in the outfield. Fair or foul?",
+   "options": [
+    "Fair: it was over fair territory when it passed 1B",
+    "Foul: it ended up in foul territory",
+    "Foul: it never touched 1B",
+    "It depends where the fielder picks it up"
+   ],
+   "answer": 0,
+   "explanation": "Once a ball passes 1B or 3B, what counts is where it was as it passed the base. This one was over fair territory, so it's fair even though it rolled foul afterwards (Definitions, \"fair ball\")."
+  },
+  {
+   "id": "Q-C034",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: fair ball",
+   "stem": "A ground ball hits the 1B bag and bounces into foul territory. Fair or foul?",
+   "options": [
+    "Fair",
+    "Foul",
+    "Dead ball",
+    "It depends where it stops"
+   ],
+   "answer": 0,
+   "explanation": "The bases are in fair territory, so a ball that touches 1B, 2B or 3B is fair (Definitions, \"fair ball\"). Where it goes after that doesn't matter."
+  },
+  {
+   "id": "Q-C035",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: fair ball",
+   "type": "tf",
+   "stem": "The foul lines are part of fair territory.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explanation": "True. A ball touching the line is fair, which is why some umpires call them \"fair lines\". Fair territory runs up to and includes the lines."
+  },
+  {
+   "id": "Q-C036",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: fair ball",
+   "stem": "A fly ball lands just fair behind 1B, then bounces into foul territory. Fair or foul?",
+   "options": [
+    "Fair: it first landed on fair ground beyond 1B",
+    "Foul: it finished in foul territory",
+    "Foul, unless a fielder touched it",
+    "Replay the pitch"
+   ],
+   "answer": 0,
+   "explanation": "A ball that first lands on fair ground past 1B or 3B is fair, wherever it goes next (Definitions, \"fair ball\"). Watch where it first lands, not where it ends up."
+  },
+  {
+   "id": "Q-C037",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: fair ball",
+   "stem": "A batted ball bounces straight down onto home plate and stops there. Fair or foul?",
+   "options": [
+    "Fair",
+    "Foul",
+    "Dead ball",
+    "Strike"
+   ],
+   "answer": 0,
+   "explanation": "Home plate sits in fair territory, so a ball that settles on it is fair (Definitions, \"fair ball\"). Hitting the plate doesn't make a ball foul."
+  },
+  {
+   "id": "Q-C038",
+   "module": "C-03",
+   "difficulty": 2,
+   "strand": "Rules",
+   "rules": "Definition: foul tip",
+   "stem": "R1 is stealing. With 1 strike, the batter tips the pitch and it goes sharp and direct into the catcher's glove, and the catcher holds it. What's the ruling?",
+   "options": [
+    "Foul ball: R1 must go back to 1B",
+    "Foul tip: a strike, and the ball stays live, so R1 can keep going",
+    "Dead ball, no pitch",
+    "The batter is out"
+   ],
+   "answer": 1,
+   "explanation": "That's a foul tip: a strike, and the ball stays live, just like a swing and miss (Definitions, \"foul tip\"). R1 can carry on and steal. It only becomes a foul ball if the catcher doesn't hold it."
+  },
+  {
+   "id": "Q-C039",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: tag",
+   "stem": "F6 tags the runner sliding into 2B, then the ball falls out of the glove straight away. What's the call?",
+   "options": [
+    "Out: the tag was made",
+    "Safe: the fielder didn't hold the ball securely",
+    "Out, if the fielder picks the ball up quickly",
+    "Dead ball"
+   ],
+   "answer": 1,
+   "explanation": "It isn't a tag if the fielder drops the ball as they make it, or straight after (Definitions, \"tag\"). Watch for the ball after every tag before you call."
+  },
+  {
+   "id": "Q-C040",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Judgement",
+   "rules": "Mechanics: force play at 1B",
+   "stem": "On a force play at 1B, what do you watch, and what do you listen for?",
+   "options": [
+    "Watch the fielder's throw; listen for the runner's foot",
+    "Watch the base for the runner's foot; listen for the ball hitting the glove",
+    "Watch the runner's face; listen for the crowd",
+    "Watch the ball the whole way; listen for the coach"
+   ],
+   "answer": 1,
+   "explanation": "Your eyes go to the base so you see the foot touch it, and you listen for the ball in the glove. Then check the fielder's foot is on the base and the ball is held. Following the throw makes you miss the base."
+  },
+  {
+   "id": "Q-C041",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "One-umpire system",
+   "stem": "You're the only umpire, calling pitches from behind the mound. Where do you stand?",
+   "options": [
+    "Right behind the pitcher, as close as you can",
+    "4 to 6 metres behind the pitcher, just to the side of their throwing arm",
+    "On the edge of the mound facing home plate",
+    "Behind 2B"
+   ],
+   "answer": 1,
+   "explanation": "Stand 4 to 6 metres behind the pitcher, just to the throwing-arm side, facing home plate. You can see the zone past the pitcher, and you're ready to move to any base. Too close and you can't see past the pitcher."
+  },
+  {
+   "id": "Q-C042",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "One-umpire system",
+   "stem": "Working alone, how many key positions do you move between to make most of your calls?",
+   "options": [
+    "2: home plate and 1B",
+    "4: one for each base",
+    "6: each of the 4 bases and the 2 foul lines",
+    "Just one: you stay behind the mound"
+   ],
+   "answer": 2,
+   "explanation": "There are 6 key positions: 1B, 2B, 3B, home plate and each foul line. From behind the mound you move towards whichever one the play is going to."
+  },
+  {
+   "id": "Q-C043",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Angle over distance",
+   "type": "tf",
+   "stem": "Getting a good angle on a play matters more than getting close to it.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explanation": "True. From a good angle you can see the gap between the tag and the runner, or the foot and the base. Close but at a poor angle, you can be blocked by a fielder."
+  },
+  {
+   "id": "Q-C044",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Mechanics",
+   "rules": "Stop, then call",
+   "stem": "You're moving towards 2B for a steal. When should you stop moving?",
+   "options": [
+    "Keep moving as you call it",
+    "Stop and be set before the tag is made",
+    "Stop only after you've signalled",
+    "It doesn't matter as long as you're close"
+   ],
+   "answer": 1,
+   "explanation": "Stop and be set before the play happens. When you're moving your head bounces and the play blurs. Stop, see the play, then call."
+  },
+  {
+   "id": "Q-C045",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Crew",
+   "rules": "Two-umpire system (Community)",
+   "stem": "You're the base umpire, bases empty. Where do you start?",
+   "options": [
+    "Behind the mound",
+    "Just outside the foul line beyond 1B, about 3 metres behind F3",
+    "Next to the plate umpire",
+    "Between 1B and 2B on the grass"
+   ],
+   "answer": 1,
+   "explanation": "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind F3 and at least 3 metres from the base. You're out of the way and looking straight across at 1B."
+  },
+  {
+   "id": "Q-C046",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Crew",
+   "rules": "Two-umpire system (Community)",
+   "stem": "You're the base umpire, bases empty, starting behind 1B. The ball is hit on the ground to F6. What do you do?",
+   "options": [
+    "Stay where you started",
+    "Move a few steps into fair territory, stop, face 1B and call the play",
+    "Run towards 2B",
+    "Run to the base and stand on the line"
+   ],
+   "answer": 1,
+   "explanation": "Step a few paces into fair territory, stop and face 1B square-on, about where the throw will arrive. That gives you a clear look at the foot and the ball. If BR is safe, move inside the diamond for the next play."
+  },
+  {
+   "id": "Q-C047",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Crew",
+   "rules": "Two-umpire system (Community)",
+   "stem": "Two umpires, bases empty. BR hits a base hit to the outfield and runs to 2B. Who has the call at 2B?",
+   "options": [
+    "The plate umpire",
+    "The base umpire",
+    "Whoever is closer",
+    "Both umpires"
+   ],
+   "answer": 1,
+   "explanation": "In the simplified two-umpire system you learn at Community level, the base umpire has every play on a runner at 1B, 2B and 3B. The plate umpire has home plate and the fair or foul calls."
+  },
+  {
+   "id": "Q-C048",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Crew",
+   "rules": "Two-umpire system (Community)",
+   "stem": "In the simplified two-umpire system for Community umpires, who calls whether a batted ball is fair or foul?",
+   "options": [
+    "The base umpire",
+    "The plate umpire",
+    "Whoever is closer to the ball",
+    "The fielding team's manager"
+   ],
+   "answer": 1,
+   "explanation": "The plate umpire calls fair or foul, and the base umpire looks after the runners. Splitting it this way means you never both call the same thing. Association training adds more detail to this split."
+  },
+  {
+   "id": "Q-C049",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Crew",
+   "rules": "Two-umpire system (Community)",
+   "stem": "You're the base umpire and there's a runner on base. Where do you start?",
+   "options": [
+    "Behind 1B on the foul line",
+    "Behind the mound, about halfway to 2B and a little to one side",
+    "On top of the mound",
+    "Behind the plate umpire"
+   ],
+   "answer": 1,
+   "explanation": "With runners on, start behind the mound, roughly halfway between the mound and 2B, a little to one side. From there you can move to any base for plays on runners."
+  },
+  {
+   "id": "Q-C050",
+   "module": "C-04",
+   "difficulty": 1,
+   "strand": "Crew",
+   "rules": "Working with a partner",
+   "stem": "You're the base umpire and you're not sure what happened on a play. What's the best approach?",
+   "options": [
+    "Call time straight away and stop the play",
+    "Let the play finish, then talk with your partner",
+    "Guess, so you look confident",
+    "Ask the nearest coach"
+   ],
+   "answer": 1,
+   "explanation": "Let the play run, because it's easier to sort out afterwards than to guess where runners would have ended up. Then get together with your partner. Getting it right matters more than looking certain."
+  },
+  {
+   "id": "Q-C051",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "type": "tf",
+   "rules": "Baseball SA Local Playing Rules and Conditions 2026/27, Preface",
+   "stem": "Where Baseball SA's local playing conditions differ from the Official Baseball Rules, the local conditions apply.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "explanation": "True. The local conditions take precedence over the Official Baseball Rules wherever they differ. That's why you check the conditions for your grade before every game."
+  },
+  {
+   "id": "Q-C052",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 7.01(a)",
+   "stem": "In State League Division 4 to 6, how long is a regulation game?",
+   "options": [
+    "9 innings",
+    "7 innings or 120 minutes",
+    "6 innings or 90 minutes",
+    "5 innings or 75 minutes"
+   ],
+   "answer": 1,
+   "explanation": "Division 4 to 6 games are 7 innings or 120 minutes. A game counts as complete after 4 innings (3½ if the home team is ahead) or 75 minutes. Other grades are different, so check yours."
+  },
+  {
+   "id": "Q-C053",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 5.08",
+   "stem": "In State League Division 4 to 6, the batting team scores its 7th run of the inning on a base hit. What happens?",
+   "options": [
+    "Nothing: keep playing until 3 outs",
+    "The inning ends",
+    "The batting team gets one more batter",
+    "The game ends"
+   ],
+   "answer": 1,
+   "explanation": "Division 4 to 6 has a limit of 7 runs per inning, so the inning ends when the 7th run scores. The one exception is an out-of-the-park home run, where every run counts."
+  },
+  {
+   "id": "Q-C054",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 5.06",
+   "stem": "In a timed Division 4 to 6 game, the catcher is on base when the second out is made. What happens?",
+   "options": [
+    "Nothing: the catcher stays on",
+    "A courtesy runner must replace the catcher straight away",
+    "A courtesy runner is optional",
+    "The catcher is out"
+   ],
+   "answer": 1,
+   "explanation": "A courtesy runner for the catcher is compulsory once there are 2 outs in timed games (and optional before that). It speeds up the change between innings. Courtesy runners aren't allowed in finals played to innings."
+  },
+  {
+   "id": "Q-C055",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 5.07(b)",
+   "stem": "How many warm-up pitches does a pitcher get between innings in Division 4 to 6?",
+   "options": [
+    "3",
+    "6",
+    "8",
+    "As many as they like"
+   ],
+   "answer": 1,
+   "explanation": "Between innings a pitcher gets 6 warm-up pitches. In the first inning, and for a new pitcher, it's 8. An emergency replacement gets as many as the plate umpire thinks they need."
+  },
+  {
+   "id": "Q-C056",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 5.10(l)(2)",
+   "stem": "In Division 4 to 6, the coach visits the same pitcher on the mound for the second time in an inning. What happens?",
+   "options": [
+    "Nothing",
+    "The pitcher must come off the mound but may play another position",
+    "The pitcher is removed from the game",
+    "The coach is ejected"
+   ],
+   "answer": 1,
+   "explanation": "A second trip to the same pitcher in an inning means the pitcher must come off the mound. Locally, they may still play another position. Under the Official Baseball Rules they'd be removed from the game."
+  },
+  {
+   "id": "Q-C057",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 5.00",
+   "stem": "Does the Major League pitch clock apply in Baseball SA games?",
+   "options": [
+    "Yes, in all grades",
+    "No: the pitch clock rules don't apply",
+    "Only in Division 1",
+    "Only if both managers agree"
+   ],
+   "answer": 1,
+   "explanation": "None of the pitch clock rules apply in Baseball SA games. You still keep the game moving, but there's no clock to enforce."
+  },
+  {
+   "id": "Q-C058",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions 2026/27, Rule 3.00",
+   "stem": "Can umpires wear shoes with metal spikes in Baseball SA games?",
+   "options": [
+    "Yes, in all grades",
+    "No: coaches and umpires can't wear metal spikes",
+    "Only in senior grades",
+    "Only on wet days"
+   ],
+   "answer": 1,
+   "explanation": "Metal spikes aren't allowed for coaches or umpires, or for players in Little League and younger. Wear rubber-soled or moulded shoes."
+  },
+  {
+   "id": "Q-C059",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 7.02",
+   "stem": "Heavy rain is falling at the scheduled start time. Who decides whether the ground is fit to play on?",
+   "options": [
+    "The home team's manager",
+    "The plate umpire",
+    "Both managers together",
+    "Baseball SA, by phone"
+   ],
+   "answer": 1,
+   "explanation": "The plate umpire is the sole judge of whether the ground is fit for play. You can't call the game off until 30 minutes after the scheduled start."
+  },
+  {
+   "id": "Q-C060",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Hot Weather Policy 2026",
+   "stem": "The Hot Weather Policy is in effect today. You're 16. Can you umpire?",
+   "options": [
+    "Yes, as long as you drink plenty of water",
+    "No: umpires aged 17 or younger can't umpire while the policy is in effect",
+    "Only junior games",
+    "Only from behind the mound"
+   ],
+   "answer": 1,
+   "explanation": "When the Hot Weather Policy is in effect, umpires aged 17 or younger can't officiate any senior or junior game. It protects young umpires from heat stress."
+  },
+  {
+   "id": "Q-C061",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions 2026/27, Bleeding Policy",
+   "stem": "A player is bleeding from a cut during the game. What do you do?",
+   "options": [
+    "Let them keep playing and treat it between innings",
+    "Stop the game and have the bleeding stopped before they continue",
+    "Eject the player",
+    "Ask the other team if they mind"
+   ],
+   "answer": 1,
+   "explanation": "The game must stop when a player is bleeding. They can continue once the bleeding is controlled and any blood on their uniform is dealt with. If it can't be stopped in reasonable time, they're replaced."
+  },
+  {
+   "id": "Q-C062",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Game management",
+   "scope": "core",
+   "rules": "4.03",
+   "stem": "At the plate meeting, what's the right order for exchanging lineups?",
+   "options": [
+    "Take both lineups, then hand them straight back",
+    "Take the home lineup and its copy, then the visitors', check each copy matches, then give each copy to the other manager",
+    "Let the managers swap lineups with each other",
+    "Take only the home team's lineup"
+   ],
+   "answer": 1,
+   "explanation": "You take the home team's lineup first, then the visitors', checking each copy matches its original. Then you hand each copy to the opposing manager (Rule 4.03). Checking the copies now prevents batting-order arguments later."
+  },
+  {
+   "id": "Q-C063",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Pitching Rules",
+   "stem": "Mid-game, a manager tells you the other team's pitcher has gone over their pitch limit. What do you do?",
+   "options": [
+    "Stop the game and remove the pitcher",
+    "Don't stop the game: play it out, and the team can lodge a protest",
+    "Count the pitches yourself and decide",
+    "Forfeit the game to the complaining team"
+   ],
+   "answer": 1,
+   "explanation": "Pitch-limit breaches aren't settled on the field. You play the game out and the team can protest afterwards. If the protest is upheld, the result becomes a forfeit."
+  },
+  {
+   "id": "Q-C064",
+   "module": "C-SA",
+   "difficulty": 1,
+   "strand": "Local rules",
+   "scope": "SA",
+   "rules": "Baseball SA Local Playing Rules and Conditions, Div 4-6, 2026/27, Rule 6.04",
+   "stem": "A spectator is shouting abuse at you. What do the local conditions say you do first?",
+   "options": [
+    "Ignore it",
+    "Tell the player, coach, spectator or team involved that they have been reported",
+    "Abandon the game straight away",
+    "Ask the spectator to come onto the field"
+   ],
+   "answer": 1,
+   "explanation": "First, tell the person or team involved that they've been reported. If the behaviour carries on after that, you can abandon the game and the offending team receives a forfeit."
+  }
+ ]
+}

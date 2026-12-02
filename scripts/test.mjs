@@ -288,6 +288,117 @@ await test('replies are refused once a session has passed', async () => {
   delete env.TODAY;
 });
 
+/* ---------- Phase 1b: lessons, practice, the Community check, certificates ---------- */
+
+await test('modules in review are closed to umpires; admins approve questions and open modules', async () => {
+  const r = await call('/api/modules', { method: 'POST', cookie: umpire, body: { moduleId: 'C-01', action: 'complete', rating: 3 } });
+  assert.equal(r.status, 403);
+  const c = await call('/api/admin/content?level=Community', { cookie: admin });
+  assert.equal(c.data.questions.length, 64);
+  assert.ok(c.data.questions.every((q) => q.status === 'In review'));
+  for (const m of ['C-01', 'C-02', 'C-03', 'C-04', 'C-SA']) {
+    const a = await call('/api/admin/content', { method: 'POST', cookie: admin, body: { action: 'approve-module', id: m } });
+    assert.ok(a.data.approved > 0);
+    await call('/api/admin/content', { method: 'POST', cookie: admin, body: { action: 'module-status', id: m, status: 'Live' } });
+  }
+  assert.equal((await call('/api/admin/content', { cookie: umpire })).status, 403);
+});
+
+await test('practice questions come without answers and are marked on the server', async () => {
+  const r = await call('/api/practice?module=C-03&n=5', { cookie: umpire });
+  assert.equal(r.data.questions.length, 5);
+  assert.ok(!JSON.stringify(r.data).includes('"answer'), 'no answer in the payload');
+  const q = r.data.questions[0];
+  const row = await env.DB.prepare('SELECT answer_json FROM question_versions WHERE question_id = ?').bind(q.id).first();
+  const right = q.order.indexOf(JSON.parse(row.answer_json)[0]);
+  const m = await call('/api/practice', { method: 'POST', cookie: umpire, body: { id: q.id, version: q.version, order: q.order, choice: right } });
+  assert.equal(m.data.correct, true);
+  assert.equal(m.data.correctIndex, right);
+  const w = await call('/api/practice', { method: 'POST', cookie: umpire, body: { id: q.id, version: q.version, order: q.order, choice: (right + 1) % q.order.length } });
+  assert.equal(w.data.correct, false);
+  assert.ok(w.data.explanation.length > 20);
+});
+
+const newbieEmail = 'nova.newcomer@example.com';
+await call('/api/admin/person', { method: 'POST', cookie: admin, body: { person: { first_name: 'Nova', last_name: 'Newcomer', email: newbieEmail, state: 'SA' } } });
+const newbie = await signIn(newbieEmail);
+
+await test('the check stays locked until every Community module is completed', async () => {
+  const g = await call('/api/exam?id=community-check', { cookie: newbie });
+  assert.equal(g.data.ready, false);
+  assert.equal(g.data.open, true);
+  assert.equal(g.data.modules.length, 5, '4 core modules plus the SA endorsement');
+  const s = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'start', examId: 'community-check' } });
+  assert.equal(s.status, 409);
+  for (const m of ['C-01', 'C-02', 'C-03', 'C-04', 'C-SA']) {
+    const c = await call('/api/modules', { method: 'POST', cookie: newbie, body: { moduleId: m, action: 'complete', rating: 3 } });
+    assert.equal(c.status, 200);
+    assert.equal(c.data.hours, 0, 'no hours before accreditation');
+  }
+  assert.equal((await call('/api/exam?id=community-check', { cookie: newbie })).data.ready, true);
+});
+
+const answerKey = async (it) => {
+  const row = await env.DB.prepare('SELECT a.option_order_json, v.answer_json FROM attempt_items a JOIN question_versions v ON v.question_id = a.question_id AND v.version = a.version WHERE a.attempt_id = ? AND a.position = ?').bind(it.attempt, it.position).first();
+  return JSON.parse(row.option_order_json).indexOf(JSON.parse(row.answer_json)[0]);
+};
+
+await test('a failed check gives feedback but no certificate', async () => {
+  const s = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'start', examId: 'community-check' } });
+  const at = s.data.attempt;
+  assert.equal(at.items.length, 15);
+  assert.ok(!JSON.stringify(s.data).includes('answer'), 'no answers sent at the start');
+  assert.equal(new Set(at.items.map((i) => i.module)).size, 5, 'questions spread over every module');
+  for (const it of at.items) {
+    const right = await answerKey({ attempt: at.id, position: it.position });
+    const r = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'answer', attemptId: at.id, position: it.position, choice: it.position <= 4 ? (right + 1) % it.options.length : right } });
+    assert.equal(r.data.correct, it.position > 4);
+  }
+  const again = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'answer', attemptId: at.id, position: 1, choice: 0 } });
+  assert.equal(again.status, 409, 'answers lock');
+  const sub = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'submit', attemptId: at.id } });
+  assert.equal(sub.data.passed, false, '11 of 15 is under 80%');
+  assert.equal(sub.data.certificate, null);
+});
+
+let certCode;
+await test('passing the check makes them a Community umpire and issues a certificate', async () => {
+  const s = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'start', examId: 'community-check' } });
+  const at = s.data.attempt;
+  const early = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'submit', attemptId: at.id } });
+  assert.equal(early.status, 400, 'every question must be answered');
+  for (const it of at.items) {
+    const right = await answerKey({ attempt: at.id, position: it.position });
+    await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'answer', attemptId: at.id, position: it.position, choice: it.position === 1 ? (right + 1) % it.options.length : right } });
+  }
+  const sub = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'submit', attemptId: at.id } });
+  assert.equal(sub.data.passed, true, '14 of 15');
+  assert.equal(sub.data.certificate.title, 'Community Umpire');
+  certCode = sub.data.certificate.id;
+  const me = await call('/api/me', { cookie: newbie });
+  assert.equal(me.data.person.level, 'Community');
+  assert.equal(me.data.pd.phase, 'accreditation-year');
+  assert.equal(me.data.certificates.length, 1);
+});
+
+await test('anyone can verify a certificate; only its owner or an admin can open it', async () => {
+  const v = await call(`/api/verify?code=${certCode}`);
+  assert.equal(v.data.found, true);
+  assert.equal(v.data.name, 'Nova Newcomer');
+  assert.equal(v.data.current.level, 'Community');
+  assert.equal((await call('/api/verify?code=AAAAA-BBBBB')).data.found, false);
+  assert.equal((await call('/api/verify?code=nonsense')).status, 400);
+  assert.equal((await call(`/api/certificate?code=${certCode}`, { cookie: newbie })).status, 200);
+  assert.equal((await call(`/api/certificate?code=${certCode}`, { cookie: umpire })).status, 404);
+  assert.equal((await call(`/api/certificate?code=${certCode}`, { cookie: admin })).status, 200);
+});
+
+await test('nobody can answer or read someone else\'s attempt', async () => {
+  const mine = (await env.DB.prepare("SELECT a.id FROM attempts a JOIN people p ON p.id = a.person_id WHERE p.email = ?").bind(newbieEmail).first()).id;
+  assert.equal((await call(`/api/exam?attempt=${mine}`, { cookie: umpire })).status, 404);
+  assert.equal((await call('/api/exam', { method: 'POST', cookie: umpire, body: { action: 'answer', attemptId: mine, position: 1, choice: 0 } })).status, 404);
+});
+
 await test('signing out ends the session', async () => {
   const c = await signIn('jamie.basely@example.com');
   await call('/api/auth/sign-out', { method: 'POST', cookie: c });

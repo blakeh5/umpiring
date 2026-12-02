@@ -1,6 +1,6 @@
 # Umpire Education portal
 
-Training and accreditation for Australian baseball umpires: lessons, animations, practice quizzes, exams and certificates. Phase 1a: the portal, umpires entered by hand, training sessions with replies and attendance, and ongoing training hours.
+Training and accreditation for Australian baseball umpires: lessons, animations, practice quizzes, exams and certificates. Phase 1: the portal, umpires entered by hand, training sessions and hours, the Community lessons with animations, practice quizzes, the online Community check, and certificates with a public verify page.
 
 ## What's here
 
@@ -15,6 +15,8 @@ Training and accreditation for Australian baseball umpires: lessons, animations,
 | `scripts/dev/` | Local preview server that imitates Cloudflare |
 | `scripts/test.mjs` | API and security tests |
 | `scripts/test-pd.mjs` | Tests for the ongoing-training rules |
+| `public/lessons/*.json` | Lesson pages, with animations written as data (positions over time) |
+| `content/questions/community.json` | The Community question bank; `scripts/build-content.mjs` turns it into SQL |
 | `src/lib/pd.js` | The ongoing-training rules: windows, grace period, dropping and restoring a level |
 | `scripts/ui-check.mjs` | Browser check at 390px and 1280px, light and dark |
 
@@ -49,6 +51,12 @@ Roles: umpire, mentor, assessor, instructor, admin. A roster import can set any 
 | `GET /api/staff/people` | admin, instructor | Names, for choosing instructors |
 | `GET/POST /api/admin/person` | admin | One person: details, accreditations, hours, rules checks |
 | `GET/POST /api/admin/compliance` | admin | Everyone's training standing; rules updates |
+| `GET/POST /api/modules` | signed in | Module map; start or complete a module |
+| `GET/POST /api/practice` | signed in | Practice questions; marked on the server |
+| `GET/POST /api/exam` | signed in | Readiness, start, answer (locks), submit; certificate on a pass |
+| `GET /api/certificate` | owner, admin | A certificate to print |
+| `GET /api/verify` | anyone | Check a certificate code |
+| `GET/POST /api/admin/content` | admin | Review questions and modules; approve; open modules |
 | `GET /api/health` | anyone | Health check |
 
 ## Ongoing training rules

@@ -56,8 +56,12 @@ Each new stage that changes the database comes with a file in `d1-console/`. Run
 | File | For |
 | --- | --- |
 | `4-training.sql` | Phase 1a: accreditations, sessions, replies, attendance, training hours, rules updates |
+| `5-learning.sql` | Phase 1b: module progress notes, exam previews, certificate links |
+| `6-community-questions.sql` | Phase 1b: the 64 Community questions (all "In review") |
 
-Check it worked: `SELECT COUNT(*) FROM accreditations;` should be at least 1 (your own).
+Check it worked: `SELECT COUNT(*) FROM accreditations;` should be at least 1 (your own); after file 6, `SELECT COUNT(*) FROM questions;` should be 64.
+
+`6-community-questions.sql` is generated from `content/questions/community.json` by `node scripts/build-content.mjs`. It can be run again safely after questions are edited: it updates them in place.
 
 ## Trying it locally first
 
