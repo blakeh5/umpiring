@@ -27,7 +27,7 @@
     "description": "A right-handed pitcher on the mound. The umpire stands about 5 metres behind the pitcher, slightly to the third-base side, which is the pitcher's throwing-arm side, facing home plate.",
     "actors": [
      {
-      "id": "F1",
+      "id": "P",
       "role": "fielder",
       "path": [
        [
@@ -38,7 +38,7 @@
       ]
      },
      {
-      "id": "F2",
+      "id": "C",
       "role": "fielder",
       "path": [
        [
@@ -49,7 +49,7 @@
       ]
      },
      {
-      "id": "B1",
+      "id": "B",
       "role": "runner",
       "path": [
        [
@@ -57,7 +57,8 @@
         -14,
         0
        ]
-      ]
+      ],
+      "name": "batter"
      },
      {
       "id": "U",
@@ -101,7 +102,7 @@
     "description": "The batter hits a ground ball to the shortstop. The umpire moves from behind the mound towards the first-base side of the infield and stops, facing first base, before the throw arrives.",
     "actors": [
      {
-      "id": "F1",
+      "id": "P",
       "role": "fielder",
       "path": [
        [
@@ -112,7 +113,7 @@
       ]
      },
      {
-      "id": "F6",
+      "id": "SS",
       "role": "fielder",
       "path": [
        [
@@ -128,7 +129,7 @@
       ]
      },
      {
-      "id": "F3",
+      "id": "1B",
       "role": "fielder",
       "path": [
        [
@@ -144,7 +145,7 @@
       ]
      },
      {
-      "id": "BR",
+      "id": "B",
       "role": "runner",
       "path": [
        [
@@ -157,7 +158,8 @@
         63,
         63
        ]
-      ]
+      ],
+      "name": "batter-runner"
      },
      {
       "id": "U",
@@ -220,7 +222,7 @@
     "captions": [
      [
       0,
-      "Ground ball to F6"
+      "Ground ball to SS"
      ],
      [
       1,
@@ -267,7 +269,7 @@
     "description": "The base umpire starts in foul territory behind the first baseman. On a ground ball to the shortstop, the base umpire steps into fair territory, stops and faces first base for the throw.",
     "actors": [
      {
-      "id": "F1",
+      "id": "P",
       "role": "fielder",
       "path": [
        [
@@ -278,7 +280,7 @@
       ]
      },
      {
-      "id": "F6",
+      "id": "SS",
       "role": "fielder",
       "path": [
        [
@@ -294,7 +296,7 @@
       ]
      },
      {
-      "id": "F3",
+      "id": "1B",
       "role": "fielder",
       "path": [
        [
@@ -321,7 +323,7 @@
       ]
      },
      {
-      "id": "BR",
+      "id": "B",
       "role": "runner",
       "path": [
        [
@@ -334,7 +336,8 @@
         63,
         63
        ]
-      ]
+      ],
+      "name": "batter-runner"
      },
      {
       "id": "U1",
@@ -393,7 +396,7 @@
     "captions": [
      [
       0,
-      "U1 starts behind F3, outside the line"
+      "U1 starts behind 1B, outside the line"
      ],
      [
       1,
@@ -410,7 +413,7 @@
   {
    "heading": "Base hit: come inside",
    "body": [
-    "On a hit to the outfield with the bases empty, run inside the diamond towards the back of the mound. You'll have BR at 2B and any later play.",
+    "On a hit to the outfield with the bases empty, run inside the diamond towards the back of the mound. You'll have the batter-runner at 2B and any later play.",
     "Don't chase the ball: your partner watches it and tells you if it's caught."
    ],
    "anim": {
@@ -436,7 +439,7 @@
       ]
      },
      {
-      "id": "BR",
+      "id": "B",
       "role": "runner",
       "path": [
        [
@@ -459,7 +462,8 @@
         40,
         102
        ]
-      ]
+      ],
+      "name": "batter-runner"
      },
      {
       "id": "U1",
@@ -515,11 +519,11 @@
      ],
      [
       3.4,
-      "Turn and watch BR touch 1B"
+      "Turn and watch the batter-runner touch 1B"
      ],
      [
       4.4,
-      "U1 has BR at 2B"
+      "U1 has the batter-runner at 2B"
      ]
     ]
    },
@@ -538,7 +542,7 @@
     "description": "With a runner on first base, the base umpire stands behind the mound, about halfway between the mound and second base, a little to the first-base side.",
     "actors": [
      {
-      "id": "F1",
+      "id": "P",
       "role": "fielder",
       "path": [
        [
@@ -549,7 +553,7 @@
       ]
      },
      {
-      "id": "F3",
+      "id": "1B",
       "role": "fielder",
       "path": [
        [
@@ -560,7 +564,7 @@
       ]
      },
      {
-      "id": "R1",
+      "id": "R",
       "role": "runner",
       "path": [
        [
@@ -568,7 +572,8 @@
         58,
         70
        ]
-      ]
+      ],
+      "name": "runner from 1st"
      },
      {
       "id": "PU",

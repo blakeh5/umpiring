@@ -1,10 +1,20 @@
 // Turns content/questions/*.json into SQL: a migration and a comment-free copy for the D1 console.
 // node scripts/build-content.mjs   (re-run after editing questions; the SQL upserts, so it's safe to run again)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 const q = (s) => (s === null || s === undefined ? 'NULL' : `'${String(s).replace(/'/g, "''")}'`);
 const data = JSON.parse(readFileSync(new URL('../content/questions/community.json', import.meta.url), 'utf8'));
 const lines = [];
+// House style for Community content: positions as SS, 1B, CF (never F6, F3); "batter-runner" in full (never BR);
+// "runner from 1st" (never R1). R1, R2, R3 are fine from Association up.
+const BANNED = /\b(F[1-9]|BR|R[1-3])\b/;
+const lintStyle = (where, text) => { const m = BANNED.exec(text); if (m) throw new Error(`${where}: "${m[0]}" breaks the Community style (use SS/1B/CF, "batter-runner", "runner from 1st")`); };
+for (const x of data.questions) lintStyle(x.id, [x.stem, ...x.options, x.explanation].join(' | '));
+for (const f of readdirSync(new URL('../public/lessons/', import.meta.url)).filter((n) => /^C-.*\.json$/.test(n))) {
+  const sc = JSON.parse(readFileSync(new URL(`../public/lessons/${f}`, import.meta.url), 'utf8'));
+  const strings = []; (function walk(o) { if (typeof o === 'string') strings.push(o); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'id' && typeof v === 'string') strings.push(v); walk(v); } })(sc);
+  lintStyle(f, strings.join(' | '));
+}
 // Only modules not yet released are touched, so re-running never hides a Live module.
 lines.push("UPDATE modules SET pd_hours = 0.5, status = 'In review' WHERE level = 'Community' AND status = 'Not started';");
 // Questions are versioned: if an existing question's wording, options, answer or explanation changes,
