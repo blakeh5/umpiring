@@ -61,7 +61,7 @@
     "description": "The batter hits a ground ball to the shortstop. The shortstop throws to first. The ball reaches the first baseman's glove at the same moment the batter-runner's foot touches first base. The call is out.",
     "actors": [
      {
-      "id": "F6",
+      "id": "SS",
       "role": "fielder",
       "path": [
        [
@@ -77,7 +77,7 @@
       ]
      },
      {
-      "id": "F3",
+      "id": "1B",
       "role": "fielder",
       "path": [
        [
@@ -93,7 +93,7 @@
       ]
      },
      {
-      "id": "F1",
+      "id": "P",
       "role": "fielder",
       "path": [
        [
@@ -104,7 +104,7 @@
       ]
      },
      {
-      "id": "F2",
+      "id": "C",
       "role": "fielder",
       "path": [
        [
@@ -115,7 +115,7 @@
       ]
      },
      {
-      "id": "BR",
+      "id": "B",
       "role": "runner",
       "path": [
        [
@@ -138,7 +138,8 @@
         74,
         74
        ]
-      ]
+      ],
+      "name": "batter-runner"
      },
      {
       "id": "PU",
@@ -187,15 +188,15 @@
     "captions": [
      [
       0,
-      "Ground ball to F6"
+      "Ground ball to SS"
      ],
      [
       2.6,
-      "F6 throws to F3 at 1B"
+      "SS throws to first base"
      ],
      [
       4.3,
-      "Same moment: BR didn't beat the ball. Out."
+      "Same moment: the batter-runner didn't beat the ball. Out."
      ]
     ]
    },
@@ -308,7 +309,7 @@
       ]
      },
      {
-      "id": "F3",
+      "id": "1B",
       "role": "fielder",
       "path": [
        [

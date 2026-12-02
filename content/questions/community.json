@@ -96,15 +96,15 @@
    "difficulty": 2,
    "strand": "Game management",
    "rules": "5.12(b)(3), 5.12(b)(8)",
-   "stem": "Bases empty. A ground ball takes a bad hop and hits F6 on the arm. The ball rolls into the outfield and BR heads for 2B. F6 is hurt but it doesn't look serious. When do you call time?",
+   "stem": "Bases empty. A ground ball takes a bad hop and hits SS on the arm. The ball rolls into the outfield and the batter-runner heads for 2B. SS is hurt but it doesn't look serious. When do you call time?",
    "options": [
-    "Straight away, while BR is still running",
+    "Straight away, while the batter-runner is still running",
     "Once the play is over and no further action is possible",
     "At the end of the inning",
-    "Only if F6 asks for it"
+    "Only if SS asks for it"
    ],
    "answer": 1,
-   "explanation": "You don't call time while a play is in progress, so you let the play finish, then call time to look after F6 (Rules 5.12(b)(3) and (8)). Calling it mid-play would take away whatever BR or the defence was about to do. A serious injury where waiting would put the player at risk is different: safety comes first.",
+   "explanation": "You don't call time while a play is in progress, so you let the play finish, then call time to look after SS (Rules 5.12(b)(3) and (8)). Calling it mid-play would take away whatever the batter-runner or the defence was about to do. A serious injury where waiting would put the player at risk is different: safety comes first.",
    "topic": "Safety and game management",
    "use": "both"
   },
@@ -511,12 +511,12 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "5.09(b)(6)",
-   "stem": "Ground ball to F6. The throw and BR arrive at 1B at exactly the same moment. What's the call?",
+   "stem": "Ground ball to SS. The throw and the batter-runner arrive at 1B at exactly the same moment. What's the call?",
    "options": [
     "Safe: a tie goes to the runner",
     "Out: the runner had to get there before the ball",
     "Replay the pitch",
-    "Safe, but only if BR slid"
+    "Safe, but only if the batter-runner slid"
    ],
    "answer": 1,
    "explanation": "On a force play the runner must reach the base before the ball does (Rule 5.09(b)(6)). If they don't beat it, they're out. \"Tie goes to the runner\" isn't in the rule book.",
@@ -549,7 +549,7 @@
    "difficulty": 2,
    "strand": "Judgement",
    "rules": "Definition: catch",
-   "stem": "F8 catches a fly ball, takes 3 steps, runs into the fence and drops the ball. What's the ruling?",
+   "stem": "CF catches a fly ball, takes 3 steps, runs into the fence and drops the ball. What's the ruling?",
    "options": [
     "Catch: they held it for 3 steps",
     "No catch: the ball came out because of the collision",
@@ -675,15 +675,15 @@
    "difficulty": 2,
    "strand": "Rules",
    "rules": "Definition: foul tip",
-   "stem": "R1 is stealing. With 1 strike, the batter tips the pitch and it goes sharp and direct into the catcher's glove, and the catcher holds it. What's the ruling?",
+   "stem": "The runner from 1st is stealing. With 1 strike, the batter tips the pitch and it goes sharp and direct into the catcher's glove, and the catcher holds it. What's the ruling?",
    "options": [
-    "Foul ball: R1 must go back to 1B",
-    "Foul tip: a strike, and the ball stays live, so R1 can keep going",
+    "Foul ball: the runner from 1st must go back to 1B",
+    "Foul tip: a strike, and the ball stays live, so the runner can keep going",
     "Dead ball, no pitch",
     "The batter is out"
    ],
    "answer": 1,
-   "explanation": "That's a foul tip: a strike, and the ball stays live, just like a swing and miss (Definitions, \"foul tip\"). R1 can carry on and steal. It only becomes a foul ball if the catcher doesn't hold it.",
+   "explanation": "That's a foul tip: a strike, and the ball stays live, just like a swing and miss (Definitions, \"foul tip\"). The runner from 1st can carry on and steal. It only becomes a foul ball if the catcher doesn't hold it.",
    "topic": "Strike zone and pitches",
    "use": "both"
   },
@@ -693,7 +693,7 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "Definition: tag",
-   "stem": "F6 tags the runner sliding into 2B, then the ball falls out of the glove straight away. What's the call?",
+   "stem": "SS tags the runner sliding into 2B, then the ball falls out of the glove straight away. What's the call?",
    "options": [
     "Out: the tag was made",
     "Safe: the fielder didn't hold the ball securely",
@@ -803,12 +803,12 @@
    "stem": "You're the base umpire, bases empty. Where do you start?",
    "options": [
     "Behind the mound",
-    "Just outside the foul line beyond 1B, about 3 metres behind F3",
+    "Just outside the foul line beyond 1B, about 3 metres behind the first baseman",
     "Next to the plate umpire",
     "Between 1B and 2B on the grass"
    ],
    "answer": 1,
-   "explanation": "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind F3 and at least 3 metres from the base. You're out of the way and looking straight across at 1B.",
+   "explanation": "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind the first baseman and at least 3 metres from the base. You're out of the way and looking straight across at 1B.",
    "topic": "Positioning",
    "use": "both",
    "group": "base-umpire-start",
@@ -820,7 +820,7 @@
    "difficulty": 1,
    "strand": "Crew",
    "rules": "Two-umpire system (Community)",
-   "stem": "You're the base umpire, bases empty, starting behind 1B. The ball is hit on the ground to F6. What do you do?",
+   "stem": "You're the base umpire, bases empty, starting behind 1B. The ball is hit on the ground to SS. What do you do?",
    "options": [
     "Stay where you started",
     "Move a few steps into fair territory, stop, face 1B and call the play",
@@ -828,7 +828,7 @@
     "Run to the base and stand on the line"
    ],
    "answer": 1,
-   "explanation": "Step a few paces into fair territory, stop and face 1B square-on, about where the throw will arrive. That gives you a clear look at the foot and the ball. If BR is safe, move inside the diamond for the next play.",
+   "explanation": "Step a few paces into fair territory, stop and face 1B square-on, about where the throw will arrive. That gives you a clear look at the foot and the ball. If the batter-runner is safe, move inside the diamond for the next play.",
    "topic": "Positioning",
    "use": "both",
    "upTo": "Community"
@@ -839,7 +839,7 @@
    "difficulty": 1,
    "strand": "Crew",
    "rules": "Two-umpire system (Community)",
-   "stem": "Two umpires, bases empty. BR hits a base hit to the outfield and runs to 2B. Who has the call at 2B?",
+   "stem": "Two umpires, bases empty. The batter hits a base hit to the outfield and runs to 2B. Who has the call at 2B?",
    "options": [
     "The plate umpire",
     "The base umpire",
@@ -1182,15 +1182,15 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "5.09(b)(6)",
-   "stem": "R1, 0 outs. Ground ball to F6, who steps on 2B holding the ball before R1 gets there. F6 doesn't tag R1. What's the call on R1?",
+   "stem": "Runner from 1st, 0 outs. Ground ball to SS, who steps on 2B holding the ball before the runner gets there. SS doesn't tag the runner. What's the call on the runner?",
    "options": [
-    "Safe: R1 wasn't tagged",
-    "Out: R1 was forced, so touching the base is enough",
-    "Safe, because F6 should have thrown to 1B",
-    "Out only if R1 slid"
+    "Safe: the runner wasn't tagged",
+    "Out: the runner was forced, so touching the base is enough",
+    "Safe, because SS should have thrown to 1B",
+    "Out only if the runner slid"
    ],
    "answer": 1,
-   "explanation": "R1 had to run because the batter became a runner, so it's a force play. On a force, the fielder only needs to touch the base with the ball before the runner gets there (Rule 5.09(b)(6)). A tag is only needed when the runner isn't forced.",
+   "explanation": "The runner from 1st had to run because the batter became a runner, so it's a force play. On a force, the fielder only needs to touch the base with the ball before the runner gets there (Rule 5.09(b)(6)). A tag is only needed when the runner isn't forced.",
    "topic": "Safe or out, catches and tags",
    "use": "both",
    "group": "force-touch"
@@ -1201,15 +1201,15 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "5.09(b)(4)",
-   "stem": "R2 only, 1 out. On a ground ball, R2 runs to 3B. F5 steps on 3B with the ball before R2 arrives, but doesn't tag R2. What's the call?",
+   "stem": "Runner from 2nd only, 1 out. On a ground ball, the runner goes to 3B. The third baseman steps on 3B with the ball before the runner arrives, but doesn't tag the runner. What's the call?",
    "options": [
-    "Out: F5 had the base first",
-    "Safe: R2 wasn't forced, so R2 must be tagged",
+    "Out: the third baseman had the base first",
+    "Safe: the runner wasn't forced, so must be tagged",
     "Out, because there's 1 out",
-    "Safe, but only if R2 slid"
+    "Safe, but only if the runner slid"
    ],
    "answer": 1,
-   "explanation": "With nobody on 1B, R2 isn't forced to run, so touching 3B isn't enough: the fielder must tag R2 (Rule 5.09(b)(4)). Ask yourself first: is this runner forced?",
+   "explanation": "With nobody on 1B, the runner from 2nd isn't forced to run, so touching 3B isn't enough: the fielder must tag the runner (Rule 5.09(b)(4)). Ask yourself first: is this runner forced?",
    "topic": "Safe or out, catches and tags",
    "use": "both"
   },
@@ -1219,12 +1219,12 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "5.09(b)(4)",
-   "stem": "BR beats the throw to 1B, runs past the base, turns to the left (towards 2B) and walks straight back to 1B without trying to go to 2B. F3 tags BR off the base. What's the call?",
+   "stem": "The batter-runner beats the throw to first base, runs past the base, turns to the left (towards 2B) and walks straight back to the base without trying to go to 2B. 1B tags the batter-runner off the base. What's the call?",
    "options": [
-    "Out: BR turned towards 2B",
-    "Safe: BR overran 1B and came straight back",
-    "Out: BR was off the base",
-    "Safe only if BR turned right"
+    "Out: the batter-runner turned towards 2B",
+    "Safe: the batter-runner overran the base and came straight back",
+    "Out: the batter-runner was off the base",
+    "Safe only if the batter-runner turned right"
    ],
    "answer": 1,
    "explanation": "A batter-runner can overrun 1B and can't be tagged out if they return straight away (Rule 5.09(b)(4)). The direction they turn doesn't matter; only an attempt to go to 2B makes them liable to be tagged.",
@@ -1237,7 +1237,7 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "Definition: catch",
-   "stem": "F8 catches a fly ball cleanly, then drops it while taking it out of the glove to throw. What's the ruling?",
+   "stem": "CF catches a fly ball cleanly, then drops it while taking it out of the glove to throw. What's the ruling?",
    "options": [
     "Catch: the fielder had control and dropped it on the transfer",
     "No catch: the ball hit the ground",
@@ -1256,11 +1256,11 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "Definition: catch",
-   "stem": "A fly ball bounces off F8's glove and F9 catches it before it touches the ground. What's the ruling?",
+   "stem": "A fly ball bounces off CF's glove and RF catches it before it touches the ground. What's the ruling?",
    "options": [
     "Catch: the batter is out",
-    "No catch: F8 didn't hold it",
-    "Catch only if F8 touched it again",
+    "No catch: CF didn't hold it",
+    "Catch only if CF touched it again",
     "Dead ball"
    ],
    "answer": 0,
@@ -1274,7 +1274,7 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "Definition: catch",
-   "stem": "F7 can't reach a fly ball with the glove, so takes off their cap and catches the ball in it. Is that a legal catch?",
+   "stem": "LF can't reach a fly ball with the glove, so takes off their cap and catches the ball in it. Is that a legal catch?",
    "options": [
     "Yes: the ball didn't touch the ground",
     "No: a catch must be made in the hand or glove",
@@ -1292,7 +1292,7 @@
    "difficulty": 1,
    "strand": "Rules",
    "rules": "Definition: tag",
-   "stem": "F6 has the ball in their throwing hand and tags the runner with the empty glove. What's the call?",
+   "stem": "SS has the ball in their throwing hand and tags the runner with the empty glove. What's the call?",
    "options": [
     "Out: the fielder touched the runner",
     "Safe: the tag must be made with the ball, or with the hand or glove holding it",
@@ -1310,11 +1310,11 @@
    "difficulty": 1,
    "strand": "Judgement",
    "rules": "5.09(b)(6)",
-   "stem": "Force play at 1B. The ball beats BR, but a wide throw pulls F3's foot off the base before BR arrives, and F3 doesn't touch the base again. What's the call?",
+   "stem": "Force play at first base. The ball beats the batter-runner, but a wide throw pulls 1B's foot off the base before the batter-runner arrives, and 1B doesn't touch the base again. What's the call?",
    "options": [
     "Out: the ball beat the runner",
-    "Safe: F3 wasn't touching the base with the ball before BR got there",
-    "Out, if F3's foot was close",
+    "Safe: 1B wasn't touching the base with the ball before the batter-runner got there",
+    "Out, if 1B's foot was close",
     "Dead ball"
    ],
    "answer": 1,

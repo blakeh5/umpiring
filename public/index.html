@@ -220,6 +220,8 @@ td a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dot
 .anim{margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .anim svg{display:block;width:100%;height:auto;max-height:420px;cursor:pointer;background:#6aa35a}
 .anim .cap{min-height:2.6em;padding:8px 12px;font-weight:650;border-top:1px solid var(--line)}
+.anim .key{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 12px 6px;font-size:.85rem;color:var(--ink2)}
+.anim .key b{margin-right:4px}
 .anim.moment .cap{background:#fff4c7;color:#3d3200}
 :root[data-theme=dark] .anim.moment .cap{background:#3a3214;color:#ffe48a}
 .anim .ctl{display:flex;align-items:center;gap:10px;padding:6px 10px 10px}
@@ -1293,6 +1295,7 @@ function mountAnim(box, scene) {
   box.innerHTML = `
     <svg viewBox="${vx} ${-(vy + vh)} ${vw} ${vh}" role="img" aria-label="${esc(scene.title)}">${fieldSvg(scene.view)}<g class="trail"></g><g class="actors"></g></svg>
     <div class="cap" aria-live="polite"></div>
+    ${scene.actors.some((a) => a.name) ? `<div class="key">${scene.actors.filter((a) => a.name).map((a) => `<span><b>${esc(a.id)}</b> ${esc(a.name)}</span>`).join('')}</div>` : ''}
     <div class="ctl">
       <button class="pbtn" aria-label="Play">${icon('play')}</button>
       <div class="scrub"><input type="range" min="0" max="${D}" step="0.02" value="0" aria-label="Position in the play">
@@ -1879,8 +1882,8 @@ async function adminExams() {
 /* ---------- help, glossary and privacy (public pages) ---------- */
 const GLOSSARY = [
   ['PU', 'Plate umpire: works behind the catcher.'], ['U1, U2, U3', 'First, second and third base umpire.'], ['BU', 'Base umpire, when there are two umpires.'],
-  ['B1, B2', 'Batter 1, batter 2, in batting order.'], ['BR', 'Batter-runner: the batter once they hit the ball or are awarded first.'],
-  ['R1, R2, R3', 'The runner who started the play on first, second or third base.'], ['F1 to F9', 'Fielders by position number: F1 pitcher, F2 catcher, F3 first baseman, F4 second baseman, F5 third baseman, F6 shortstop, F7 left field, F8 centre field, F9 right field.'],
+  ['B1, B2', 'Batter 1, batter 2, in batting order.'], ['R1, R2, R3', 'Runner from 1st, 2nd or 3rd base. Association-level and above questions use this short form; Community questions spell it out.'],
+  ['P, C, 1B, 2B, 3B, SS, LF, CF, RF', 'Fielding positions: pitcher, catcher, first, second and third baseman, shortstop, left, centre and right field.'],
   ['1B, 2B, 3B, HP', 'First, second and third base, and home plate.'], ['Force play', 'A runner has to move up because the batter became a runner. The fielder only needs to touch the base with the ball.'],
   ['Tag play', "A runner who isn't forced must be touched with the ball, or the hand or glove holding it."], ['Foul tip', "A batted ball that goes sharp and direct to the catcher's hands and is held. It's a strike and the ball stays live."],
   ['Plate meeting', 'The meeting with both managers at home plate before the game: lineups, conditions and ground rules.'],
