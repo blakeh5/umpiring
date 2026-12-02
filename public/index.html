@@ -14,7 +14,7 @@
 <link rel="icon" href="/img/abu-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="app-version" content="0.1.0">
+<meta name="app-version" content="0.2.0">
 <style>
 :root{
   --g:#1b6b23;--g2:#14532d;--g3:#0f3d22;--gold:#ffc800;--gold2:#e0a800;
@@ -141,6 +141,59 @@ tr:last-child td{border-bottom:0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 
+/* Forms */
+select,input[type=date],input[type=time],input[type=number],textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px}
+textarea{min-height:90px;resize:vertical}
+.form{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.form .wide{grid-column:1/-1}
+.form label{margin:10px 0 5px}
+.hint{font-size:.84rem;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn.small{min-height:36px;padding:6px 12px;font-size:.9rem}
+.btn.danger{background:transparent;color:#b42318;border:1.5px solid #e9b4ae}
+:root[data-theme=dark] .btn.danger{color:#ff8a80;border-color:#6b2a25}
+.linkbtn{background:none;border:0;color:var(--g);font-weight:650;cursor:pointer;padding:0}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:650;text-decoration:none;margin:2px 2px 4px}
+
+/* Sessions */
+.sess{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.sess .cal{flex:none;width:56px;border-radius:10px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--card)}
+.sess .cal b{display:block;background:var(--g);color:#fff;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 0}
+.sess .cal span{display:block;font-size:1.4rem;font-weight:750;padding:3px 0 4px;font-variant-numeric:tabular-nums}
+.sess h3{margin:0 0 2px;font-size:1.02rem}
+.sess .info{flex:1;min-width:0}
+.sess .det{font-size:.88rem;color:var(--ink2)}
+.sess.cancelled{opacity:.6}
+.sess.cancelled h3{text-decoration:line-through}
+.tag.done{background:var(--g);color:#fff}
+.tag.warn{background:#fdecd2;color:#7a4500}
+.tag.bad{background:#fbe1de;color:#912018}
+:root[data-theme=dark] .tag.done{background:#2f8f39;color:#fff}
+:root[data-theme=dark] .tag.warn{background:#3f2e12;color:#ffc56b}
+:root[data-theme=dark] .tag.bad{background:#3f1a17;color:#ff9b91}
+.rsvp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.att{list-style:none;margin:0;padding:0}
+.att li{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.att li:last-child{border-bottom:0}
+.att .nm{flex:1;min-width:0}
+.att .nm small{display:block;color:var(--muted)}
+.tick{flex:none;width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tick svg{width:22px;height:22px}
+.tick.on{background:var(--g);border-color:var(--g);color:#fff}
+.addbtn{flex:none;min-height:40px;border-radius:10px;border:1.5px solid var(--g);background:transparent;color:var(--g);font-weight:700;padding:0 14px;cursor:pointer}
+.count{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+
+/* Hours ring and standing */
+.ring{display:flex;gap:16px;align-items:center}
+.ring .big{font-size:1.5rem;font-weight:750;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.85rem;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.stack{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--line)}
+.stack span{display:block;height:100%}
+.mini{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:8px}
+.mini i{display:block;height:100%;background:var(--g)}
+td a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--muted)}
+
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--g3);color:#fff;padding:11px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:50;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px)}
 .toast button{background:var(--gold);color:#1a1a1a;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
 footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.82rem}
@@ -174,6 +227,10 @@ footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
   <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></symbol>
   <symbol id="i-cert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 12.5h6" stroke="currentColor" stroke-width="2"/><path d="m14.5 16 1.5 5 1.5-1.5 1.5 1.5 1.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -239,12 +296,16 @@ const state = { me: null, modules: null, level: store.get('learnLevel', 'Communi
 const TABS = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'learn', label: 'Learn', icon: 'learn' },
+  { id: 'training', label: 'Training', icon: 'cal' },
   { id: 'record', label: 'My record', icon: 'record' },
   { id: 'admin', label: 'Admin', icon: 'admin', role: 'admin' },
   { id: 'settings', label: 'Settings', icon: 'gear' },
 ];
-function route() { return (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0]; }
-function go(r) { if (route() !== r) location.hash = '#/' + r; else render(); }
+function parts() { return (location.hash.replace(/^#\/?/, '') || 'home').split('/'); }
+function route() { return parts()[0]; }
+function go(r) { if (location.hash.replace(/^#\/?/, '') !== r) location.hash = '#/' + r; else render(); }
+const hasRole = (...r) => !!state.me && r.some((x) => state.me.person.roles.includes(x));
+const isStaff = () => hasRole('admin', 'instructor');
 window.addEventListener('hashchange', () => render());
 document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-go]');
@@ -275,7 +336,7 @@ async function render() {
     if (!state.me) { location.replace('#/signin'); return renderSignIn(); }
   }
   drawTabs();
-  const views = { home: renderHome, learn: renderLearn, record: renderRecord, admin: renderAdmin, settings: renderSettings, signin: renderSignIn };
+  const views = { home: renderHome, learn: renderLearn, training: renderTraining, record: renderRecord, admin: renderAdmin, settings: renderSettings, signin: renderSignIn };
   (views[r] || renderHome)();
   $('#app').focus({ preventScroll: true });
 }
@@ -333,25 +394,94 @@ function nextModule() {
   return (state.modules || []).find((m) => m.level === target && m.my_status !== 'completed');
 }
 
+/* ---------- ongoing training: shared bits ---------- */
+const STAND = {
+  met: { label: 'Done for this window', cls: 'done', color: '#1b6b23' },
+  'on-track': { label: 'On track', cls: '', color: '#7cbf6b' },
+  'check-needed': { label: 'Hours done, rules check needed', cls: 'soon', color: '#4f9d4a' },
+  behind: { label: 'Behind', cls: 'warn', color: '#e0a800' },
+  grace: { label: 'Renewal due', cls: 'warn', color: '#e07b00' },
+  dropped: { label: 'Dropped a level', cls: 'bad', color: '#c0392b' },
+  'accreditation-year': { label: 'Accreditation year', cls: '', color: '#a9b0a6' },
+};
+const tyLabel = (y) => `${y}/${String(y + 1).slice(2)}`;
+const winLabel = (y) => `${tyLabel(y)} and ${tyLabel(y + 1)}`;
+const hrs = (n) => { const v = Math.round(Number(n) * 100) / 100; return `${v} hour${v === 1 ? '' : 's'}`; };
+function fmtTime(t) {
+  if (!t) return '';
+  let [h, m] = t.split(':').map(Number);
+  const ap = h >= 12 ? 'pm' : 'am';
+  h = h % 12 || 12;
+  return `${h}:${String(m).padStart(2, '0')}${ap}`;
+}
+const KIND = { session: 'Session', instructor: 'Ran a session (double hours)', other: 'Other training', module: 'Online module' };
+
+// The umpire's hours ring and what they still need.
+function pdCard(pd, { self = true } = {}) {
+  if (!pd || pd.phase === 'none') return `<div class="card empty">${icon('clock')}<div>${self ? 'Ongoing training hours start once you are accredited.' : 'Not accredited yet, so no hours are tracked.'}</div></div>`;
+  const w = pd.window;
+  const st = STAND[pd.phase === 'accreditation-year' ? 'accreditation-year' : pd.standing] || STAND['on-track'];
+  const you = self ? 'You' : 'They';
+  let lead;
+  if (pd.phase === 'accreditation-year') {
+    lead = `${tyLabel(pd.accreditationYear)} is ${self ? 'your' : 'their'} accreditation year, so nothing is owed. ${self ? 'Your' : 'Their'} first two-year window runs from 1 July ${w.start} to ${fmtDate(w.ends)}.`;
+  } else if (pd.phase === 'grace') {
+    const p = pd.previous;
+    const short = Math.max(0, p.required - p.hours);
+    const chk = p.checkYears.filter((y) => !p.checkDone.includes(y));
+    lead = `<b>Renewal due by ${fmtDate(pd.expiresOn)}.</b> ${you} need ${[short ? hrs(short) : '', chk.length ? `the ${chk.map(tyLabel).join(' and ')} rules-update check` : ''].filter(Boolean).join(' and ')} to finish the ${winLabel(p.start)} window. Hours done before 30 September count toward that window only.`;
+  } else if (pd.phase === 'dropped') {
+    const p = pd.previous;
+    lead = `<b>${self ? 'Your' : 'The'} ${esc(pd.held)} accreditation is on hold</b> because the ${winLabel(p.start)} window wasn't completed, so ${self ? 'you are' : 'they are'} umpiring at ${esc(pd.effective)} level. Make up ${hrs(Math.max(0, p.required - p.hours - (p.filledHours || 0)))}${p.checkYears.some((y) => !p.checkDone.includes(y)) ? ' and the rules-update check' : ''} to get it back.`;
+  } else {
+    lead = `${self ? 'Your' : 'Their'} current window covers ${winLabel(w.start)} and ends ${fmtDate(w.ends)}. ${w.met ? 'All done for this window.' : w.hours >= w.required ? 'The hours are done; the rules-update check is still needed.' : `${hrs(w.required - w.hours)} to go.`}`;
+  }
+  const checks = w.checkYears.length && pd.phase !== 'accreditation-year'
+    ? `<div class="meta" style="margin-top:8px">${w.checkYears.map((y) => `<span class="tag ${w.checkDone.includes(y) ? 'done' : 'soon'}">${tyLabel(y)} rules check ${w.checkDone.includes(y) ? '✓' : 'needed'}</span>`).join('')}</div>` : '';
+  return `<div class="card"><div class="ring">${donut(Math.min(w.hours, w.required), w.required, 84)}
+    <div><div class="big">${+w.hours.toFixed(2)}<span class="muted" style="font-size:1rem"> of ${w.required} hours</span></div>
+    <span class="tag ${st.cls}">${st.label}</span></div></div>
+    <p style="margin:12px 0 0">${lead}</p>${checks}
+    <p class="hint">Needed every two years: ${pd.requirement.hours} hours${pd.requirement.check ? ', plus the rules-update check for each year that had one' : ''}. Accredited until ${fmtDate(pd.expiresOn)}.</p></div>`;
+}
+function entriesTable(entries, { canDelete = false } = {}) {
+  if (!entries.length) return `<div class="card empty"><div>No training hours recorded yet.</div></div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Training</th><th>Type</th><th style="text-align:right">Hours</th>${canDelete ? '<th></th>' : ''}</tr></thead><tbody>
+    ${entries.map((e) => `<tr><td>${fmtDate(e.date)}</td><td style="white-space:normal">${esc(e.label)}</td><td>${KIND[e.kind] || esc(e.kind)}</td><td class="n">${+Number(e.hours).toFixed(2)}</td>
+      ${canDelete ? `<td>${e.kind === 'other' && e.entry_id ? `<button class="linkbtn" data-delhours="${e.entry_id}">Remove</button>` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- home and record ---------- */
 async function renderHome() {
-  const { person, progress, certificates, exams } = state.me;
+  const { person, progress, certificates, exams, pd } = state.me;
   if (!state.modules) state.modules = (await api('/api/modules')).data.modules || [];
+  if (!state.sessions) state.sessions = (await api('/api/sessions')).data;
   const all = progress.reduce((a, p) => ({ t: a.t + p.total, d: a.d + (p.completed || 0) }), { t: 0, d: 0 });
   const passed = exams.filter((x) => x.passed).length;
   const steps = ['Community', 'Association', 'State', 'National'];
   const at = steps.indexOf(person.level);
   const nm = nextModule();
+  const next = (state.sessions.sessions || []).filter((s) => s.status === 'published' && s.session_date >= state.sessions.today)[0];
+  let status = 'Start with Community, the first step for every umpire.';
+  if (pd && pd.phase !== 'none') {
+    status = pd.phase === 'dropped' ? `Your ${esc(pd.held)} accreditation is on hold: you're umpiring at ${esc(pd.effective)} level until you make up your training hours.`
+      : pd.phase === 'grace' ? `You're a ${esc(pd.held)} umpire. Your renewal is due by ${fmtDate(pd.expiresOn)}.`
+      : `You're a ${esc(pd.held)} umpire, accredited until ${fmtDate(pd.expiresOn)}.`;
+  }
+  const w = pd && pd.window;
   $('#app').innerHTML = `
-    <div class="welcome"><div><h2>Welcome, ${esc(person.first_name)}</h2>
-      <div class="muted">${person.level === 'None' ? 'Start with Community, the first step for every umpire.' : `You're a ${esc(person.level)} umpire.${person.expires_on ? (person.expires_on < new Date().toISOString().slice(0, 10) ? ` Your accreditation lapsed on ${fmtDate(person.expires_on)}. Talk to your Director of Umpiring about renewing it.` : ` Accredited until ${fmtDate(person.expires_on)}.`) : ''}`}</div></div>
+    <div class="welcome"><div><h2>Welcome, ${esc(person.first_name)}</h2><div class="muted">${status}</div></div>
       <a class="btn" href="#/learn" onclick="buzz()">${icon('play').replace('<svg', '<svg width="18" height="18"')} Keep learning</a></div>
     <h2 class="band">${icon('diamond')}At a glance</h2>
     <div class="tiles">
+      <a class="tilebox" href="#/record" style="color:inherit;text-decoration:none">${donut(w ? Math.min(w.hours, w.required) : 0, w ? w.required : 1)}<div><div class="v">${w && pd.phase !== 'accreditation-year' ? +w.hours.toFixed(2) : '—'}<span class="muted" style="font-size:1rem">${w && pd.phase !== 'accreditation-year' ? '/' + w.required : ''}</span></div><div class="l">Training hours</div></div></a>
       <div class="tilebox">${donut(all.d, all.t)}<div><div class="v">${all.d}<span class="muted" style="font-size:1rem">/${all.t}</span></div><div class="l">Modules completed</div></div></div>
       <div class="tilebox"><div><div class="v">${passed}</div><div class="l">Exams passed</div></div></div>
       <div class="tilebox"><div><div class="v">${certificates.length}</div><div class="l">Certificates</div></div></div>
-      <div class="tilebox"><div><div class="v">${esc(person.state)}</div><div class="l">State endorsement</div></div></div>
     </div>
+    <h2 class="band">${icon('cal')}Next training session</h2>
+    ${next ? `<div class="card"><a class="linkr" href="#/training" onclick="buzz()">All sessions ›</a>${sessRow(next, state.sessions.today)}</div>`
+      : `<div class="card empty">${icon('cal')}<div>No sessions are scheduled yet. They'll show here once they're published.</div></div>`}
     <h2 class="band">${icon('record')}Your pathway</h2>
     <div class="path" role="list">${steps.map((s, i) => `${i ? '<span class="arrow" aria-hidden="true"></span>' : ''}<div role="listitem" class="step ${i === at ? 'now' : i < at ? 'done' : ''}"><b>${s}</b><small>${i === at ? 'Your level' : i < at ? 'Done' : i === at + 1 ? 'Next step' : ''}</small></div>`).join('')}</div>
     <h2 class="band">${icon('learn')}Up next</h2>
@@ -359,6 +489,7 @@ async function renderHome() {
       <div class="id">${esc(nm.id)} · ${esc(nm.level)}${nm.stream !== 'Both' ? ' · ' + esc(nm.stream) + ' stream' : ''}</div>
       <h3>${esc(nm.title)}</h3><div class="meta"><span class="tag soon">Coming in the pilot</span>${nm.main_format.split(', ').map((f) => `<span class="tag">${esc(f[0].toUpperCase() + f.slice(1))}</span>`).join('')}</div>
       <div class="focus"><b>Game focus:</b> ${esc(nm.game_focus)}</div></div>` : `<div class="card empty">You're up to date.</div>`}`;
+  bindSessRows();
 }
 
 async function renderLearn() {
@@ -381,25 +512,25 @@ async function renderLearn() {
   document.querySelectorAll('[data-level]').forEach((b) => b.onclick = () => { buzz(); state.level = b.dataset.level; store.set('learnLevel', state.level); renderLearn(); });
 }
 
-function renderRecord() {
-  const { person, certificates, endorsements, exams } = state.me;
-  let meter = '';
-  if (person.accredited_on && person.expires_on) {
-    const a = Date.parse(person.accredited_on), b = Date.parse(person.expires_on), now = Date.now();
-    const used = Math.min(1, Math.max(0, (now - a) / (b - a)));
-    const days = Math.round((b - now) / 86400000);
-    meter = `<div class="meter" role="img" aria-label="${Math.round(used*100)}% of the accreditation period used"><i style="width:${used*100}%"></i></div>
-      <div class="muted">${days >= 0 ? `${days} days left` : `Expired ${-days} days ago`}</div>`;
-  }
+async function renderRecord() {
+  state.me = (await api('/api/me')).data;
+  const { person, certificates, endorsements, exams, pd, pdEntries, accreditations } = state.me;
+  const level = !pd || pd.phase === 'none' ? 'Not yet accredited' : pd.phase === 'dropped' ? `${pd.effective}` : pd.held;
   $('#app').innerHTML = `
     <h2 class="band">${icon('record')}My accreditation</h2>
     <div class="grid g2">
-      <div class="card"><div class="muted">Level</div><div style="font-size:1.6rem;font-weight:750">${esc(person.level === 'None' ? 'Not yet accredited' : person.level)}</div>
-        <div class="muted">Accredited ${fmtDate(person.accredited_on)} · until ${fmtDate(person.expires_on)}</div>${meter}</div>
+      <div class="card"><div class="muted">Level</div><div style="font-size:1.6rem;font-weight:750">${esc(level)}</div>
+        ${pd && pd.phase === 'dropped' ? `<div class="meta"><span class="tag bad">${esc(pd.held)} on hold</span></div>` : ''}
+        ${pd && pd.expiresOn ? `<div class="muted">Accredited until ${fmtDate(pd.expiresOn)}</div>` : ''}
+        ${accreditations.length ? `<h3 class="sub" style="margin-top:12px">History</h3>${accreditations.map((a) => `<div>${esc(a.level)} <span class="muted">· ${a.accredited_on ? fmtDate(a.accredited_on) : 'date not recorded'}</span></div>`).join('')}` : ''}</div>
       <div class="card"><div class="muted">Registration</div><div style="font-size:1.2rem;font-weight:700">${esc(person.registration_id)}</div>
-        <div class="muted">${esc(person.club || '')} · ${esc(person.state)}</div>
+        <div class="muted">${esc(person.club || '')}${person.club ? ' · ' : ''}${esc(person.state)}</div>
         <div class="meta" style="margin-top:8px">${person.roles.map((r) => `<span class="tag">${esc(r)}</span>`).join('')}</div></div>
     </div>
+    <h2 class="band">${icon('clock')}Ongoing training</h2>
+    ${pdCard(pd)}
+    <h3 class="sub">Hours recorded</h3>
+    ${entriesTable(pdEntries)}
     <h2 class="band">${icon('diamond')}Endorsements</h2>
     ${endorsements.length ? `<div class="grid g4">${endorsements.map((e) => `<div class="card"><b>${esc(e.code)}</b> · ${esc(e.level)}<div class="muted">Valid until ${fmtDate(e.valid_until)}</div></div>`).join('')}</div>`
       : `<div class="card empty">${icon('diamond')}<div>Your state endorsement will show here once you complete it.</div></div>`}
@@ -411,25 +542,450 @@ function renderRecord() {
       : `<div class="card empty"><div>No exams sat yet.</div></div>`}`;
 }
 
-async function renderAdmin() {
-  if (!state.me.person.roles.includes('admin')) return go('home');
-  if (!state.people) state.people = (await api('/api/admin/people')).data.people || [];
-  const ppl = state.people;
-  const byLevel = ['Community', 'Association', 'State', 'National', 'None'].map((l) => ({ label: l === 'None' ? 'Not yet' : l, value: ppl.filter((p) => p.level === l).length }));
+/* ---------- training sessions ---------- */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOW = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long' });
+const KINDL = { theory: 'Theory', practical: 'Practical', online: 'Online' };
+function sessRow(s, today) {
+  const past = s.session_date < today;
+  const full = s.capacity && s.going >= s.capacity;
+  const tags = [
+    `<span class="tag">${KINDL[s.kind]}</span>`,
+    s.level !== 'All' ? `<span class="tag">${esc(s.level)}</span>` : '',
+    `<span class="tag">${hrs(s.hours)}</span>`,
+    s.status === 'cancelled' ? '<span class="tag bad">Cancelled</span>' : '',
+    s.i_instruct ? '<span class="tag soon">You\'re running it</span>' : '',
+    past && s.i_attended ? '<span class="tag done">Attended ✓</span>' : '',
+    !past && s.my_response === 'going' ? '<span class="tag done">Going</span>' : '',
+    !past && s.my_response === 'not_going' ? '<span class="tag">Not going</span>' : '',
+    !past && full && s.my_response !== 'going' ? '<span class="tag warn">Full</span>' : '',
+  ].join('');
+  return `<div class="sess ${s.status === 'cancelled' ? 'cancelled' : ''}" data-sess="${s.id}" role="link" tabindex="0">
+    <div class="cal" aria-hidden="true"><b>${MON[Number(s.session_date.slice(5, 7)) - 1]}</b><span>${Number(s.session_date.slice(8))}</span></div>
+    <div class="info"><h3>${esc(s.title)}</h3>
+      <div class="det">${DOW(s.session_date)}${s.start_time ? ', ' + fmtTime(s.start_time) : ''}${s.venue ? ' · ' + esc(s.venue) : s.link ? ' · Online' : ''}</div>
+      <div class="meta" style="margin-top:6px">${tags}</div></div></div>`;
+}
+function bindSessRows() {
+  document.querySelectorAll('[data-sess]').forEach((el) => {
+    const open = () => { buzz(); go('training/' + el.dataset.sess); window.scrollTo({ top: 0 }); };
+    el.onclick = open;
+    el.onkeydown = (e) => { if (e.key === 'Enter') open(); };
+  });
+}
+
+async function renderTraining() {
+  const p = parts();
+  if (p[1] === 'new') return sessionForm(null);
+  if (p[1] && p[2] === 'edit') return sessionForm(Number(p[1]));
+  if (p[1]) return sessionPage(Number(p[1]));
+  const d = (await api('/api/sessions')).data;
+  state.sessions = d;
+  const list = d.sessions || [];
+  const up = list.filter((s) => s.session_date >= d.today);
+  const past = list.filter((s) => s.session_date < d.today).reverse();
+  const pd = state.me.pd;
   $('#app').innerHTML = `
+    <h2 class="band">${icon('cal')}Training sessions${isStaff() ? `<a class="btn gold small" style="margin-left:auto" href="#/training/new" onclick="buzz()">${icon('plus').replace('<svg', '<svg width="16" height="16"')} New session</a>` : ''}</h2>
+    <p class="muted" style="margin:0 2px 10px">Theory and practical sessions for the season. Reply so the instructor knows numbers. If you turn up without replying, they'll add you on the day, and your hours are recorded either way.</p>
+    ${up.length ? `<div class="grid">${up.map((s) => `<div class="card">${sessRow(s, d.today)}${s.status === 'published' ? rsvpButtons(s) : ''}</div>`).join('')}</div>`
+      : `<div class="card empty">${icon('cal')}<div>No upcoming sessions yet.${isStaff() ? ' Use New session to publish one.' : ''}</div></div>`}
+    <h2 class="band">${icon('clock')}Your training hours</h2>
+    ${pdCard(pd)}
+    ${past.length ? `<h2 class="band">${icon('record')}Past sessions</h2><div class="grid">${past.map((s) => `<div class="card">${sessRow(s, d.today)}</div>`).join('')}</div>` : ''}`;
+  bindSessRows();
+  bindRsvp(() => renderTraining());
+}
+function rsvpButtons(s) {
+  const full = s.capacity && s.going >= s.capacity && s.my_response !== 'going';
+  return `<div class="rsvp" role="group" aria-label="Your reply">
+    <button class="chip ${s.my_response === 'going' ? 'on' : ''}" data-rsvp="going" data-id="${s.id}" aria-pressed="${s.my_response === 'going'}" ${full ? 'disabled' : ''}>${s.my_response === 'going' ? '✓ ' : ''}I'm going</button>
+    <button class="chip ${s.my_response === 'not_going' ? 'on' : ''}" data-rsvp="not_going" data-id="${s.id}" aria-pressed="${s.my_response === 'not_going'}">Can't make it</button>
+    ${s.going ? `<span class="muted" style="align-self:center;font-size:.88rem">${s.going} going${s.capacity ? ` of ${s.capacity}` : ''}</span>` : ''}</div>`;
+}
+function bindRsvp(after) {
+  document.querySelectorAll('[data-rsvp]').forEach((b) => b.onclick = async (e) => {
+    e.stopPropagation(); buzz();
+    const again = b.getAttribute('aria-pressed') === 'true';
+    const r = await api('/api/sessions', { method: 'POST', body: { sessionId: Number(b.dataset.id), response: again ? null : b.dataset.rsvp } });
+    if (!r.ok) return toast(r.data.error);
+    toast(again ? 'Reply cleared.' : b.dataset.rsvp === 'going' ? "Thanks, you're down as going." : 'Thanks for letting us know.');
+    state.sessions = null;
+    after();
+  });
+}
+
+function icsFor(s) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const d = s.session_date.replace(/-/g, '');
+  let when;
+  if (s.start_time) {
+    const [h, m] = s.start_time.split(':').map(Number);
+    const endMin = h * 60 + m + Math.round(s.hours * 60);
+    const end = `${d}T${pad(Math.floor(endMin / 60) % 24)}${pad(endMin % 60)}00`;
+    when = `DTSTART;TZID=Australia/Adelaide:${d}T${pad(h)}${pad(m)}00\r\nDTEND;TZID=Australia/Adelaide:${end}`;
+  } else {
+    const next = new Date(s.session_date + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1);
+    when = `DTSTART;VALUE=DATE:${d}\r\nDTEND;VALUE=DATE:${next.toISOString().slice(0, 10).replace(/-/g, '')}`;
+  }
+  const clean = (t) => String(t || '').replace(/[\\;,]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Umpire Education//EN', 'BEGIN:VEVENT',
+    `UID:session-${s.id}@umpiring.kvpv.com.au`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, when,
+    `SUMMARY:${clean('Umpire training: ' + s.title)}`, `LOCATION:${clean(s.venue || s.link || '')}`,
+    `DESCRIPTION:${clean([s.notes, s.link].filter(Boolean).join('\n'))}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+async function sessionPage(id) {
+  const d = (await api('/api/sessions')).data;
+  const s = (d.sessions || []).find((x) => x.id === id);
+  if (!s) { $('#app').innerHTML = `<a class="back" href="#/training">‹ Training</a><div class="card empty">That session wasn't found.</div>`; return; }
+  const today = d.today;
+  const past = s.session_date < today;
+  $('#app').innerHTML = `
+    <a class="back" href="#/training" onclick="buzz()">‹ Training</a>
+    <h2 class="band">${icon('cal')}Session</h2>
+    <div class="card">${sessRow(s, today)}
+      ${s.instructors ? `<p style="margin:12px 0 0"><b>Run by</b> ${esc(s.instructors)}</p>` : ''}
+      ${s.venue ? `<p style="margin:8px 0 0"><b>Where</b> ${esc(s.venue)}</p>` : ''}
+      ${s.link ? `<p style="margin:8px 0 0"><b>Online</b> <a href="${esc(s.link)}" target="_blank" rel="noopener">Join link</a></p>` : ''}
+      ${s.notes ? `<p style="margin:8px 0 0;white-space:pre-line">${esc(s.notes)}</p>` : ''}
+      <p class="hint">Counts as ${hrs(s.hours)} of training once your attendance is confirmed${s.i_instruct ? ', and double for running it' : ''}.</p>
+      ${!past && s.status === 'published' ? rsvpButtons(s) : ''}
+      <div class="actions">${!past && s.status === 'published' ? `<button class="btn ghost small" id="ics">${icon('cal').replace('<svg', '<svg width="16" height="16"')} Add to my calendar</button>` : ''}
+        ${isStaff() ? `<a class="btn ghost small" href="#/training/${s.id}/edit" onclick="buzz()">Edit</a>
+          <button class="btn danger small" id="cancel">${s.status === 'cancelled' ? 'Restore session' : 'Cancel session'}</button>` : ''}</div></div>
+    <div id="att"></div>`;
+  bindRsvp(() => sessionPage(id));
+  if ($('#ics')) $('#ics').onclick = () => {
+    buzz();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([icsFor(s)], { type: 'text/calendar' }));
+    a.download = `umpire-training-${s.session_date}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  if ($('#cancel')) $('#cancel').onclick = async () => {
+    const cancel = s.status !== 'cancelled';
+    if (cancel && !confirm(`Cancel "${s.title}"? Umpires will see it as cancelled, and nobody earns hours for it.`)) return;
+    buzz();
+    const r = await api('/api/staff/sessions', { method: 'POST', body: { action: cancel ? 'cancel' : 'restore', id: s.id } });
+    if (!r.ok) return toast(r.data.error);
+    sessionPage(id);
+  };
+  if (isStaff() && s.status === 'published') attendancePanel(s, today);
+}
+
+async function attendancePanel(s, today) {
+  const d = (await api(`/api/staff/attendance?session=${s.id}`)).data;
+  const people = d.people || [];
+  const box = $('#att');
+  const onDay = s.session_date <= today;
+  const name = (p) => `${esc(p.first_name)} ${esc(p.last_name)}`;
+  if (!onDay) {
+    const going = people.filter((p) => p.response === 'going');
+    const notGoing = people.filter((p) => p.response === 'not_going');
+    box.innerHTML = `<h2 class="band">${icon('admin')}Replies</h2>
+      <div class="card"><div class="tiles"><div><div class="count">${going.length}</div><div class="muted">going</div></div><div><div class="count">${notGoing.length}</div><div class="muted">can't make it</div></div></div>
+      ${going.length ? `<ul class="att" style="margin-top:12px">${going.map((p) => `<li><span class="nm">${name(p)}<small>${esc(p.club || '')}</small></span></li>`).join('')}</ul>` : ''}
+      <p class="hint">Attendance can be marked from the day of the session.</p></div>`;
+    return;
+  }
+  let q = '';
+  const draw = () => {
+    const present = people.filter((p) => p.present);
+    const going = people.filter((p) => p.response === 'going');
+    const ql = q.trim().toLowerCase();
+    const found = ql.length >= 2 ? people.filter((p) => !p.present && `${p.first_name} ${p.last_name} ${p.club || ''}`.toLowerCase().includes(ql)).slice(0, 8) : [];
+    box.innerHTML = `<h2 class="band">${icon('check')}Attendance<span style="margin-left:auto" class="count" aria-live="polite">${present.length}</span></h2>
+      <div class="card">
+        <label for="find" style="margin-top:0">Add someone who's here</label>
+        <input type="search" id="find" placeholder="Type a few letters of their name" autocomplete="off" value="${esc(q)}">
+        ${found.length ? `<ul class="att">${found.map((p) => `<li><span class="nm">${name(p)}<small>${esc(p.club || '')}${p.response === 'not_going' ? ' · said they couldn\'t make it' : ''}</small></span><button class="addbtn" data-add="${p.id}">Add</button></li>`).join('')}</ul>`
+          : ql.length >= 2 ? `<p class="hint">Nobody on the roster matches. Add them as a new umpire below.</p>` : ''}
+      </div>
+      ${going.length ? `<h3 class="sub">Replied going (${going.length})</h3><div class="card">
+        <button class="btn ghost small" id="allgoing" ${going.every((p) => p.present) ? 'disabled' : ''}>${icon('check').replace('<svg', '<svg width="16" height="16"')} All present</button>
+        <ul class="att" style="margin-top:8px">${going.map((p) => tickRow(p)).join('')}</ul></div>` : ''}
+      <h3 class="sub">Here today (${present.length})</h3>
+      <div class="card">${present.length ? `<ul class="att">${present.map((p) => tickRow(p)).join('')}</ul>` : '<p class="muted" style="margin:0">Nobody marked yet.</p>'}</div>
+      <h3 class="sub">Not on the roster yet?</h3>
+      <div class="card"><form id="newp" class="form">
+        <div><label for="nf">First name</label><input id="nf" type="text" required autocomplete="off"></div>
+        <div><label for="nl">Last name</label><input id="nl" type="text" required autocomplete="off"></div>
+        <div class="wide"><label for="ne">Email</label><input id="ne" type="email" required autocomplete="off" inputmode="email"><div class="hint">They'll sign in with this. If it's already on the roster, that person is marked present instead.</div></div>
+        <div class="wide"><button class="btn" type="submit">Add and mark present</button></div></form></div>`;
+    const f = $('#find');
+    f.oninput = (e) => { q = e.target.value; const pos = f.selectionStart; draw(); const n = $('#find'); n.focus(); n.setSelectionRange(pos, pos); };
+    box.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => setPresent(Number(b.dataset.add), true, true));
+    box.querySelectorAll('[data-tick]').forEach((b) => b.onclick = () => setPresent(Number(b.dataset.tick), b.getAttribute('aria-pressed') !== 'true'));
+    if ($('#allgoing')) $('#allgoing').onclick = async () => {
+      buzz();
+      const r = await api('/api/staff/attendance', { method: 'POST', body: { sessionId: s.id, allGoing: true } });
+      if (!r.ok) return toast(r.data.error);
+      people.forEach((p) => { if (p.response === 'going') p.present = 1; });
+      draw();
+    };
+    $('#newp').onsubmit = async (e) => {
+      e.preventDefault(); buzz();
+      const body = { sessionId: s.id, newPerson: { first_name: $('#nf').value, last_name: $('#nl').value, email: $('#ne').value } };
+      const r = await api('/api/staff/attendance', { method: 'POST', body });
+      if (!r.ok) return toast(r.data.error);
+      toast(r.data.existing ? 'Already on the roster: marked present.' : 'Added to the roster and marked present.');
+      attendancePanel(s, today);
+    };
+  };
+  const tickRow = (p) => `<li><button class="tick ${p.present ? 'on' : ''}" data-tick="${p.id}" aria-pressed="${!!p.present}" aria-label="${p.present ? 'Present' : 'Mark present'}: ${name(p)}">${icon('check')}</button>
+    <span class="nm">${name(p)}<small>${esc(p.club || '')}${p.instructor ? ' · instructor' : ''}</small></span></li>`;
+  const setPresent = async (pid, present, fromSearch) => {
+    buzz();
+    const r = await api('/api/staff/attendance', { method: 'POST', body: { sessionId: s.id, personId: pid, present } });
+    if (!r.ok) return toast(r.data.error);
+    const p = people.find((x) => x.id === pid);
+    p.present = present ? 1 : 0;
+    if (fromSearch) q = '';
+    draw();
+    if (fromSearch) $('#find').focus();
+  };
+  draw();
+}
+
+async function sessionForm(id) {
+  if (!isStaff()) return go('training');
+  const [d, pp] = await Promise.all([id ? api('/api/sessions') : Promise.resolve({ data: { sessions: [] } }), api('/api/staff/people')]);
+  const s = id ? (d.data.sessions || []).find((x) => x.id === id) : { kind: 'theory', level: 'All', hours: 2 };
+  if (!s) return go('training');
+  const people = pp.data.people || [];
+  let picked = id ? String(s.instructor_ids || '').split(',').filter(Boolean).map(Number) : [state.me.person.id];
+  let q = '';
+  $('#app').innerHTML = `
+    <a class="back" href="#/training${id ? '/' + id : ''}" onclick="buzz()">‹ ${id ? 'Back to the session' : 'Training'}</a>
+    <h2 class="band">${icon('cal')}${id ? 'Edit session' : 'New session'}</h2>
+    <form class="card" id="sf"><div class="form">
+      <div class="wide"><label for="t">Title</label><input id="t" type="text" required maxlength="120" value="${esc(s.title || '')}" placeholder="e.g. Pre-season rules night"></div>
+      <div><label>Type</label><div class="seg" role="group" id="kind">${['theory', 'practical', 'online'].map((k) => `<button type="button" data-k="${k}" class="${s.kind === k ? 'on' : ''}" aria-pressed="${s.kind === k}">${KINDL[k]}</button>`).join('')}</div></div>
+      <div><label for="lv">For</label><select id="lv">${['All', 'Community', 'Association', 'State', 'National'].map((l) => `<option ${s.level === l ? 'selected' : ''} value="${l}">${l === 'All' ? 'All umpires' : l + ' umpires'}</option>`).join('')}</select></div>
+      <div><label for="dt">Date</label><input id="dt" type="date" required value="${esc(s.session_date || '')}"></div>
+      <div><label for="tm">Start time</label><input id="tm" type="time" value="${esc(s.start_time || '')}"></div>
+      <div><label for="hr">Hours it counts for</label><input id="hr" type="number" min="0.25" max="12" step="0.25" required value="${esc(s.hours)}"><div class="hint">Also sets the calendar end time. Instructors earn double.</div></div>
+      <div><label for="cap">Cap (optional)</label><input id="cap" type="number" min="1" step="1" value="${esc(s.capacity || '')}" placeholder="No limit"></div>
+      <div class="wide"><label for="vn">Venue</label><input id="vn" type="text" maxlength="160" value="${esc(s.venue || '')}" placeholder="e.g. Northside clubrooms"></div>
+      <div class="wide"><label for="ln">Online link (optional)</label><input id="ln" type="text" inputmode="url" maxlength="400" value="${esc(s.link || '')}" placeholder="https://"></div>
+      <div class="wide"><label>Instructors</label><div class="chips" id="picked"></div>
+        <input type="search" id="ifind" placeholder="Add an instructor: type a name" autocomplete="off"><div id="ires"></div></div>
+      <div class="wide"><label for="nt">Notes for umpires (optional)</label><textarea id="nt" maxlength="2000" placeholder="What to bring, what it covers">${esc(s.notes || '')}</textarea></div>
+    </div>
+    <div class="actions"><button class="btn" type="submit">${id ? 'Save changes' : 'Publish session'}</button></div><div id="sm"></div></form>`;
+  let kind = s.kind;
+  document.querySelectorAll('#kind button').forEach((b) => b.onclick = () => {
+    buzz(); kind = b.dataset.k;
+    document.querySelectorAll('#kind button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  });
+  const drawPicked = () => {
+    $('#picked').innerHTML = picked.length ? picked.map((pid) => { const p = people.find((x) => x.id === pid); return p ? `<button type="button" class="chip on" data-rm="${pid}" aria-label="Remove ${esc(p.first_name)} ${esc(p.last_name)}">${esc(p.first_name)} ${esc(p.last_name)} ✕</button>` : ''; }).join('') : '<span class="muted">No instructor chosen.</span>';
+    $('#picked').querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { buzz(); picked = picked.filter((x) => x !== Number(b.dataset.rm)); drawPicked(); });
+    const ql = q.trim().toLowerCase();
+    const found = ql.length >= 2 ? people.filter((p) => !picked.includes(p.id) && `${p.first_name} ${p.last_name}`.toLowerCase().includes(ql)).slice(0, 6) : [];
+    $('#ires').innerHTML = found.length ? `<ul class="att">${found.map((p) => `<li><span class="nm">${esc(p.first_name)} ${esc(p.last_name)}<small>${esc((p.roles || '').split(' ').filter((r) => r !== 'umpire').join(', '))}</small></span><button type="button" class="addbtn" data-pick="${p.id}">Add</button></li>`).join('')}</ul>` : '';
+    $('#ires').querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => { buzz(); picked.push(Number(b.dataset.pick)); q = ''; $('#ifind').value = ''; drawPicked(); $('#ifind').focus(); });
+  };
+  $('#ifind').oninput = (e) => { q = e.target.value; drawPicked(); };
+  drawPicked();
+  $('#sf').onsubmit = async (e) => {
+    e.preventDefault(); buzz();
+    const session = { id: id || undefined, title: $('#t').value, kind, level: $('#lv').value, session_date: $('#dt').value, start_time: $('#tm').value || null,
+      hours: $('#hr').value, capacity: $('#cap').value, venue: $('#vn').value, link: $('#ln').value, notes: $('#nt').value };
+    const r = await api('/api/staff/sessions', { method: 'POST', body: { action: 'save', session, instructorIds: picked } });
+    if (!r.ok) { $('#sm').innerHTML = `<p class="err">${esc(r.data.error)}</p>`; return; }
+    toast(id ? 'Session saved.' : 'Session published.');
+    state.sessions = null;
+    go('training/' + r.data.id);
+  };
+}
+
+/* ---------- admin ---------- */
+function adminChips(cur) {
+  const c = [['admin', 'Umpires'], ['admin/hours', 'Training hours'], ['admin/import', 'Import']];
+  return `<div class="chips" role="tablist">${c.map(([r, l]) => `<a class="chip ${cur === r ? 'on' : ''}" role="tab" aria-selected="${cur === r}" href="#/${r}" onclick="buzz()" style="text-decoration:none">${l}</a>`).join('')}</div>`;
+}
+
+async function renderAdmin() {
+  if (!hasRole('admin')) return go('home');
+  const p = parts();
+  if (p[1] === 'person') return personPage(p[2] === 'new' ? null : Number(p[2]));
+  if (p[1] === 'hours') return adminHours();
+  if (p[1] === 'import') return adminImport();
+  state.people = (await api('/api/admin/people')).data.people || [];
+  const ppl = state.people.filter((x) => x.active);
+  const byLevel = ['Community', 'Association', 'State', 'National', 'None'].map((l) => ({ label: l === 'None' ? 'Not yet' : l, value: ppl.filter((x) => x.level === l).length }));
+  $('#app').innerHTML = `
+    ${adminChips('admin')}
     <h2 class="band">${icon('admin')}Umpires by level</h2>
     <div class="card">${bars(byLevel)}</div>
-    <h2 class="band">${icon('upload')}Import the roster</h2>
-    <div class="card">
-      <p style="margin-top:0">Upload a CSV export of the umpire roster. Every row is checked first, and nothing is saved unless the whole file is valid. People already on the roster are updated by registration number; nobody is removed.</p>
-      <p class="muted" style="font-size:.88rem">Columns: registration_id, first_name, last_name, email, mobile, club, state, level, accredited_on, expires_on, under_18, wwcc_expires, roles</p>
-      <input type="file" id="csv" accept=".csv,text/csv" aria-label="Roster CSV file">
-      <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="check" disabled>Check the file</button><button class="btn" id="import" disabled>Import</button></p>
-      <div id="imsg"></div></div>
-    <h2 class="band">${icon('record')}People <span style="margin-left:auto;font-weight:600;font-size:.9rem;color:#cfe3d2">${ppl.length}</span></h2>
-    <input type="search" id="q" placeholder="Search by name, club or registration number" value="${esc(state.q)}" aria-label="Search people">
+    <h2 class="band">${icon('record')}People <span style="margin-left:auto;font-weight:600;font-size:.9rem;color:#cfe3d2">${ppl.length} active</span></h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="search" id="q" style="flex:1;min-width:220px" placeholder="Search by name, club or registration number" value="${esc(state.q)}" aria-label="Search people">
+      <a class="btn" href="#/admin/person/new" onclick="buzz()">${icon('plus').replace('<svg', '<svg width="18" height="18"')} Add umpire</a></div>
     <div class="tablewrap" style="margin-top:10px" id="ptable"></div>`;
   drawPeople();
+  $('#q').oninput = (e) => { state.q = e.target.value; drawPeople(); };
+}
+
+function drawPeople() {
+  const cols = [['last_name', 'Name'], ['registration_id', 'Rego'], ['club', 'Club'], ['level', 'Level'], ['roles', 'Roles']];
+  const q = state.q.toLowerCase();
+  const list = state.people.filter((p) => !q || `${p.first_name} ${p.last_name} ${p.club} ${p.registration_id}`.toLowerCase().includes(q))
+    .sort((a, b) => String(a[state.sort.key] ?? '').localeCompare(String(b[state.sort.key] ?? '')) * state.sort.dir);
+  $('#ptable').innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${state.sort.key === k ? 'sorted' + (state.sort.dir > 0 ? ' asc' : '') : ''}" aria-sort="${state.sort.key === k ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}">${l}</th>`).join('')}</tr></thead><tbody>
+    ${list.map((p) => `<tr${p.active ? '' : ' style="opacity:.55"'}><td><a href="#/admin/person/${p.id}" onclick="buzz()">${esc(p.first_name)} ${esc(p.last_name)}</a>${p.active ? '' : ' <span class="tag">Inactive</span>'}</td><td>${esc(p.registration_id)}</td><td>${esc(p.club || '')}</td><td>${esc(p.level === 'None' ? '—' : p.level)}</td>
+      <td>${['instructor', 'assessor', 'mentor', 'admin'].map((r) => `<button class="rolechip ${(p.roles || '').split(' ').includes(r) ? 'on' : ''}" data-p="${p.id}" data-r="${r}" aria-pressed="${(p.roles || '').split(' ').includes(r)}">${r}</button>`).join('')}</td></tr>`).join('')}</tbody></table>`;
+  $('#ptable').querySelectorAll('th').forEach((th) => th.onclick = () => {
+    buzz();
+    const k = th.dataset.k;
+    state.sort = state.sort.key === k ? { key: k, dir: -state.sort.dir } : { key: k, dir: -1 };
+    drawPeople();
+  });
+  bindRoleChips(state.people, drawPeople);
+}
+function bindRoleChips(list, redraw) {
+  document.querySelectorAll('.rolechip').forEach((b) => b.onclick = async () => {
+    buzz();
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    const p = list.find((x) => x.id === Number(b.dataset.p));
+    if (!confirmRole(p, b.dataset.r, on)) return;
+    const r = await api('/api/admin/people', { method: 'POST', body: { personId: p.id, role: b.dataset.r, on } });
+    if (!r.ok) return toast(r.data.error);
+    const roles = new Set((Array.isArray(p.roles) ? p.roles : (p.roles || '').split(' ')).filter(Boolean));
+    on ? roles.add(b.dataset.r) : roles.delete(b.dataset.r);
+    p.roles = Array.isArray(p.roles) ? [...roles] : [...roles].join(' ');
+    redraw();
+  });
+}
+function confirmRole(p, role, on) {
+  return role !== 'admin' || window.confirm(`${on ? 'Give' : 'Remove'} admin access ${on ? 'to' : 'from'} ${p.first_name} ${p.last_name}?`);
+}
+
+async function personPage(id) {
+  const d = id ? (await api(`/api/admin/person?id=${id}`)).data : null;
+  if (id && !d.person) { $('#app').innerHTML = `<a class="back" href="#/admin">‹ Umpires</a><div class="card empty">${esc(d.error || 'Not found.')}</div>`; return; }
+  const p = d ? d.person : { state: 'SA', active: 1 };
+  const yearNow = d ? Number(d.today.slice(0, 4)) - (Number(d.today.slice(5, 7)) >= 7 ? 0 : 1) : 2026;
+  const winOpts = [];
+  for (let y = 2026; y <= Math.max(yearNow + 2, 2029); y++) winOpts.push(y);
+  $('#app').innerHTML = `
+    <a class="back" href="#/admin" onclick="buzz()">‹ Umpires</a>
+    <h2 class="band">${icon('admin')}${id ? `${esc(p.first_name)} ${esc(p.last_name)}` : 'Add an umpire'}</h2>
+    <form class="card" id="pf"><div class="form">
+      <div><label for="fn">First name</label><input id="fn" type="text" required maxlength="80" value="${esc(p.first_name || '')}"></div>
+      <div><label for="lnm">Last name</label><input id="lnm" type="text" required maxlength="80" value="${esc(p.last_name || '')}"></div>
+      <div class="wide"><label for="em">Email</label><input id="em" type="email" ${id ? '' : 'required'} maxlength="254" inputmode="email" value="${esc(p.email || '')}"><div class="hint">They sign in with this address.</div></div>
+      <div><label for="cl">Club</label><input id="cl" type="text" maxlength="80" value="${esc(p.club || '')}"></div>
+      <div><label for="st">State</label><select id="st">${['SA', 'VIC', 'NSW', 'QLD', 'WA', 'TAS', 'NT', 'ACT'].map((x) => `<option ${p.state === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div><label for="rg">Registration number</label><input id="rg" type="text" maxlength="40" value="${esc(p.registration_id || '')}" placeholder="Leave blank to make one"></div>
+      <div><label for="ws">First two-year window</label><select id="ws"><option value="">Automatic</option>${winOpts.map((y) => `<option value="${y}" ${p.window_start === y ? 'selected' : ''}>${winLabel(y)}</option>`).join('')}</select>
+        <div class="hint">Automatic starts the year after their latest accreditation (no earlier than 2027/28).</div></div>
+      ${id ? `<div class="wide"><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="act" ${p.active ? 'checked' : ''} style="width:20px;height:20px"> Active (can sign in)</label></div>` : ''}
+    </div><div class="actions"><button class="btn" type="submit">${id ? 'Save details' : 'Add umpire'}</button></div><div id="pm"></div></form>
+    ${id ? `
+    <h2 class="band">${icon('record')}Roles</h2>
+    <div class="card">${['instructor', 'assessor', 'mentor', 'admin'].map((r) => `<button class="rolechip ${p.roles.includes(r) ? 'on' : ''}" data-p="${p.id}" data-r="${r}" aria-pressed="${p.roles.includes(r)}">${r}</button>`).join('')}
+      <p class="hint">Instructors can publish sessions and mark attendance. Everyone is an umpire.</p></div>
+    <h2 class="band">${icon('cert')}Accreditations</h2>
+    <div class="card">${d.accreditations.length ? `<ul class="att">${d.accreditations.map((a) => `<li><span class="nm"><b>${esc(a.level)}</b><small>${a.accredited_on ? fmtDate(a.accredited_on) : 'Date not recorded'}${a.note ? ' · ' + esc(a.note) : ''}</small></span><button class="linkbtn" data-delacc="${a.id}">Remove</button></li>`).join('')}</ul>` : '<p class="muted" style="margin-top:0">No accreditations recorded yet.</p>'}
+      <form id="af" class="form" style="margin-top:8px">
+        <div><label for="al">Level achieved</label><select id="al">${['Community', 'Association', 'State', 'National'].map((l) => `<option>${l}</option>`).join('')}</select></div>
+        <div><label for="ad">Date (if known)</label><input id="ad" type="date"></div>
+        <div class="wide"><button class="btn ghost" type="submit">Add accreditation</button></div></form></div>
+    <h2 class="band">${icon('clock')}Ongoing training</h2>
+    ${pdCard(d.pd, { self: false })}
+    <h3 class="sub">Hours recorded</h3>
+    ${entriesTable(d.entries, { canDelete: true })}
+    <div class="card" style="margin-top:12px"><form id="hf" class="form">
+      <div class="wide"><b>Add other training</b><div class="hint">For approved training outside the portal, such as an interstate course. Sessions are added through attendance.</div></div>
+      <div><label for="hd">Date</label><input id="hd" type="date" required></div>
+      <div><label for="hh">Hours</label><input id="hh" type="number" min="0.25" max="40" step="0.25" required></div>
+      <div class="wide"><label for="hw">What it was</label><input id="hw" type="text" maxlength="200" required></div>
+      <div class="wide"><button class="btn ghost" type="submit">Add hours</button></div></form></div>
+    ${d.rulesUpdates.filter((u) => u.published_at).length ? `<h3 class="sub">Rules-update checks</h3><div class="card">
+      ${d.rulesUpdates.filter((u) => u.published_at).map((u) => { const c = d.checks.find((x) => x.training_year === u.training_year); return `<div class="row"><div><b>${tyLabel(u.training_year)}</b> · ${esc(u.title)}<div class="muted">${c ? `Passed ${fmtDate(c.passed_on)}${c.source === 'exam' ? ' online' : ' (recorded by an admin)'}` : 'Not passed yet'}</div></div>
+        ${!c || c.source === 'manual' ? `<button class="btn ${c ? 'ghost' : ''} small" data-check="${u.training_year}" data-on="${c ? 0 : 1}">${c ? 'Undo' : 'Record as passed'}</button>` : ''}</div>`; }).join('')}</div>` : ''}` : ''}`;
+  $('#pf').onsubmit = async (e) => {
+    e.preventDefault(); buzz();
+    const person = { id: id || undefined, first_name: $('#fn').value, last_name: $('#lnm').value, email: $('#em').value, club: $('#cl').value,
+      state: $('#st').value, registration_id: $('#rg').value, window_start: $('#ws').value, active: id ? $('#act').checked : true };
+    const r = await api('/api/admin/person', { method: 'POST', body: { person } });
+    if (!r.ok) { $('#pm').innerHTML = `<p class="err">${esc(r.data.error)}</p>`; return; }
+    toast(id ? 'Saved.' : 'Umpire added. Now add their accreditation.');
+    if (!id) go('admin/person/' + r.data.id); else personPage(id);
+  };
+  if (!id) return;
+  bindRoleChips([p], () => personPage(id));
+  const act = async (body, msg) => {
+    buzz();
+    const r = await api('/api/admin/person', { method: 'POST', body: { personId: id, ...body } });
+    if (!r.ok) return toast(r.data.error);
+    if (msg) toast(msg);
+    personPage(id);
+  };
+  $('#af').onsubmit = (e) => { e.preventDefault(); act({ action: 'add-accreditation', level: $('#al').value, accredited_on: $('#ad').value || null }, 'Accreditation added.'); };
+  $('#hf').onsubmit = (e) => { e.preventDefault(); act({ action: 'add-hours', date: $('#hd').value, hours: $('#hh').value, description: $('#hw').value }, 'Hours added.'); };
+  document.querySelectorAll('[data-delacc]').forEach((b) => b.onclick = () => { if (confirm('Remove this accreditation from their history?')) act({ action: 'delete-accreditation', id: Number(b.dataset.delacc) }); });
+  document.querySelectorAll('[data-delhours]').forEach((b) => b.onclick = () => { if (confirm('Remove these hours?')) act({ action: 'delete-hours', id: Number(b.dataset.delhours) }); });
+  document.querySelectorAll('[data-check]').forEach((b) => b.onclick = () => act({ action: 'rules-check', year: Number(b.dataset.check), on: b.dataset.on === '1' }));
+}
+
+async function adminHours() {
+  const d = (await api('/api/admin/compliance')).data;
+  const rows = d.people || [];
+  const order = ['met', 'check-needed', 'on-track', 'accreditation-year', 'behind', 'grace', 'dropped'];
+  const counts = order.map((k) => ({ k, n: rows.filter((r) => r.standing === k).length })).filter((x) => x.n);
+  const total = rows.length || 1;
+  const hs = state.hsort || (state.hsort = { key: 'standing', dir: 1 });
+  const val = (r, k) => k === 'standing' ? order.indexOf(r.standing) : k === 'hours' ? (r.required ? r.hours / r.required : 0) : String(r[k] ?? '');
+  const ty = Number(d.today.slice(0, 4)) - (Number(d.today.slice(5, 7)) >= 7 ? 0 : 1);
+  const draw = () => {
+    const list = [...rows].sort((a, b) => { const x = val(a, hs.key), y = val(b, hs.key); return (x < y ? -1 : x > y ? 1 : 0) * hs.dir; });
+    const cols = [['name', 'Name'], ['held', 'Level'], ['hours', 'Hours'], ['expiresOn', 'Accredited until'], ['standing', 'Standing']];
+    $('#htable').innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${hs.key === k ? 'sorted' + (hs.dir > 0 ? ' asc' : '') : ''}">${l}</th>`).join('')}</tr></thead><tbody>
+      ${list.map((r) => { const st = STAND[r.standing] || {}; return `<tr><td><a href="#/admin/person/${r.id}" onclick="buzz()">${esc(r.name)}</a></td>
+        <td>${esc(r.effective && r.effective !== r.held ? `${r.effective} (${r.held} on hold)` : r.held)}</td>
+        <td>${r.standing === 'accreditation-year' ? '<span class="muted">Not yet due</span>' : `<span class="mini"><i style="width:${Math.min(100, 100 * r.hours / (r.required || 1)).toFixed(0)}%;background:${st.color}"></i></span>${+r.hours.toFixed(2)} of ${r.required}`}</td>
+        <td>${fmtDate(r.expiresOn)}</td><td><span class="tag ${st.cls || ''}">${st.label || '—'}</span></td></tr>`; }).join('')}</tbody></table>`;
+    $('#htable').querySelectorAll('th').forEach((th) => th.onclick = () => { buzz(); const k = th.dataset.k; state.hsort = hs.key === k ? { key: k, dir: -hs.dir } : { key: k, dir: 1 }; Object.assign(hs, state.hsort); draw(); });
+  };
+  $('#app').innerHTML = `
+    ${adminChips('admin/hours')}
+    <h2 class="band">${icon('clock')}Who's on track</h2>
+    <div class="card">${rows.length ? `<div class="stack" role="img" aria-label="${counts.map((c) => `${STAND[c.k].label} ${c.n}`).join(', ')}">${counts.map((c) => `<span style="width:${(100 * c.n / total).toFixed(2)}%;background:${STAND[c.k].color}" title="${STAND[c.k].label}: ${c.n}"></span>`).join('')}</div>
+      <div class="legend">${counts.map((c) => `<span><i style="background:${STAND[c.k].color}"></i>${STAND[c.k].label} <b>${c.n}</b></span>`).join('')}</div>` : '<p class="muted" style="margin:0">No accredited umpires yet.</p>'}
+      <p class="hint">"On track" means their hours are keeping pace with the time gone in their two-year window. Everyone accredited before 1 July 2027 is in their accreditation year until then.</p></div>
+    <div class="tablewrap" style="margin-top:12px" id="htable"></div>
+    <h2 class="band">${icon('learn')}Rules updates</h2>
+    <div class="card">
+      ${d.rulesUpdates.length ? `<ul class="att">${d.rulesUpdates.map((u) => `<li><span class="nm"><b>${tyLabel(u.training_year)}</b> · ${esc(u.title)}<small>${u.published_at ? 'Published: Association and above need its check to renew' : 'Draft: not required yet'}</small></span></li>`).join('')}</ul>` : '<p class="muted" style="margin-top:0">None yet.</p>'}
+      <form id="rf" class="form" style="margin-top:8px">
+        <div class="wide"><b>Add or update a year's rules update</b><div class="hint">Once published, Association and above must pass that year's check to renew. The lesson and its questions are built in the next stage; until then, record passes on each umpire's page.</div></div>
+        <div><label for="ry">Training year</label><select id="ry">${[ty - 1, ty, ty + 1].map((y) => `<option value="${y}" ${y === ty ? 'selected' : ''}>${tyLabel(y)}</option>`).join('')}</select></div>
+        <div><label for="rt">Title</label><input id="rt" type="text" maxlength="120" required placeholder="e.g. 2027 rule changes"></div>
+        <div class="wide"><label for="rs">What's changed (summary)</label><textarea id="rs" maxlength="4000"></textarea></div>
+        <div class="wide"><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="rp" style="width:20px;height:20px"> Publish (makes the check required)</label></div>
+        <div class="wide"><button class="btn ghost" type="submit">Save</button></div></form></div>`;
+  draw();
+  $('#rf').onsubmit = async (e) => {
+    e.preventDefault(); buzz();
+    const r = await api('/api/admin/compliance', { method: 'POST', body: { year: Number($('#ry').value), title: $('#rt').value, summary: $('#rs').value, publish: $('#rp').checked } });
+    if (!r.ok) return toast(r.data.error);
+    toast('Saved.'); adminHours();
+  };
+}
+
+function adminImport() {
+  $('#app').innerHTML = `
+    ${adminChips('admin/import')}
+    <h2 class="band">${icon('upload')}Import a roster</h2>
+    <div class="card">
+      <p style="margin-top:0">For when other states join: upload a CSV of umpires. Every row is checked first, and nothing is saved unless the whole file is valid. People already on the roster are updated by registration number; nobody is removed. For a handful of umpires, Add umpire is quicker.</p>
+      <p class="muted" style="font-size:.88rem">Columns: registration_id, first_name, last_name, email, club, state, level, accredited_on, roles</p>
+      <input type="file" id="csv" accept=".csv,text/csv" aria-label="Roster CSV file">
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="check" disabled>Check the file</button><button class="btn" id="import" disabled>Import</button></p>
+      <div id="imsg"></div></div>`;
   let text = '';
   $('#csv').onchange = async (e) => { text = await e.target.files[0].text(); $('#check').disabled = $('#import').disabled = !text; $('#imsg').innerHTML = ''; };
   const send = async (dry) => {
@@ -441,42 +997,10 @@ async function renderAdmin() {
       return;
     }
     if (dry) $('#imsg').innerHTML = `<p class="note">All ${r.data.rows} rows look right.${r.data.ignoredColumns?.length ? ` Ignored columns: ${esc(r.data.ignoredColumns.join(', '))}.` : ''}</p>`;
-    else { $('#imsg').innerHTML = `<p class="note">Imported: ${r.data.added} added, ${r.data.updated} updated. ${r.data.notInFile} people on the roster weren't in this file and were left as they are.</p>`; state.people = null; setTimeout(renderAdmin, 1200); }
+    else $('#imsg').innerHTML = `<p class="note">Imported: ${r.data.added} added, ${r.data.updated} updated. ${r.data.notInFile} people on the roster weren't in this file and were left as they are.</p>`;
   };
   $('#check').onclick = () => send(true);
   $('#import').onclick = () => send(false);
-  $('#q').oninput = (e) => { state.q = e.target.value; drawPeople(); };
-}
-
-function drawPeople() {
-  const cols = [['last_name', 'Name'], ['registration_id', 'Rego'], ['club', 'Club'], ['level', 'Level'], ['expires_on', 'Expires'], ['roles', 'Roles']];
-  const q = state.q.toLowerCase();
-  const list = state.people.filter((p) => !q || `${p.first_name} ${p.last_name} ${p.club} ${p.registration_id}`.toLowerCase().includes(q))
-    .sort((a, b) => String(a[state.sort.key] ?? '').localeCompare(String(b[state.sort.key] ?? '')) * state.sort.dir);
-  $('#ptable').innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${state.sort.key === k ? 'sorted' + (state.sort.dir > 0 ? ' asc' : '') : ''}" aria-sort="${state.sort.key === k ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}">${l}</th>`).join('')}</tr></thead><tbody>
-    ${list.map((p) => `<tr><td>${esc(p.first_name)} ${esc(p.last_name)}${p.under_18 ? ' <span class="tag soon">U18</span>' : ''}</td><td>${esc(p.registration_id)}</td><td>${esc(p.club || '')}</td><td>${esc(p.level)}</td><td>${fmtDate(p.expires_on)}</td>
-      <td>${['mentor', 'assessor', 'instructor', 'admin'].map((r) => `<button class="rolechip ${(p.roles || '').split(' ').includes(r) ? 'on' : ''}" data-p="${p.id}" data-r="${r}" aria-pressed="${(p.roles || '').split(' ').includes(r)}">${r}</button>`).join('')}</td></tr>`).join('')}</tbody></table>`;
-  $('#ptable').querySelectorAll('th').forEach((th) => th.onclick = () => {
-    buzz();
-    const k = th.dataset.k;
-    state.sort = state.sort.key === k ? { key: k, dir: -state.sort.dir } : { key: k, dir: -1 };
-    drawPeople();
-  });
-  $('#ptable').querySelectorAll('.rolechip').forEach((b) => b.onclick = async () => {
-    buzz();
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    const p = state.people.find((x) => x.id === Number(b.dataset.p));
-    if (!confirmRole(p, b.dataset.r, on)) return;
-    const r = await api('/api/admin/people', { method: 'POST', body: { personId: p.id, role: b.dataset.r, on } });
-    if (!r.ok) return toast(r.data.error);
-    const roles = new Set((p.roles || '').split(' ').filter(Boolean));
-    on ? roles.add(b.dataset.r) : roles.delete(b.dataset.r);
-    p.roles = [...roles].join(' ');
-    drawPeople();
-  });
-}
-function confirmRole(p, role, on) {
-  return role !== 'admin' || window.confirm(`${on ? 'Give' : 'Remove'} admin access ${on ? 'to' : 'from'} ${p.first_name} ${p.last_name}?`);
 }
 
 function renderSettings() {
@@ -493,7 +1017,7 @@ function renderSettings() {
     const v = b.dataset.v === 'true' ? true : b.dataset.v === 'false' ? false : b.dataset.v;
     store.set(b.dataset.k, v); applyPrefs(); buzz(); renderSettings();
   });
-  $('#out').onclick = async () => { buzz(); await api('/api/auth/sign-out', { method: 'POST', body: {} }); state.me = null; state.modules = null; state.people = null; go('signin'); };
+  $('#out').onclick = async () => { buzz(); await api('/api/auth/sign-out', { method: 'POST', body: {} }); state.me = null; state.modules = null; state.people = null; state.sessions = null; go('signin'); };
 }
 
 function toast(text, action) {

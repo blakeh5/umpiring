@@ -49,9 +49,21 @@ About 30 minutes, all in a web browser. Nothing needs installing, and kvpv.com.a
 1. Go to umpiring.kvpv.com.au and sign in with the email from `first-admin.sql`.
 2. Open **Admin**, choose the roster CSV, press **Check the file**, then **Import**.
 
+## Database updates
+
+Each new stage that changes the database comes with a file in `d1-console/`. Run it in the D1 console **before** merging the pull request that needs it (the old code ignores the new tables, so running it early is safe).
+
+| File | For |
+| --- | --- |
+| `4-training.sql` | Phase 1a: accreditations, sessions, replies, attendance, training hours, rules updates |
+
+Check it worked: `SELECT COUNT(*) FROM accreditations;` should be at least 1 (your own).
+
 ## Trying it locally first
 
 With Node 22 or newer: `node --no-warnings scripts/dev/server.mjs`, then open http://localhost:8788.
 It uses made-up people from `sample-data/roster-sample.csv`. Sign in as `sam.example@example.com` (an admin); the code shows on screen.
 
-Tests: `node --no-warnings scripts/test.mjs`.
+Tests: `node --no-warnings scripts/test.mjs` and `node --no-warnings scripts/test-pd.mjs`.
+
+To see sessions and hours with made-up data: `TODAY=2027-08-14 DEMO=1 node --no-warnings scripts/dev/server.mjs`.

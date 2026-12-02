@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { LocalD1 } from './d1.mjs';
 import { makeHandler } from './pages.mjs';
 import { validateRoster, importRoster } from '../../src/lib/roster.js';
+import { seedDemo } from './demo.mjs';
 
 export async function makeEnv() {
   const DB = new LocalD1();
@@ -14,7 +15,10 @@ export async function makeEnv() {
   const { people } = validateRoster(csv);
   await importRoster(DB, people);
   await DB.prepare("INSERT INTO person_roles (person_id, role) SELECT id, 'admin' FROM people WHERE registration_id = 'SA-10200'").run();
-  return { DB, DEV_MODE: '1', CODE_PEPPER: 'local-dev-only', MAIL_FROM: 'dev@localhost' };
+  const env = { DB, DEV_MODE: '1', CODE_PEPPER: 'local-dev-only', MAIL_FROM: 'dev@localhost' };
+  if (process.env.TODAY) env.TODAY = process.env.TODAY;
+  if (process.env.DEMO === '1') await seedDemo(DB);
+  return env;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
