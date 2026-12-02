@@ -294,7 +294,7 @@ await test('modules in review are closed to umpires; admins approve questions an
   const r = await call('/api/modules', { method: 'POST', cookie: umpire, body: { moduleId: 'C-01', action: 'complete', rating: 3 } });
   assert.equal(r.status, 403);
   const c = await call('/api/admin/content?level=Community', { cookie: admin });
-  assert.equal(c.data.questions.length, 64);
+  assert.equal(c.data.questions.length, 72);
   assert.ok(c.data.questions.every((q) => q.status === 'In review'));
   for (const m of ['C-01', 'C-02', 'C-03', 'C-04', 'C-SA']) {
     const a = await call('/api/admin/content', { method: 'POST', cookie: admin, body: { action: 'approve-module', id: m } });
@@ -317,6 +317,30 @@ await test('practice questions come without answers and are marked on the server
   const w = await call('/api/practice', { method: 'POST', cookie: umpire, body: { id: q.id, version: q.version, order: q.order, choice: (right + 1) % q.order.length } });
   assert.equal(w.data.correct, false);
   assert.ok(w.data.explanation.length > 20);
+});
+
+await test('admins edit an exam blueprint; bad blueprints are refused', async () => {
+  const g = await call('/api/admin/blueprint?exam=community-check', { cookie: admin });
+  assert.equal(g.data.pools.length, 7);
+  assert.equal(g.data.pools.find((p) => p.name === 'Safe or out, catches and tags').cover.approved, 13);
+  assert.equal((await call('/api/admin/blueprint?exam=community-check', { cookie: umpire })).status, 403);
+  const pools = g.data.pools.map(({ name, topics, draws }) => ({ name, topics, draws }));
+  const bad = await call('/api/admin/blueprint', { method: 'POST', cookie: admin, body: { examId: 'community-check', mix: { 1: 90 }, pools } });
+  assert.equal(bad.status, 400);
+  const dup = await call('/api/admin/blueprint', { method: 'POST', cookie: admin, body: { examId: 'community-check', mix: { 1: 100 }, pools: [...pools, { name: 'Again', topics: ['Fair or foul'], draws: 1 }] } });
+  assert.match(dup.data.error, /only be in one pool/);
+  pools[0].draws = 3;
+  const ok = await call('/api/admin/blueprint', { method: 'POST', cookie: admin, body: { examId: 'community-check', mix: { 1: 100 }, pools } });
+  assert.equal(ok.data.questionCount, 16);
+  pools[0].draws = 2;
+  await call('/api/admin/blueprint', { method: 'POST', cookie: admin, body: { examId: 'community-check', mix: { 1: 100 }, pools } });
+});
+
+await test('practice-only questions never appear in exams', async () => {
+  const r = await call('/api/admin/content', { method: 'POST', cookie: admin, body: { action: 'question-meta', id: 'Q-C032', topic: 'Fair or foul', usage: 'practice', difficulty: 1, group: '' } });
+  assert.equal(r.status, 200);
+  const q = await env.DB.prepare('SELECT usage FROM questions WHERE id = ?').bind('Q-C032').first();
+  assert.equal(q.usage, 'practice');
 });
 
 const newbieEmail = 'nova.newcomer@example.com';
@@ -343,12 +367,18 @@ const answerKey = async (it) => {
   return JSON.parse(row.option_order_json).indexOf(JSON.parse(row.answer_json)[0]);
 };
 
+let firstPaper = [];
 await test('a failed check gives feedback but no certificate', async () => {
   const s = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'start', examId: 'community-check' } });
   const at = s.data.attempt;
   assert.equal(at.items.length, 15);
   assert.ok(!JSON.stringify(s.data).includes('answer'), 'no answers sent at the start');
   assert.equal(new Set(at.items.map((i) => i.module)).size, 5, 'questions spread over every module');
+  const topics = {};
+  for (const it of at.items) { const t = (await env.DB.prepare('SELECT topic, difficulty FROM questions WHERE id = ?').bind(it.id).first()); topics[t.topic] = (topics[t.topic] || 0) + 1; assert.equal(t.difficulty, 1, 'Community mix is all difficulty 1'); }
+  assert.deepEqual(topics, { 'Safety and game management': 2, 'Signals and voice': 2, 'Strike zone and pitches': 3, 'Fair or foul': 2, 'Safe or out, catches and tags': 4, 'Positioning': 1, 'Plate meeting and SA conditions': 1 });
+  firstPaper = at.items.map((i) => i.id);
+  assert.ok(!firstPaper.includes('Q-C032'), 'practice-only question not drawn');
   for (const it of at.items) {
     const right = await answerKey({ attempt: at.id, position: it.position });
     const r = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'answer', attemptId: at.id, position: it.position, choice: it.position <= 4 ? (right + 1) % it.options.length : right } });
@@ -365,6 +395,8 @@ let certCode;
 await test('passing the check makes them a Community umpire and issues a certificate', async () => {
   const s = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'start', examId: 'community-check' } });
   const at = s.data.attempt;
+  assert.equal(at.items.filter((i) => firstPaper.includes(i.id)).length, 0, 'a resit gets questions not seen before');
+  assert.ok(!at.items.some((i) => i.id === 'Q-C032'), 'practice-only question not drawn');
   const early = await call('/api/exam', { method: 'POST', cookie: newbie, body: { action: 'submit', attemptId: at.id } });
   assert.equal(early.status, 400, 'every question must be answered');
   for (const it of at.items) {

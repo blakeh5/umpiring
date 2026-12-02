@@ -23,7 +23,7 @@ export const onRequestGet = handle(async (ctx) => {
   return json({
     modules: modules.results,
     questions: qs.sort((a, b) => a.id.localeCompare(b.id)).map((q) => ({
-      id: q.id, module: q.module_id, difficulty: q.difficulty, strand: q.strand, scope: q.scope, rules: q.rules, status: q.status,
+      id: q.id, module: q.module_id, difficulty: q.difficulty, strand: q.strand, scope: q.scope, rules: q.rules, status: q.status, topic: q.topic, usage: q.usage, group: q.point_group,
       version: q.version, stem: q.stem, options: q.options, answer: q.answer[0], explanation: q.explanation,
       answered: st[q.id] ? st[q.id].answered : 0, correct: st[q.id] ? st[q.id].correct : 0,
     })),
@@ -41,6 +41,15 @@ export const onRequestPost = handle(async (ctx) => {
     if (b.status === 'Approved') await db.prepare("UPDATE question_versions SET reviewed_by = ?, approved_at = ? WHERE question_id = ? AND version = (SELECT current_version FROM questions WHERE id = ?)")
       .bind(`${admin.first_name} ${admin.last_name}`, new Date().toISOString(), String(b.id), String(b.id)).run();
     await audit(db, admin.id, 'question-status', b.id, { status: b.status });
+  } else if (b.action === 'question-meta') {
+    const d = Number(b.difficulty);
+    if (!['practice', 'exam', 'both'].includes(b.usage)) throw new HttpError(400, 'Choose practice, exam or both.');
+    if (!(Number.isInteger(d) && d >= 1 && d <= 4)) throw new HttpError(400, 'Difficulty is 1 to 4.');
+    const topic = String(b.topic || '').trim().slice(0, 80) || null;
+    const group = String(b.group || '').trim().slice(0, 60) || null;
+    const r = await db.prepare('UPDATE questions SET topic = ?, usage = ?, difficulty = ?, point_group = ? WHERE id = ?').bind(topic, b.usage, d, group, String(b.id)).run();
+    if (!r.meta.changes) throw new HttpError(404, 'That question was not found.');
+    await audit(db, admin.id, 'question-meta', b.id, { topic, usage: b.usage, difficulty: d, group });
   } else if (b.action === 'module-status') {
     if (!M_STATUSES.includes(b.status)) throw new HttpError(400, 'Choose a status.');
     const r = await db.prepare('UPDATE modules SET status = ? WHERE id = ?').bind(b.status, String(b.id)).run();

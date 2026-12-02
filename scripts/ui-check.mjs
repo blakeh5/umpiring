@@ -30,7 +30,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     await page.waitForSelector('.welcome');
     session = await ctx.storageState();
     }
-    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'admin/content', 'learn/C-01', 'exam/community-check', 'certificate/DEMQA-CERTS', 'verify/DEMQA-CERTS', 'settings']) {
+    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'admin/content', 'admin/exams', 'admin/exams/association-base', 'learn/C-01', 'exam/community-check', 'certificate/DEMQA-CERTS', 'verify/DEMQA-CERTS', 'settings']) {
       await page.goto(`${BASE}/#/${tab}`);
       await page.waitForTimeout(450);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

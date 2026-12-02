@@ -15,7 +15,9 @@
     "Only at grounds you haven't umpired before"
    ],
    "answer": 1,
-   "explanation": "A ground can change from one week to the next: holes, loose bases, gear left lying around. Check before every game, and look again if something changes, such as rain. Checking once a season misses most hazards."
+   "explanation": "A ground can change from one week to the next: holes, loose bases, gear left lying around. Check before every game, and look again if something changes, such as rain. Checking once a season misses most hazards.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C002",
@@ -31,7 +33,9 @@
     "Abandon the game straight away"
    ],
    "answer": 1,
-   "explanation": "The home team is responsible for making the ground safe, and you don't start until it is. A warning doesn't remove the hazard, and you never move a base. Abandoning is a last resort if the home team can't fix it in reasonable time."
+   "explanation": "The home team is responsible for making the ground safe, and you don't start until it is. A warning doesn't remove the hazard, and you never move a base. Abandoning is a last resort if the home team can't fix it in reasonable time.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C003",
@@ -47,7 +51,9 @@
     "Ask both managers whether they want to keep going"
    ],
    "answer": 1,
-   "explanation": "Lightning is a danger to everyone on an open field, so you stop play straight away. The rules let you call time when weather makes play unsafe (Rule 5.12(b)(1)). Waiting for the end of the inning or for rain puts people at risk, and safety isn't a vote."
+   "explanation": "Lightning is a danger to everyone on an open field, so you stop play straight away. The rules let you call time when weather makes play unsafe (Rule 5.12(b)(1)). Waiting for the end of the inning or for rain puts people at risk, and safety isn't a vote.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C004",
@@ -62,7 +68,9 @@
     "False"
    ],
    "answer": 0,
-   "explanation": "True. Young players are less able to spot danger or look after themselves, so your duty of care grows as their age drops. That's why junior games need extra attention to equipment, weather and injuries."
+   "explanation": "True. Young players are less able to spot danger or look after themselves, so your duty of care grows as their age drops. That's why junior games need extra attention to equipment, weather and injuries.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C005",
@@ -78,7 +86,9 @@
     "Whatever the catcher is wearing"
    ],
    "answer": 2,
-   "explanation": "Behind the catcher you're in the path of foul tips and wild pitches, so you need a mask, chest protector and shin guards, plus a protective cup. A mask alone leaves your chest and throat exposed."
+   "explanation": "Behind the catcher you're in the path of foul tips and wild pitches, so you need a mask, chest protector and shin guards, plus a protective cup. A mask alone leaves your chest and throat exposed.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C006",
@@ -94,7 +104,9 @@
     "Only if F6 asks for it"
    ],
    "answer": 1,
-   "explanation": "You don't call time while a play is in progress, so you let the play finish, then call time to look after F6 (Rules 5.12(b)(3) and (8)). Calling it mid-play would take away whatever BR or the defence was about to do. A serious injury where waiting would put the player at risk is different: safety comes first."
+   "explanation": "You don't call time while a play is in progress, so you let the play finish, then call time to look after F6 (Rules 5.12(b)(3) and (8)). Calling it mid-play would take away whatever BR or the defence was about to do. A serious injury where waiting would put the player at risk is different: safety comes first.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C007",
@@ -110,7 +122,9 @@
     "Let the manager decide"
    ],
    "answer": 1,
-   "explanation": "Confusion is a sign of heat stroke, which is a medical emergency. Get the player into shade, remove the gear, cool them down and call an ambulance. Water alone isn't enough, and waiting can be dangerous."
+   "explanation": "Confusion is a sign of heat stroke, which is a medical emergency. Get the player into shade, remove the gear, cool them down and call an ambulance. Water alone isn't enough, and waiting can be dangerous.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C008",
@@ -126,7 +140,9 @@
     "Call the batter out for an illegal bat"
    ],
    "answer": 1,
-   "explanation": "A cracked bat can break and fly into players or spectators, so it comes out of the game before the next pitch. Part of your duty of care is making sure only safe equipment is used. There's no penalty for the batter; they just swap bats."
+   "explanation": "A cracked bat can break and fly into players or spectators, so it comes out of the game before the next pitch. Part of your duty of care is making sure only safe equipment is used. There's no penalty for the batter; they just swap bats.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C009",
@@ -142,7 +158,9 @@
     "Call it the same way as last time"
    ],
    "answer": 1,
-   "explanation": "Every call stands on its own: you call what you see and forget which team is which. Trying to even things up means making a second wrong call on purpose, and both teams lose trust in you."
+   "explanation": "Every call stands on its own: you call what you see and forget which team is which. Trying to even things up means making a second wrong call on purpose, and both teams lose trust in you.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C010",
@@ -158,7 +176,9 @@
     "Keep the score"
    ],
    "answer": 1,
-   "explanation": "You manage the game: you keep it safe, apply the rules the same way for both teams, and keep it moving. Coaching players or keeping score isn't your job, and both teams get exactly the same treatment."
+   "explanation": "You manage the game: you keep it safe, apply the rules the same way for both teams, and keep it moving. Coaching players or keeping score isn't your job, and both teams get exactly the same treatment.",
+   "topic": "Safety and game management",
+   "use": "both"
   },
   {
    "id": "Q-C011",
@@ -174,7 +194,9 @@
     "Hold up your right thumb"
    ],
    "answer": 1,
-   "explanation": "A strike (and an out) is your right arm raised, bent at the elbow, closing your fist as your forearm comes up, like knocking on a door. Both arms up is foul or time."
+   "explanation": "A strike (and an out) is your right arm raised, bent at the elbow, closing your fist as your forearm comes up, like knocking on a door. Both arms up is foul or time.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C012",
@@ -190,7 +212,9 @@
     "A thumbs up to the runner"
    ],
    "answer": 0,
-   "explanation": "Safe is both arms swept out to the sides, level with the ground and palms down, with a call of \"safe\". Both arms above your head means foul or time, which would stop play by mistake."
+   "explanation": "Safe is both arms swept out to the sides, level with the ground and palms down, with a call of \"safe\". Both arms above your head means foul or time, which would stop play by mistake.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C013",
@@ -206,7 +230,9 @@
     "Signal safe"
    ],
    "answer": 0,
-   "explanation": "A fair ball stays live, so you point to fair territory and say nothing. Your voice is for when play stops or has stopped. Calling \"fair\" loudly can sound like \"foul\" and stop players."
+   "explanation": "A fair ball stays live, so you point to fair territory and say nothing. Your voice is for when play stops or has stopped. Calling \"fair\" loudly can sound like \"foul\" and stop players.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C014",
@@ -222,7 +248,9 @@
     "Wave one arm side to side"
    ],
    "answer": 1,
-   "explanation": "Foul is both arms raised above your head, a little wider than your shoulders, palms forward, with a loud \"foul\". Foul stops play, so everyone needs to see and hear it. Pointing is the fair signal."
+   "explanation": "Foul is both arms raised above your head, a little wider than your shoulders, palms forward, with a loud \"foul\". Foul stops play, so everyone needs to see and hear it. Pointing is the fair signal.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C015",
@@ -238,7 +266,9 @@
     "Neither: you only say the count"
    ],
    "answer": 0,
-   "explanation": "Balls go on your left hand and strikes on your right. Your right hand is your strike hand, the same arm you use to call a strike, which makes it easy to remember."
+   "explanation": "Balls go on your left hand and strikes on your right. Your right hand is your strike hand, the same arm you use to call a strike, which makes it easy to remember.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C016",
@@ -254,7 +284,9 @@
     "\"Count is 3\""
    ],
    "answer": 1,
-   "explanation": "Balls always come first, so 2 balls and 1 strike is \"2 and 1\". Saying strikes first (\"1 and 2\") describes a completely different count."
+   "explanation": "Balls always come first, so 2 balls and 1 strike is \"2 and 1\". Saying strikes first (\"1 and 2\") describes a completely different count.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C017",
@@ -270,7 +302,9 @@
     "Hold up your left hand"
    ],
    "answer": 0,
-   "explanation": "A ball is called with your voice only. No signal means no strike, so players know straight away. Holding up a hand is for giving the count."
+   "explanation": "A ball is called with your voice only. No signal means no strike, so players know straight away. Holding up a hand is for giving the count.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C018",
@@ -286,7 +320,9 @@
     "As soon as the throw leaves the fielder's hand"
    ],
    "answer": 1,
-   "explanation": "See the whole play, then call it. A short pause lets you check the ball is held and the runner's foot is on the base. Calling early is how umpires miss dropped balls."
+   "explanation": "See the whole play, then call it. A short pause lets you check the ball is held and the runner's foot is on the base. Calling early is how umpires miss dropped balls.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C019",
@@ -302,7 +338,9 @@
     "Blow a whistle"
    ],
    "answer": 1,
-   "explanation": "The ball is dead between \"time\" and \"play\". Once the pitcher is on the pitcher's plate with the ball, you point and call \"play\" to make it live again (Rule 5.12(a)). Without the call, the ball stays dead."
+   "explanation": "The ball is dead between \"time\" and \"play\". Once the pitcher is on the pitcher's plate with the ball, you point and call \"play\" to make it live again (Rule 5.12(a)). Without the call, the ball stays dead.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C020",
@@ -318,7 +356,9 @@
     "Call time"
    ],
    "answer": 1,
-   "explanation": "Use the safe signal with \"no catch\" so everyone knows the ball wasn't caught and play goes on. Calling time would stop a live play."
+   "explanation": "Use the safe signal with \"no catch\" so everyone knows the ball wasn't caught and play goes on. Calling time would stop a live play.",
+   "topic": "Signals and voice",
+   "use": "both"
   },
   {
    "id": "Q-C021",
@@ -334,7 +374,9 @@
     "The batter's armpits"
    ],
    "answer": 2,
-   "explanation": "The top of the zone is a line halfway between the top of the batter's shoulders and the top of their pants (Definitions, \"strike zone\"). The shoulders are too high, and the letters vary with the uniform."
+   "explanation": "The top of the zone is a line halfway between the top of the batter's shoulders and the top of their pants (Definitions, \"strike zone\"). The shoulders are too high, and the letters vary with the uniform.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C022",
@@ -350,7 +392,9 @@
     "The bottom of the batter's pants"
    ],
    "answer": 1,
-   "explanation": "The bottom of the zone is the hollow just below the kneecap (Definitions, \"strike zone\"). A pitch at the top of the knees is still a strike."
+   "explanation": "The bottom of the zone is the hollow just below the kneecap (Definitions, \"strike zone\"). A pitch at the top of the knees is still a strike.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C023",
@@ -365,7 +409,9 @@
     "False"
    ],
    "answer": 0,
-   "explanation": "True. The ball only needs to clip the zone; it doesn't need to be fully inside it (Definitions, \"strike\"). The zone is the whole area above home plate, not just its front edge."
+   "explanation": "True. The ball only needs to clip the zone; it doesn't need to be fully inside it (Definitions, \"strike\"). The zone is the whole area above home plate, not just its front edge.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C024",
@@ -381,7 +427,9 @@
     "Halfway between the two"
    ],
    "answer": 1,
-   "explanation": "The zone comes from the batter's stance as they're prepared to swing, not an exaggerated crouch (Definitions, \"strike zone\"). Otherwise a batter could squat to make the zone tiny."
+   "explanation": "The zone comes from the batter's stance as they're prepared to swing, not an exaggerated crouch (Definitions, \"strike zone\"). Otherwise a batter could squat to make the zone tiny.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C025",
@@ -397,7 +445,9 @@
     "Foul"
    ],
    "answer": 1,
-   "explanation": "A pitch that touches the ground first can't be a called strike, even if it bounces through the zone. It's only a strike if the batter swings and misses."
+   "explanation": "A pitch that touches the ground first can't be a called strike, even if it bounces through the zone. It's only a strike if the batter swings and misses.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C026",
@@ -413,7 +463,9 @@
     "Strike only if it also crosses the front of the plate"
    ],
    "answer": 0,
-   "explanation": "Any part of the ball passing through any part of the zone is a strike (Definitions, \"strike\"), so a pitch that clips the edge counts. It doesn't need to be fully over the plate. Judge where the ball goes, not where the catcher catches it."
+   "explanation": "Any part of the ball passing through any part of the zone is a strike (Definitions, \"strike\"), so a pitch that clips the edge counts. It doesn't need to be fully over the plate. Judge where the ball goes, not where the catcher catches it.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C027",
@@ -429,7 +481,10 @@
     "Ball, and play continues"
    ],
    "answer": 1,
-   "explanation": "The batter's hands are part of the batter, not the bat, so this is a hit by pitch: the ball is dead and the batter goes to first (Rule 5.05(b)(2)). It would only be a strike if the batter had swung, or if the pitch was in the strike zone."
+   "explanation": "The batter's hands are part of the batter, not the bat, so this is a hit by pitch: the ball is dead and the batter goes to first (Rule 5.05(b)(2)). It would only be a strike if the batter had swung, or if the pitch was in the strike zone.",
+   "topic": "Strike zone and pitches",
+   "use": "both",
+   "group": "hit-by-pitch"
   },
   {
    "id": "Q-C028",
@@ -445,7 +500,10 @@
     "Ball"
    ],
    "answer": 1,
-   "explanation": "A pitch that touches the batter while they're swinging is a strike, and the ball is dead (Definitions, \"strike\" (e)). The batter only gets first when they're hit without swinging."
+   "explanation": "A pitch that touches the batter while they're swinging is a strike, and the ball is dead (Definitions, \"strike\" (e)). The batter only gets first when they're hit without swinging.",
+   "topic": "Strike zone and pitches",
+   "use": "both",
+   "group": "hit-by-pitch"
   },
   {
    "id": "Q-C029",
@@ -461,7 +519,10 @@
     "Safe, but only if BR slid"
    ],
    "answer": 1,
-   "explanation": "On a force play the runner must reach the base before the ball does (Rule 5.09(b)(6)). If they don't beat it, they're out. \"Tie goes to the runner\" isn't in the rule book."
+   "explanation": "On a force play the runner must reach the base before the ball does (Rule 5.09(b)(6)). If they don't beat it, they're out. \"Tie goes to the runner\" isn't in the rule book.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both",
+   "group": "force-touch"
   },
   {
    "id": "Q-C030",
@@ -477,7 +538,10 @@
     "Show the ball to the umpire"
    ],
    "answer": 2,
-   "explanation": "A catch needs secure possession, and the fielder's release of the ball must be voluntary and intentional (Definitions, \"catch\"). There's no time limit or step count, and showing you the ball isn't required."
+   "explanation": "A catch needs secure possession, and the fielder's release of the ball must be voluntary and intentional (Definitions, \"catch\"). There's no time limit or step count, and showing you the ball isn't required.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both",
+   "group": "catch-definition"
   },
   {
    "id": "Q-C031",
@@ -493,7 +557,10 @@
     "Dead ball, replay"
    ],
    "answer": 1,
-   "explanation": "If a fielder drops the ball because of a collision or fall straight after the catch, it isn't a catch (Definitions, \"catch\"). The steps don't matter. What matters is whether the release was voluntary."
+   "explanation": "If a fielder drops the ball because of a collision or fall straight after the catch, it isn't a catch (Definitions, \"catch\"). The steps don't matter. What matters is whether the release was voluntary.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both",
+   "group": "catch-definition"
   },
   {
    "id": "Q-C032",
@@ -509,7 +576,9 @@
     "Replay the pitch"
    ],
    "answer": 1,
-   "explanation": "Before the ball reaches 1B or 3B, what counts is where it settles or is first touched. This one stopped in foul territory, so it's foul (Definitions, \"foul ball\"). Where it first bounced doesn't decide it."
+   "explanation": "Before the ball reaches 1B or 3B, what counts is where it settles or is first touched. This one stopped in foul territory, so it's foul (Definitions, \"foul ball\"). Where it first bounced doesn't decide it.",
+   "topic": "Fair or foul",
+   "use": "both"
   },
   {
    "id": "Q-C033",
@@ -525,7 +594,9 @@
     "It depends where the fielder picks it up"
    ],
    "answer": 0,
-   "explanation": "Once a ball passes 1B or 3B, what counts is where it was as it passed the base. This one was over fair territory, so it's fair even though it rolled foul afterwards (Definitions, \"fair ball\")."
+   "explanation": "Once a ball passes 1B or 3B, what counts is where it was as it passed the base. This one was over fair territory, so it's fair even though it rolled foul afterwards (Definitions, \"fair ball\").",
+   "topic": "Fair or foul",
+   "use": "both"
   },
   {
    "id": "Q-C034",
@@ -541,7 +612,9 @@
     "It depends where it stops"
    ],
    "answer": 0,
-   "explanation": "The bases are in fair territory, so a ball that touches 1B, 2B or 3B is fair (Definitions, \"fair ball\"). Where it goes after that doesn't matter."
+   "explanation": "The bases are in fair territory, so a ball that touches 1B, 2B or 3B is fair (Definitions, \"fair ball\"). Where it goes after that doesn't matter.",
+   "topic": "Fair or foul",
+   "use": "both"
   },
   {
    "id": "Q-C035",
@@ -556,7 +629,9 @@
     "False"
    ],
    "answer": 0,
-   "explanation": "True. A ball touching the line is fair, which is why some umpires call them \"fair lines\". Fair territory runs up to and includes the lines."
+   "explanation": "True. A ball touching the line is fair, which is why some umpires call them \"fair lines\". Fair territory runs up to and includes the lines.",
+   "topic": "Fair or foul",
+   "use": "both"
   },
   {
    "id": "Q-C036",
@@ -572,7 +647,9 @@
     "Replay the pitch"
    ],
    "answer": 0,
-   "explanation": "A ball that first lands on fair ground past 1B or 3B is fair, wherever it goes next (Definitions, \"fair ball\"). Watch where it first lands, not where it ends up."
+   "explanation": "A ball that first lands on fair ground past 1B or 3B is fair, wherever it goes next (Definitions, \"fair ball\"). Watch where it first lands, not where it ends up.",
+   "topic": "Fair or foul",
+   "use": "both"
   },
   {
    "id": "Q-C037",
@@ -588,7 +665,9 @@
     "Strike"
    ],
    "answer": 0,
-   "explanation": "Home plate sits in fair territory, so a ball that settles on it is fair (Definitions, \"fair ball\"). Hitting the plate doesn't make a ball foul."
+   "explanation": "Home plate sits in fair territory, so a ball that settles on it is fair (Definitions, \"fair ball\"). Hitting the plate doesn't make a ball foul.",
+   "topic": "Fair or foul",
+   "use": "both"
   },
   {
    "id": "Q-C038",
@@ -604,7 +683,9 @@
     "The batter is out"
    ],
    "answer": 1,
-   "explanation": "That's a foul tip: a strike, and the ball stays live, just like a swing and miss (Definitions, \"foul tip\"). R1 can carry on and steal. It only becomes a foul ball if the catcher doesn't hold it."
+   "explanation": "That's a foul tip: a strike, and the ball stays live, just like a swing and miss (Definitions, \"foul tip\"). R1 can carry on and steal. It only becomes a foul ball if the catcher doesn't hold it.",
+   "topic": "Strike zone and pitches",
+   "use": "both"
   },
   {
    "id": "Q-C039",
@@ -620,7 +701,9 @@
     "Dead ball"
    ],
    "answer": 1,
-   "explanation": "It isn't a tag if the fielder drops the ball as they make it, or straight after (Definitions, \"tag\"). Watch for the ball after every tag before you call."
+   "explanation": "It isn't a tag if the fielder drops the ball as they make it, or straight after (Definitions, \"tag\"). Watch for the ball after every tag before you call.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
   },
   {
    "id": "Q-C040",
@@ -636,7 +719,9 @@
     "Watch the ball the whole way; listen for the coach"
    ],
    "answer": 1,
-   "explanation": "Your eyes go to the base so you see the foot touch it, and you listen for the ball in the glove. Then check the fielder's foot is on the base and the ball is held. Following the throw makes you miss the base."
+   "explanation": "Your eyes go to the base so you see the foot touch it, and you listen for the ball in the glove. Then check the fielder's foot is on the base and the ball is held. Following the throw makes you miss the base.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
   },
   {
    "id": "Q-C041",
@@ -652,7 +737,9 @@
     "Behind 2B"
    ],
    "answer": 1,
-   "explanation": "Stand 4 to 6 metres behind the pitcher, just to the throwing-arm side, facing home plate. You can see the zone past the pitcher, and you're ready to move to any base. Too close and you can't see past the pitcher."
+   "explanation": "Stand 4 to 6 metres behind the pitcher, just to the throwing-arm side, facing home plate. You can see the zone past the pitcher, and you're ready to move to any base. Too close and you can't see past the pitcher.",
+   "topic": "Positioning",
+   "use": "both"
   },
   {
    "id": "Q-C042",
@@ -668,7 +755,9 @@
     "Just one: you stay behind the mound"
    ],
    "answer": 2,
-   "explanation": "There are 6 key positions: 1B, 2B, 3B, home plate and each foul line. From behind the mound you move towards whichever one the play is going to."
+   "explanation": "There are 6 key positions: 1B, 2B, 3B, home plate and each foul line. From behind the mound you move towards whichever one the play is going to.",
+   "topic": "Positioning",
+   "use": "both"
   },
   {
    "id": "Q-C043",
@@ -683,7 +772,9 @@
     "False"
    ],
    "answer": 0,
-   "explanation": "True. From a good angle you can see the gap between the tag and the runner, or the foot and the base. Close but at a poor angle, you can be blocked by a fielder."
+   "explanation": "True. From a good angle you can see the gap between the tag and the runner, or the foot and the base. Close but at a poor angle, you can be blocked by a fielder.",
+   "topic": "Positioning",
+   "use": "both"
   },
   {
    "id": "Q-C044",
@@ -699,7 +790,9 @@
     "It doesn't matter as long as you're close"
    ],
    "answer": 1,
-   "explanation": "Stop and be set before the play happens. When you're moving your head bounces and the play blurs. Stop, see the play, then call."
+   "explanation": "Stop and be set before the play happens. When you're moving your head bounces and the play blurs. Stop, see the play, then call.",
+   "topic": "Positioning",
+   "use": "both"
   },
   {
    "id": "Q-C045",
@@ -715,7 +808,10 @@
     "Between 1B and 2B on the grass"
    ],
    "answer": 1,
-   "explanation": "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind F3 and at least 3 metres from the base. You're out of the way and looking straight across at 1B."
+   "explanation": "With the bases empty, start just outside the foul line beyond 1B, about 3 metres behind F3 and at least 3 metres from the base. You're out of the way and looking straight across at 1B.",
+   "topic": "Positioning",
+   "use": "both",
+   "group": "base-umpire-start"
   },
   {
    "id": "Q-C046",
@@ -731,7 +827,9 @@
     "Run to the base and stand on the line"
    ],
    "answer": 1,
-   "explanation": "Step a few paces into fair territory, stop and face 1B square-on, about where the throw will arrive. That gives you a clear look at the foot and the ball. If BR is safe, move inside the diamond for the next play."
+   "explanation": "Step a few paces into fair territory, stop and face 1B square-on, about where the throw will arrive. That gives you a clear look at the foot and the ball. If BR is safe, move inside the diamond for the next play.",
+   "topic": "Positioning",
+   "use": "both"
   },
   {
    "id": "Q-C047",
@@ -747,7 +845,10 @@
     "Both umpires"
    ],
    "answer": 1,
-   "explanation": "In the simplified two-umpire system you learn at Community level, the base umpire has every play on a runner at 1B, 2B and 3B. The plate umpire has home plate and the fair or foul calls."
+   "explanation": "In the simplified two-umpire system you learn at Community level, the base umpire has every play on a runner at 1B, 2B and 3B. The plate umpire has home plate and the fair or foul calls.",
+   "topic": "Positioning",
+   "use": "both",
+   "group": "two-umpire-split"
   },
   {
    "id": "Q-C048",
@@ -763,7 +864,10 @@
     "The fielding team's manager"
    ],
    "answer": 1,
-   "explanation": "The plate umpire calls fair or foul, and the base umpire looks after the runners. Splitting it this way means you never both call the same thing. Association training adds more detail to this split."
+   "explanation": "The plate umpire calls fair or foul, and the base umpire looks after the runners. Splitting it this way means you never both call the same thing. Association training adds more detail to this split.",
+   "topic": "Positioning",
+   "use": "both",
+   "group": "two-umpire-split"
   },
   {
    "id": "Q-C049",
@@ -779,7 +883,10 @@
     "Behind the plate umpire"
    ],
    "answer": 1,
-   "explanation": "With runners on, start behind the mound, roughly halfway between the mound and 2B, a little to one side. From there you can move to any base for plays on runners."
+   "explanation": "With runners on, start behind the mound, roughly halfway between the mound and 2B, a little to one side. From there you can move to any base for plays on runners.",
+   "topic": "Positioning",
+   "use": "both",
+   "group": "base-umpire-start"
   },
   {
    "id": "Q-C050",
@@ -795,7 +902,9 @@
     "Ask the nearest coach"
    ],
    "answer": 1,
-   "explanation": "Let the play run, because it's easier to sort out afterwards than to guess where runners would have ended up. Then get together with your partner. Getting it right matters more than looking certain."
+   "explanation": "Let the play run, because it's easier to sort out afterwards than to guess where runners would have ended up. Then get together with your partner. Getting it right matters more than looking certain.",
+   "topic": "Positioning",
+   "use": "both"
   },
   {
    "id": "Q-C051",
@@ -811,7 +920,9 @@
     "False"
    ],
    "answer": 0,
-   "explanation": "True. The local conditions take precedence over the Official Baseball Rules wherever they differ. That's why you check the conditions for your grade before every game."
+   "explanation": "True. The local conditions take precedence over the Official Baseball Rules wherever they differ. That's why you check the conditions for your grade before every game.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C052",
@@ -828,7 +939,9 @@
     "5 innings or 75 minutes"
    ],
    "answer": 1,
-   "explanation": "Division 4 to 6 games are 7 innings or 120 minutes. A game counts as complete after 4 innings (3½ if the home team is ahead) or 75 minutes. Other grades are different, so check yours."
+   "explanation": "Division 4 to 6 games are 7 innings or 120 minutes. A game counts as complete after 4 innings (3½ if the home team is ahead) or 75 minutes. Other grades are different, so check yours.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C053",
@@ -845,7 +958,9 @@
     "The game ends"
    ],
    "answer": 1,
-   "explanation": "Division 4 to 6 has a limit of 7 runs per inning, so the inning ends when the 7th run scores. The one exception is an out-of-the-park home run, where every run counts."
+   "explanation": "Division 4 to 6 has a limit of 7 runs per inning, so the inning ends when the 7th run scores. The one exception is an out-of-the-park home run, where every run counts.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C054",
@@ -862,7 +977,9 @@
     "The catcher is out"
    ],
    "answer": 1,
-   "explanation": "A courtesy runner for the catcher is compulsory once there are 2 outs in timed games (and optional before that). It speeds up the change between innings. Courtesy runners aren't allowed in finals played to innings."
+   "explanation": "A courtesy runner for the catcher is compulsory once there are 2 outs in timed games (and optional before that). It speeds up the change between innings. Courtesy runners aren't allowed in finals played to innings.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C055",
@@ -879,7 +996,9 @@
     "As many as they like"
    ],
    "answer": 1,
-   "explanation": "Between innings a pitcher gets 6 warm-up pitches. In the first inning, and for a new pitcher, it's 8. An emergency replacement gets as many as the plate umpire thinks they need."
+   "explanation": "Between innings a pitcher gets 6 warm-up pitches. In the first inning, and for a new pitcher, it's 8. An emergency replacement gets as many as the plate umpire thinks they need.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C056",
@@ -896,7 +1015,9 @@
     "The coach is ejected"
    ],
    "answer": 1,
-   "explanation": "A second trip to the same pitcher in an inning means the pitcher must come off the mound. Locally, they may still play another position. Under the Official Baseball Rules they'd be removed from the game."
+   "explanation": "A second trip to the same pitcher in an inning means the pitcher must come off the mound. Locally, they may still play another position. Under the Official Baseball Rules they'd be removed from the game.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C057",
@@ -913,7 +1034,9 @@
     "Only if both managers agree"
    ],
    "answer": 1,
-   "explanation": "None of the pitch clock rules apply in Baseball SA games. You still keep the game moving, but there's no clock to enforce."
+   "explanation": "None of the pitch clock rules apply in Baseball SA games. You still keep the game moving, but there's no clock to enforce.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C058",
@@ -930,7 +1053,9 @@
     "Only on wet days"
    ],
    "answer": 1,
-   "explanation": "Metal spikes aren't allowed for coaches or umpires, or for players in Little League and younger. Wear rubber-soled or moulded shoes."
+   "explanation": "Metal spikes aren't allowed for coaches or umpires, or for players in Little League and younger. Wear rubber-soled or moulded shoes.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C059",
@@ -947,7 +1072,9 @@
     "Baseball SA, by phone"
    ],
    "answer": 1,
-   "explanation": "The plate umpire is the sole judge of whether the ground is fit for play. You can't call the game off until 30 minutes after the scheduled start."
+   "explanation": "The plate umpire is the sole judge of whether the ground is fit for play. You can't call the game off until 30 minutes after the scheduled start.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C060",
@@ -964,7 +1091,9 @@
     "Only from behind the mound"
    ],
    "answer": 1,
-   "explanation": "When the Hot Weather Policy is in effect, umpires aged 17 or younger can't officiate any senior or junior game. It protects young umpires from heat stress."
+   "explanation": "When the Hot Weather Policy is in effect, umpires aged 17 or younger can't officiate any senior or junior game. It protects young umpires from heat stress.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C061",
@@ -981,7 +1110,9 @@
     "Ask the other team if they mind"
    ],
    "answer": 1,
-   "explanation": "The game must stop when a player is bleeding. They can continue once the bleeding is controlled and any blood on their uniform is dealt with. If it can't be stopped in reasonable time, they're replaced."
+   "explanation": "The game must stop when a player is bleeding. They can continue once the bleeding is controlled and any blood on their uniform is dealt with. If it can't be stopped in reasonable time, they're replaced.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C062",
@@ -998,7 +1129,9 @@
     "Take only the home team's lineup"
    ],
    "answer": 1,
-   "explanation": "You take the home team's lineup first, then the visitors', checking each copy matches its original. Then you hand each copy to the opposing manager (Rule 4.03). Checking the copies now prevents batting-order arguments later."
+   "explanation": "You take the home team's lineup first, then the visitors', checking each copy matches its original. Then you hand each copy to the opposing manager (Rule 4.03). Checking the copies now prevents batting-order arguments later.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C063",
@@ -1015,7 +1148,9 @@
     "Forfeit the game to the complaining team"
    ],
    "answer": 1,
-   "explanation": "Pitch-limit breaches aren't settled on the field. You play the game out and the team can protest afterwards. If the protest is upheld, the result becomes a forfeit."
+   "explanation": "Pitch-limit breaches aren't settled on the field. You play the game out and the team can protest afterwards. If the protest is upheld, the result becomes a forfeit.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
   },
   {
    "id": "Q-C064",
@@ -1032,7 +1167,165 @@
     "Ask the spectator to come onto the field"
    ],
    "answer": 1,
-   "explanation": "First, tell the person or team involved that they've been reported. If the behaviour carries on after that, you can abandon the game and the offending team receives a forfeit."
+   "explanation": "First, tell the person or team involved that they've been reported. If the behaviour carries on after that, you can abandon the game and the offending team receives a forfeit.",
+   "topic": "Plate meeting and SA conditions",
+   "use": "both"
+  },
+  {
+   "id": "Q-C065",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "5.09(b)(6)",
+   "stem": "R1, 0 outs. Ground ball to F6, who steps on 2B holding the ball before R1 gets there. F6 doesn't tag R1. What's the call on R1?",
+   "options": [
+    "Safe: R1 wasn't tagged",
+    "Out: R1 was forced, so touching the base is enough",
+    "Safe, because F6 should have thrown to 1B",
+    "Out only if R1 slid"
+   ],
+   "answer": 1,
+   "explanation": "R1 had to run because the batter became a runner, so it's a force play. On a force, the fielder only needs to touch the base with the ball before the runner gets there (Rule 5.09(b)(6)). A tag is only needed when the runner isn't forced.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both",
+   "group": "force-touch"
+  },
+  {
+   "id": "Q-C066",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "5.09(b)(4)",
+   "stem": "R2 only, 1 out. On a ground ball, R2 runs to 3B. F5 steps on 3B with the ball before R2 arrives, but doesn't tag R2. What's the call?",
+   "options": [
+    "Out: F5 had the base first",
+    "Safe: R2 wasn't forced, so R2 must be tagged",
+    "Out, because there's 1 out",
+    "Safe, but only if R2 slid"
+   ],
+   "answer": 1,
+   "explanation": "With nobody on 1B, R2 isn't forced to run, so touching 3B isn't enough: the fielder must tag R2 (Rule 5.09(b)(4)). Ask yourself first: is this runner forced?",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
+  },
+  {
+   "id": "Q-C067",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "5.09(b)(4)",
+   "stem": "BR beats the throw to 1B, runs past the base, turns to the left (towards 2B) and walks straight back to 1B without trying to go to 2B. F3 tags BR off the base. What's the call?",
+   "options": [
+    "Out: BR turned towards 2B",
+    "Safe: BR overran 1B and came straight back",
+    "Out: BR was off the base",
+    "Safe only if BR turned right"
+   ],
+   "answer": 1,
+   "explanation": "A batter-runner can overrun 1B and can't be tagged out if they return straight away (Rule 5.09(b)(4)). The direction they turn doesn't matter; only an attempt to go to 2B makes them liable to be tagged.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
+  },
+  {
+   "id": "Q-C068",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: catch",
+   "stem": "F8 catches a fly ball cleanly, then drops it while taking it out of the glove to throw. What's the ruling?",
+   "options": [
+    "Catch: the fielder had control and dropped it on the transfer",
+    "No catch: the ball hit the ground",
+    "No catch, because the fielder didn't show the ball",
+    "Replay the pitch"
+   ],
+   "answer": 0,
+   "explanation": "Once the fielder has complete control, dropping the ball while deliberately taking it out to throw is still a catch (Definitions, \"catch\"). It's different from a drop caused by a fall or a collision.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both",
+   "group": "catch-definition"
+  },
+  {
+   "id": "Q-C069",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: catch",
+   "stem": "A fly ball bounces off F8's glove and F9 catches it before it touches the ground. What's the ruling?",
+   "options": [
+    "Catch: the batter is out",
+    "No catch: F8 didn't hold it",
+    "Catch only if F8 touched it again",
+    "Dead ball"
+   ],
+   "answer": 0,
+   "explanation": "A juggled ball is still caught if a fielder holds it before it touches the ground, even if a different fielder finishes the catch (Definitions, \"catch\"). The batter is out.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
+  },
+  {
+   "id": "Q-C070",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: catch",
+   "stem": "F7 can't reach a fly ball with the glove, so takes off their cap and catches the ball in it. Is that a legal catch?",
+   "options": [
+    "Yes: the ball didn't touch the ground",
+    "No: a catch must be made in the hand or glove",
+    "Yes, if the cap was still on their head",
+    "Only if it was the third out"
+   ],
+   "answer": 1,
+   "explanation": "A catch must be made with the hand or glove; using a cap or any other part of the uniform isn't a catch (Definitions, \"catch\"). Other rules then decide what bases the runners get, which you'll learn at Association.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
+  },
+  {
+   "id": "Q-C071",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Rules",
+   "rules": "Definition: tag",
+   "stem": "F6 has the ball in their throwing hand and tags the runner with the empty glove. What's the call?",
+   "options": [
+    "Out: the fielder touched the runner",
+    "Safe: the tag must be made with the ball, or with the hand or glove holding it",
+    "Out, as long as the ball was held securely",
+    "Safe only if the runner was sliding"
+   ],
+   "answer": 1,
+   "explanation": "A tag is touching the runner with the ball, or with the hand or glove that's holding the ball (Definitions, \"tag\"). An empty glove doesn't count, however firm the touch.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both"
+  },
+  {
+   "id": "Q-C072",
+   "module": "C-03",
+   "difficulty": 1,
+   "strand": "Judgement",
+   "rules": "5.09(b)(6)",
+   "stem": "Force play at 1B. The ball beats BR, but a wide throw pulls F3's foot off the base before BR arrives, and F3 doesn't touch the base again. What's the call?",
+   "options": [
+    "Out: the ball beat the runner",
+    "Safe: F3 wasn't touching the base with the ball before BR got there",
+    "Out, if F3's foot was close",
+    "Dead ball"
+   ],
+   "answer": 1,
+   "explanation": "On a force, the fielder must touch the base while holding the ball before the runner gets there (Rule 5.09(b)(6)). The ball arriving first isn't enough if the foot is off the base. That's why you watch the base, not the throw.",
+   "topic": "Safe or out, catches and tags",
+   "use": "both",
+   "group": "force-touch"
   }
+ ],
+ "topics": [
+  "Safety and game management",
+  "Signals and voice",
+  "Strike zone and pitches",
+  "Fair or foul",
+  "Safe or out, catches and tags",
+  "Positioning",
+  "Plate meeting and SA conditions"
  ]
 }
