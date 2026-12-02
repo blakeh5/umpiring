@@ -56,8 +56,16 @@ Roles: umpire, mentor, assessor, instructor, admin. A roster import can set any 
 | `GET/POST /api/exam` | signed in | Readiness, start, answer (locks), submit; certificate on a pass |
 | `GET /api/certificate` | owner, admin | A certificate to print |
 | `GET /api/verify` | anyone | Check a certificate code |
-| `GET/POST /api/admin/content` | admin | Review questions and modules; approve; open modules |
+| `GET/POST /api/admin/content` | admin | Review questions and modules; approve; open modules; edit tags |
+| `GET/POST /api/admin/blueprint` | admin | Exam blueprints: topic pools and difficulty mix |
 | `GET /api/health` | anyone | Health check |
+
+## How exam papers are built
+
+One question bank serves every level. Each question has a topic, a difficulty (1 Community to 4 National), a use (practice, exam or both) and an optional same-point group.
+Each exam has a blueprint: topic pools, each with a number of questions, and a difficulty mix across the paper.
+A paper takes exactly each pool's number, follows the mix as closely as the bank allows, never includes two questions from one group, and uses questions the umpire hasn't seen in any exam first (then the ones seen longest ago).
+Tests: `scripts/test-paper.mjs`.
 
 ## Ongoing training rules
 

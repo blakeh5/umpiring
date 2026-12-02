@@ -14,7 +14,7 @@
 <link rel="icon" href="/img/abu-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="app-version" content="0.3.0">
+<meta name="app-version" content="0.3.1">
 <style>
 :root{
   --g:#1b6b23;--g2:#14532d;--g3:#0f3d22;--gold:#ffc800;--gold2:#e0a800;
@@ -249,6 +249,8 @@ td a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dot
 .qopts{margin:0 0 8px;padding-left:22px}
 .qopts li{margin:3px 0}
 .qopts li.right{color:var(--g);font-weight:650}
+.qtags{margin-top:10px;font-size:.9rem}
+.qtags summary{cursor:pointer;color:var(--g);font-weight:650}
 /* Certificate */
 .cert{background:#fff;color:#111;border:2px solid #1b6b23;outline:6px solid #e8f2e9;outline-offset:-12px;border-radius:6px;max-width:760px;margin:10px auto;padding:44px 40px 34px;text-align:center}
 .cert .clogo{height:120px}
@@ -864,7 +866,7 @@ async function sessionForm(id) {
 
 /* ---------- admin ---------- */
 function adminChips(cur) {
-  const c = [['admin', 'Umpires'], ['admin/hours', 'Training hours'], ['admin/content', 'Content'], ['admin/import', 'Import']];
+  const c = [['admin', 'Umpires'], ['admin/hours', 'Training hours'], ['admin/content', 'Content'], ['admin/exams', 'Exams'], ['admin/import', 'Import']];
   return `<div class="chips" role="tablist">${c.map(([r, l]) => `<a class="chip ${cur === r ? 'on' : ''}" role="tab" aria-selected="${cur === r}" href="#/${r}" onclick="buzz()" style="text-decoration:none">${l}</a>`).join('')}</div>`;
 }
 
@@ -875,6 +877,7 @@ async function renderAdmin() {
   if (p[1] === 'hours') return adminHours();
   if (p[1] === 'import') return adminImport();
   if (p[1] === 'content') return adminContent();
+  if (p[1] === 'exams') return adminExams();
   state.people = (await api('/api/admin/people')).data.people || [];
   const ppl = state.people.filter((x) => x.active);
   const byLevel = ['Community', 'Association', 'State', 'National', 'None'].map((l) => ({ label: l === 'None' ? 'Not yet' : l, value: ppl.filter((x) => x.level === l).length }));
@@ -1621,6 +1624,7 @@ async function renderVerify() {
 async function adminContent() {
   const d = (await api('/api/admin/content?level=Community')).data;
   const filter = state.cfilter || (state.cfilter = { module: 'C-01' });
+  const topicsAll = [...new Set(d.questions.map((q) => q.topic).filter(Boolean))].sort();
   const draw = () => {
     const qs = d.questions.filter((q) => q.module === filter.module);
     const m = d.modules.find((x) => x.id === filter.module);
@@ -1636,14 +1640,20 @@ async function adminContent() {
           <td><button class="linkbtn" data-pick="${x.id}">${filter.module === x.id ? 'Showing' : 'Review questions'}</button></td></tr>`; }).join('')}</tbody></table></div>
       <h2 class="band">${icon('check')}${esc(m.id)} questions<span style="margin-left:auto"><button class="btn gold small" id="approveall" ${qs.some((q) => q.status === 'In review' || q.status === 'Draft') ? '' : 'disabled'}>Approve all in review</button></span></h2>
       <div class="grid">${qs.map((q) => `<div class="card qrev">
-        <div class="top"><span class="id">${esc(q.id)} · v${q.version} · difficulty ${q.difficulty} · ${esc(q.strand)}${q.scope !== 'core' ? ' · ' + esc(q.scope) : ''}</span>
+        <div class="top"><span class="id">${esc(q.id)} · v${q.version} · ${esc(q.topic || 'no topic')} · difficulty ${q.difficulty} · ${q.usage === 'both' ? 'practice and exam' : esc(q.usage) + ' only'}${q.scope !== 'core' ? ' · ' + esc(q.scope) : ''}${q.group ? ' · group ' + esc(q.group) : ''}</span>
           <span class="tag ${q.status === 'Approved' || q.status === 'Live' ? 'done' : q.status === 'Retired' ? 'bad' : 'soon'}">${esc(q.status)}</span></div>
         <p class="qstem">${md(q.stem)}</p>
         <ol class="qopts" type="A">${q.options.map((o, i) => `<li class="${i === q.answer ? 'right' : ''}">${md(o)}${i === q.answer ? ' <b>✓</b>' : ''}</li>`).join('')}</ol>
         <p class="hint"><b>Explanation:</b> ${md(q.explanation)}<br><b>Source:</b> ${esc(q.rules || '—')}</p>
         ${q.answered ? `<p class="hint">Answered ${q.answered} times in real checks, ${Math.round(100 * q.correct / q.answered)}% correct.</p>` : ''}
         <div class="actions">${q.status !== 'Approved' && q.status !== 'Live' ? `<button class="btn small" data-qs="${q.id}" data-s="Approved">Approve</button>` : `<button class="btn ghost small" data-qs="${q.id}" data-s="In review">Back to review</button>`}
-          ${q.status !== 'Retired' ? `<button class="btn danger small" data-qs="${q.id}" data-s="Retired">Retire</button>` : ''}</div></div>`).join('')}</div>`;
+          ${q.status !== 'Retired' ? `<button class="btn danger small" data-qs="${q.id}" data-s="Retired">Retire</button>` : ''}</div>
+        <details class="qtags"><summary>Edit tags</summary><div class="form">
+          <div><label>Topic</label><select data-tag="topic" data-q="${q.id}">${topicsAll.map((t) => `<option ${t === q.topic ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
+          <div><label>Used in</label><select data-tag="usage" data-q="${q.id}">${[['both', 'Practice and exams'], ['practice', 'Practice only'], ['exam', 'Exams only']].map(([v, l]) => `<option value="${v}" ${v === q.usage ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+          <div><label>Difficulty</label><select data-tag="difficulty" data-q="${q.id}">${[1, 2, 3, 4].map((v) => `<option value="${v}" ${v === q.difficulty ? 'selected' : ''}>${v}: ${DIFF[v]}</option>`).join('')}</select></div>
+          <div><label>Same-point group</label><input type="text" maxlength="60" data-tag="group" data-q="${q.id}" value="${esc(q.group || '')}" placeholder="None"></div>
+        </div></details></div>`).join('')}</div>`;
     document.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => { buzz(); filter.module = b.dataset.pick; draw(); });
     document.querySelectorAll('[data-ms]').forEach((b) => b.onclick = async () => {
       buzz();
@@ -1658,6 +1668,13 @@ async function adminContent() {
       if (!r.ok) return toast(r.data.error);
       d.questions.find((q) => q.id === b.dataset.qs).status = b.dataset.s; draw();
     });
+    document.querySelectorAll('[data-tag]').forEach((el) => el.onchange = async () => {
+      const q = d.questions.find((x) => x.id === el.dataset.q);
+      const next = { topic: q.topic, usage: q.usage, difficulty: q.difficulty, group: q.group, [el.dataset.tag]: el.dataset.tag === 'difficulty' ? Number(el.value) : el.value };
+      const r = await api('/api/admin/content', { method: 'POST', body: { action: 'question-meta', id: q.id, ...next } });
+      if (!r.ok) return toast(r.data.error);
+      Object.assign(q, next); toast('Saved.');
+    });
     $('#approveall').onclick = async () => {
       buzz();
       if (!confirm(`Approve every question in ${filter.module} that's still in review? Approve only once you've read them all.`)) return;
@@ -1665,6 +1682,83 @@ async function adminContent() {
       if (!r.ok) return toast(r.data.error);
       d.questions.filter((q) => q.module === filter.module && (q.status === 'In review' || q.status === 'Draft')).forEach((q) => (q.status = 'Approved'));
       toast(`${r.data.approved} approved.`); draw();
+    };
+  };
+  draw();
+}
+
+/* ---------- admin: exam blueprints ---------- */
+const DIFF = { 1: 'Recognise (Community)', 2: 'Apply one rule (Association)', 3: 'Several rules (State)', 4: 'Rare case (National)' };
+const DCOL = { 1: '#9ccf8e', 2: '#4f9d4a', 3: '#1b6b23', 4: '#0f3d22' };
+async function adminExams() {
+  const examId = parts()[2] || 'community-check';
+  const d = (await api(`/api/admin/blueprint?exam=${encodeURIComponent(examId)}`)).data;
+  if (!d.exam) { $('#app').innerHTML = `${adminChips('admin/exams')}<div class="card empty">${esc(d.error || 'Not found.')}</div>`; return; }
+  const mix = { 1: 0, 2: 0, 3: 0, 4: 0, ...d.mix };
+  const pools = d.pools.map((p) => ({ ...p, topics: [...p.topics] }));
+  const topicInfo = Object.fromEntries(d.topics.map((t) => [t.name, t]));
+  const coverOf = (topics) => topics.reduce((a, t) => {
+    const x = topicInfo[t] || { approved: 0, inReview: 0, byDiff: { 1: 0, 2: 0, 3: 0, 4: 0 } };
+    a.approved += x.approved; a.inReview += x.inReview; [1, 2, 3, 4].forEach((k) => (a.byDiff[k] += x.byDiff[k])); return a;
+  }, { approved: 0, inReview: 0, byDiff: { 1: 0, 2: 0, 3: 0, 4: 0 } });
+  const draw = () => {
+    const total = pools.reduce((a, p) => a + (Number(p.draws) || 0), 0);
+    const mixSum = [1, 2, 3, 4].reduce((a, k) => a + (Number(mix[k]) || 0), 0);
+    const counts = {};
+    { // whole-number split, as the server does it
+      const raw = [1, 2, 3, 4].filter((k) => mix[k] > 0).map((k) => ({ k, e: total * mix[k] / (mixSum || 1) }));
+      raw.forEach((r) => (r.n = Math.floor(r.e)));
+      let left = total - raw.reduce((a, r) => a + r.n, 0);
+      raw.sort((a, b) => (b.e - b.n) - (a.e - a.n)).forEach((r) => { if (left > 0) { r.n++; left--; } });
+      raw.forEach((r) => (counts[r.k] = r.n));
+    }
+    const used = new Set(pools.flatMap((p) => p.topics));
+    const maxBar = Math.max(1, ...pools.map((p) => Math.max(coverOf(p.topics).approved + coverOf(p.topics).inReview, (Number(p.draws) || 0) * 3)));
+    $('#app').innerHTML = `
+      ${adminChips('admin/exams')}
+      <div class="chips" role="tablist" style="margin-top:4px">${d.exams.map((e) => `<a class="chip ${e.id === examId ? 'on' : ''}" href="#/admin/exams/${e.id}" onclick="buzz()" style="text-decoration:none">${esc(e.title)}</a>`).join('')}</div>
+      <h2 class="band">${icon('cert')}${esc(d.exam.title)}<span style="margin-left:auto;font-size:.95rem">${total} questions · ${Math.round(d.exam.passMark * 100)}% to pass</span></h2>
+      <p class="muted" style="margin:0 2px 10px">Every paper takes exactly the set number from each pool, and follows the difficulty mix across the whole paper. Questions an umpire has already seen in any exam are used last. Questions marked practice-only are never used.</p>
+      <h3 class="sub">Difficulty mix</h3>
+      <div class="card">
+        <div class="stack" role="img" aria-label="Difficulty mix">${[1, 2, 3, 4].filter((k) => mix[k] > 0).map((k) => `<span style="width:${(100 * mix[k] / (mixSum || 1)).toFixed(1)}%;background:${DCOL[k]}" title="Difficulty ${k}: ${mix[k]}%"></span>`).join('')}</div>
+        <div class="form" style="margin-top:6px">${[1, 2, 3, 4].map((k) => `<div><label for="m${k}"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${DCOL[k]};margin-right:6px"></i>Difficulty ${k} (%)</label>
+          <input id="m${k}" type="number" min="0" max="100" step="5" value="${mix[k] || 0}" data-mix="${k}"><div class="hint">${DIFF[k]}${counts[k] ? ` · ${counts[k]} per paper` : ''}</div></div>`).join('')}</div>
+        ${mixSum !== 100 ? `<p class="err">The mix adds up to ${mixSum}%; it needs to be 100%.</p>` : ''}
+      </div>
+      <h3 class="sub">Topic pools</h3>
+      <div class="card">
+        <p class="hint" style="margin-top:0">Bars show approved questions in each pool against the aim of 3 for every 1 drawn, so papers differ and resits get new questions. <i style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px"></i> marks the aim.</p>
+        <div class="hbars" style="max-width:none">${pools.map((p) => { const c = coverOf(p.topics); const need = (Number(p.draws) || 0) * 3; const col = c.approved >= need ? 'var(--g)' : c.approved >= (Number(p.draws) || 0) ? 'var(--gold2)' : '#c0392b';
+          return `<div class="hb" style="grid-template-columns:minmax(110px,220px) 1fr 70px"><span>${esc(p.name)}</span><div class="tr" style="position:relative;height:16px">
+            <i style="width:${(100 * c.approved / maxBar).toFixed(1)}%;background:${col}"></i>
+            <i style="position:absolute;top:0;left:${(100 * c.approved / maxBar).toFixed(1)}%;width:${(100 * c.inReview / maxBar).toFixed(1)}%;background:var(--muted);opacity:.35;min-width:0"></i>
+            <b style="position:absolute;top:-3px;bottom:-3px;left:${(100 * need / maxBar).toFixed(1)}%;width:3px;background:var(--gold);border-radius:2px"></b></div>
+            <b>${c.approved}${c.inReview ? `<span class="muted" style="font-weight:500">+${c.inReview}</span>` : ''}</b></div>`; }).join('')}</div>
+        <p class="hint">Grey: still in review. Green: at least 3 for each draw. Gold: enough for one paper. Red: not enough yet.</p>
+      </div>
+      <div class="grid" style="margin-top:12px">${pools.map((p, i) => `<div class="card">
+        <div class="form"><div class="wide" style="display:grid;grid-template-columns:1fr 110px;gap:12px">
+          <div><label for="pn${i}" style="margin-top:0">Pool name</label><input id="pn${i}" type="text" maxlength="80" value="${esc(p.name)}" data-pn="${i}"></div>
+          <div><label for="pd${i}" style="margin-top:0">Questions</label><input id="pd${i}" type="number" min="1" max="100" value="${esc(p.draws)}" data-pd="${i}"></div></div>
+          <div class="wide"><label>Topics in this pool</label><div class="chips">${d.topics.filter((t) => p.topics.includes(t.name) || !used.has(t.name)).map((t) => { const on = p.topics.includes(t.name);
+            return `<button class="chip ${on ? 'on' : ''}" data-pt="${i}" data-t="${esc(t.name)}" aria-pressed="${on}">${esc(t.name)} <span style="opacity:.7">${t.approved}</span></button>`; }).join('')}</div>
+            <div class="hint">Topics already in another pool aren't shown.</div></div>
+          <div class="wide"><button class="linkbtn" data-rm="${i}" style="color:#b42318">Remove this pool</button></div></div></div>`).join('')}</div>
+      ${d.topics.filter((t) => !used.has(t.name)).length ? `<p class="hint">Topics not in any pool are never drawn: ${d.topics.filter((t) => !used.has(t.name)).map((t) => esc(t.name)).join(', ')}.</p>` : ''}
+      <div class="actions"><button class="btn ghost" id="addpool">${icon('plus').replace('<svg', '<svg width="16" height="16"')} Add a pool</button><button class="btn" id="savebp" ${mixSum !== 100 ? 'disabled' : ''}>Save blueprint</button></div><div id="bpm"></div>`;
+    document.querySelectorAll('[data-mix]').forEach((el) => el.onchange = () => { mix[el.dataset.mix] = Math.max(0, Math.min(100, Math.round(Number(el.value) || 0))); draw(); });
+    document.querySelectorAll('[data-pn]').forEach((el) => el.oninput = () => { pools[el.dataset.pn].name = el.value; });
+    document.querySelectorAll('[data-pd]').forEach((el) => el.onchange = () => { pools[el.dataset.pd].draws = Math.max(1, Math.round(Number(el.value) || 1)); draw(); });
+    document.querySelectorAll('[data-pt]').forEach((b) => b.onclick = () => { buzz(); const p = pools[b.dataset.pt]; const t = b.dataset.t; p.topics = p.topics.includes(t) ? p.topics.filter((x) => x !== t) : [...p.topics, t]; draw(); });
+    document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { if (confirm('Remove this pool?')) { pools.splice(Number(b.dataset.rm), 1); draw(); } });
+    $('#addpool').onclick = () => { buzz(); pools.push({ name: 'New pool', topics: [], draws: 1 }); draw(); };
+    $('#savebp').onclick = async () => {
+      buzz();
+      const r = await api('/api/admin/blueprint', { method: 'POST', body: { examId, mix, pools: pools.map((p) => ({ name: p.name, topics: p.topics, draws: Number(p.draws) })) } });
+      if (!r.ok) { $('#bpm').innerHTML = `<p class="err">${esc(r.data.error)}</p>`; return; }
+      toast(`Saved: ${r.data.questionCount} questions per paper.`);
+      adminExams();
     };
   };
   draw();

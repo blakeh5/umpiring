@@ -4,7 +4,7 @@
 // POST { action: 'start', examId } | { action: 'answer', attemptId, position, choice } | { action: 'submit', attemptId }
 
 import { handle, json, readJson, requireUser, HttpError } from '../../src/lib/http.js';
-import { loadQuestions, loadVersion, forBrowser, orderFor, mark, spread, USABLE } from '../../src/lib/questions.js';
+import { loadQuestions, loadVersion, forBrowser, orderFor, mark, buildPaper, loadBlueprint, difficultyRange } from '../../src/lib/questions.js';
 import { randomToken, randomCertCode } from '../../src/lib/crypto.js';
 import { loadPd, syncLevel, today } from '../../src/lib/pd-data.js';
 import { rank } from '../../src/lib/pd.js';
@@ -16,6 +16,21 @@ async function getExam(db, id) {
 }
 const scopesFor = (exam, user) => (exam.scope === 'core+state' ? ['core', user.state] : [exam.scope]);
 
+async function examQuestions(db, exam, user, bp, statuses) {
+  const opts = { scopes: scopesFor(exam, user), usage: ['exam', 'both'], difficulties: difficultyRange(bp.mix) };
+  if (statuses !== undefined) opts.statuses = statuses;
+  const qs = await loadQuestions(db, opts);
+  if (bp.pools.length) return qs;
+  return qs.map((q) => ({ ...q, topic: q.topic || 'All' }));
+}
+const poolsOrAll = (bp, exam, qs) => (bp.pools.length ? bp.pools : [{ name: 'All', topics: [...new Set(qs.map((q) => q.topic))], draws: exam.question_count }]);
+async function seenBy(db, personId) {
+  const rows = (await db.prepare(
+    'SELECT i.question_id, MAX(a.started_at) AS last FROM attempt_items i JOIN attempts a ON a.id = i.attempt_id WHERE a.person_id = ? GROUP BY i.question_id'
+  ).bind(personId).all()).results;
+  return new Map(rows.map((r) => [r.question_id, r.last]));
+}
+
 // Which modules must be completed first: the level's core modules, plus the person's state endorsement.
 async function readiness(db, exam, user) {
   const mods = (await db.prepare(
@@ -24,8 +39,10 @@ async function readiness(db, exam, user) {
       WHERE m.level = ? AND (m.endorsement IS NULL OR m.endorsement = ?) ORDER BY m.sort_order`
   ).bind(user.id, exam.level, user.state).all()).results;
   const todo = mods.filter((m) => m.my_status !== 'completed');
-  const pool = await loadQuestions(db, { level: exam.level, scopes: scopesFor(exam, user) });
-  return { modules: mods, todo, poolSize: pool.length, pool };
+  const bp = await loadBlueprint(db, exam);
+  const qs = await examQuestions(db, exam, user, bp);
+  const trial = buildPaper({ questions: qs, pools: poolsOrAll(bp, exam, qs), mix: bp.mix });
+  return { modules: mods, todo, open: trial.ok, bp, qs };
 }
 
 async function attemptView(db, attempt) {
@@ -68,7 +85,7 @@ export const onRequestGet = handle(async (ctx) => {
   return json({
     exam: { id: exam.id, title: exam.title, level: exam.level, questions: exam.question_count, passMark: exam.pass_mark, openBook: !!exam.open_book, timeLimit: exam.time_limit_min },
     modules: r.modules.map(({ id, title, my_status, status }) => ({ id, title, my_status, status })),
-    ready: r.todo.length === 0, open: r.poolSize >= exam.question_count,
+    ready: r.todo.length === 0, open: r.open,
     canPreview: user.roles.includes('admin'),
     attempts,
   });
@@ -86,12 +103,12 @@ export const onRequestPost = handle(async (ctx) => {
     const admin = user.roles.includes('admin');
     const r = await readiness(db, exam, user);
     let preview = 0;
-    let pool = r.pool;
-    if (!r.todo.length && r.poolSize >= exam.question_count) {
+    let pool = r.qs;
+    if (!r.todo.length && r.open) {
       // Candidate is ready and the bank is open.
     } else if (admin) {
-      preview = 1; // admins can try any exam; nothing is awarded
-      pool = await loadQuestions(db, { level: exam.level, scopes: scopesFor(exam, user), statuses: null });
+      preview = 1; // admins can try any exam, including questions still in review; nothing is awarded
+      pool = await examQuestions(db, exam, user, r.bp, null);
     } else if (r.todo.length) {
       throw new HttpError(409, `Finish these modules first: ${r.todo.map((m) => m.id).join(', ')}.`);
     } else {
@@ -101,8 +118,9 @@ export const onRequestPost = handle(async (ctx) => {
       const last = await db.prepare('SELECT submitted_at FROM attempts WHERE person_id = ? AND exam_id = ? AND submitted_at IS NOT NULL AND preview = 0 ORDER BY submitted_at DESC').bind(user.id, exam.id).first();
       if (last && Date.parse(last.submitted_at) + exam.resit_wait_days * 86400000 > Date.now()) throw new HttpError(409, `You can sit this again ${exam.resit_wait_days} days after your last attempt.`);
     }
-    const picked = spread(pool, exam.question_count);
-    if (picked.length < exam.question_count) throw new HttpError(409, "There aren't enough questions for this exam yet.");
+    const built = buildPaper({ questions: pool, pools: poolsOrAll(r.bp, exam, pool), mix: r.bp.mix, seen: await seenBy(db, user.id) });
+    if (!built.ok) throw new HttpError(409, `There aren't enough questions for this exam yet (${built.short}).`);
+    const picked = built.paper;
     const id = randomToken(12);
     await db.batch([
       db.prepare('INSERT INTO attempts (id, person_id, exam_id, started_at, preview) VALUES (?, ?, ?, ?, ?)').bind(id, user.id, exam.id, new Date().toISOString(), preview),

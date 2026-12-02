@@ -14,13 +14,13 @@ export const onRequestGet = handle(async (ctx) => {
   if (url.searchParams.get('ids')) {
     const ids = url.searchParams.get('ids').split(',').map((s) => s.trim()).filter((s) => /^Q-[A-Z0-9]{1,8}$/.test(s)).slice(0, 20);
     if (!ids.length) throw new HttpError(400, 'Choose some questions.');
-    list = await loadQuestions(ctx.env.DB, { ids, statuses });
+    list = await loadQuestions(ctx.env.DB, { ids, statuses, usage: ['practice', 'both'] });
     list.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   } else {
     const moduleId = url.searchParams.get('module') || '';
     if (!/^[A-Z]-[A-Z0-9]{2,4}$/.test(moduleId)) throw new HttpError(400, 'Choose a module.');
     const n = Math.min(10, Math.max(1, Number(url.searchParams.get('n')) || 8));
-    list = shuffle(await loadQuestions(ctx.env.DB, { moduleId, statuses })).slice(0, n);
+    list = shuffle(await loadQuestions(ctx.env.DB, { moduleId, statuses, usage: ['practice', 'both'] })).slice(0, n);
   }
   return json({ questions: list.map((q) => { const order = orderFor(q); return { ...forBrowser(q, order), order }; }) });
 });
