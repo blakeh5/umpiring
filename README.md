@@ -58,6 +58,10 @@ Roles: umpire, mentor, assessor, instructor, admin. A roster import can set any 
 | `GET /api/verify` | anyone | Check a certificate code |
 | `GET/POST /api/admin/content` | admin | Review questions and modules; approve; open modules; edit tags |
 | `GET/POST /api/admin/blueprint` | admin | Exam blueprints: topic pools and difficulty mix |
+| `GET/POST /api/survey` | signed in | The end-of-pilot survey |
+| `POST /api/report` | signed in | Report a problem with a lesson or question |
+| `GET/POST /api/admin/pilot` | admin | Pilot dashboard data; open or close the survey |
+| `GET/POST /api/admin/reports` | admin | Problem reports |
 | `GET /api/health` | anyone | Health check |
 
 ## How exam papers are built

@@ -16,7 +16,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, storageState: session || undefined });
     const page = await ctx.newPage();
     page.on('console', (m) => { if (m.type() === 'error') problems.push(`${w}/${scheme} console: ${m.text()}`); });
-    page.on('pageerror', (e) => problems.push(`${w}/${scheme} page error: ${e.message}`));
+    page.on('pageerror', (e) => problems.push(`${w}/${scheme} page error: ${e.message} @ ${page.url()} ${(e.stack||'').split('\n').slice(1,3).join(' ')}`));
     if (!session) {
     await page.goto(BASE + '/');
     await page.waitForSelector('#email');
@@ -30,7 +30,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     await page.waitForSelector('.welcome');
     session = await ctx.storageState();
     }
-    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'admin/content', 'admin/exams', 'admin/exams/association-base', 'learn/C-01', 'exam/community-check', 'certificate/DEMQA-CERTS', 'verify/DEMQA-CERTS', 'settings']) {
+    for (const tab of ['home', 'learn', 'training', 'training/2', 'training/3', 'training/new', 'record', 'admin', 'admin/hours', 'admin/import', 'admin/person/4', 'admin/person/new', 'admin/content', 'admin/exams', 'admin/exams/association-base', 'learn/C-01', 'exam/community-check', 'certificate/DEMQA-CERTS', 'verify/DEMQA-CERTS', 'admin/pilot', 'admin/person/bulk', 'help', 'privacy', 'survey', 'settings']) {
       await page.goto(`${BASE}/#/${tab}`);
       await page.waitForTimeout(450);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

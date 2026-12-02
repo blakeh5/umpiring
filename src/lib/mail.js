@@ -42,3 +42,23 @@ export async function sendEmail(env, to, subject, text) {
   if (!res.ok) throw new Error(`Email send failed: ${res.status}`);
   return { dev: false };
 }
+
+// The welcome email sent when an admin adds someone.
+export function welcomeEmail(person, origin) {
+  return {
+    subject: 'Welcome to Umpire Education',
+    text: `Hi ${person.first_name},
+
+You've been added to Umpire Education, the online training and accreditation portal for Australian baseball umpires.
+
+To sign in, go to ${origin} and enter this email address. We'll email you a 6-digit code: there's no password to remember.
+
+New to umpiring? Start with the Community modules under Learn. They take about 20 to 35 minutes each. When they're done, the Community online check unlocks, and if you pass you'll get your certificate straight away.
+
+Already accredited? You'll find training sessions under Training, and your accreditation and training hours under My record.
+
+Something not right, or a question? Reply to this email.
+
+How we look after your details: ${origin}/#/privacy`,
+  };
+}
