@@ -14,7 +14,7 @@
 <link rel="icon" href="/img/abu-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="app-version" content="0.4.0">
+<meta name="app-version" content="0.5.0">
 <style>
 :root{
   --g:#1b6b23;--g2:#14532d;--g3:#0f3d22;--gold:#ffc800;--gold2:#e0a800;
@@ -331,6 +331,8 @@ footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
   <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -587,9 +589,13 @@ async function renderHome() {
       ${accredited ? `<ol><li><b>Training</b> shows upcoming sessions. Tap "I'm going" so the instructor knows numbers.</li><li><b>My record</b> shows your accreditation and the training hours you need to keep it.</li><li><b>Learn</b> has the modules, for a refresher whenever you like.</li></ol>`
         : `<ol><li>Work through the <b>Community modules</b> under Learn: about 20 to 35 minutes each, on your phone or computer.</li><li>Then sit the <b>Community online check</b>: 15 questions, open book, 80% to pass.</li><li>Pass, and your <b>certificate</b> is ready on the spot.</li></ol>`}
       <div class="actions"><a class="btn" href="${accredited ? '#/training' : '#/learn/C-01'}" onclick="buzz()">${accredited ? 'See training sessions' : 'Start the first module'}</a><a class="btn ghost" href="#/help" onclick="buzz()">How it works</a><button class="btn ghost" id="startok">Got it</button></div></div>` : '';
+  const soon = isStaff() ? (state.sessions.sessions || []).filter((x) => x.status === 'published' && x.going > 0 && !x.reminded_at && x.session_date >= state.sessions.today
+    && (new Date(x.session_date) - new Date(state.sessions.today)) / 864e5 <= 7) : [];
+  const remindCard = soon.length ? `<div class="card"><h3 style="margin-top:0">${icon('mail').replace('<svg', '<svg width="20" height="20"')} Reminders to send</h3>
+      <ul class="att">${soon.map((x) => `<li><span class="nm"><a href="#/training/${x.id}" onclick="buzz()">${esc(x.title)}</a><small>${fmtDate(x.session_date)} · ${x.going} going</small></span><a class="btn ghost small" href="#/training/${x.id}" onclick="buzz()">Open</a></li>`).join('')}</ul></div>` : '';
   const surveyCard = state.survey.open && !state.survey.answered ? `<a class="card examcard" href="#/survey" onclick="buzz()"><span style="flex:none;width:40px;height:40px;color:var(--g)">${icon('record').replace('<svg', '<svg width="40" height="40"')}</span><div><b>Tell us how the pilot went</b><div class="muted">3 minutes. Your answers shape the program for every umpire.</div></div><span class="linkr" style="margin-left:auto">›</span></a>` : '';
   $('#app').innerHTML = `
-    ${surveyCard}${startHere}
+    ${remindCard}${surveyCard}${startHere}
     <div class="welcome"><div><h2>Welcome, ${esc(person.first_name)}</h2><div class="muted">${status}</div></div>
       <a class="btn" href="#/learn" onclick="buzz()">${icon('play').replace('<svg', '<svg width="18" height="18"')} Keep learning</a></div>
     <h2 class="band">${icon('diamond')}At a glance</h2>
@@ -694,6 +700,7 @@ async function renderTraining() {
       : `<div class="card empty">${icon('cal')}<div>No upcoming sessions yet.${isStaff() ? ' Use New session to publish one.' : ''}</div></div>`}
     <h2 class="band">${icon('clock')}Your training hours</h2>
     ${pdCard(pd)}
+    ${isStaff() && hasRole('admin') ? `<p><a class="btn ghost small" href="/api/admin/export?kind=sessions" download onclick="buzz()">${icon('download').replace('<svg', '<svg width="16" height="16"')} Download all sessions (CSV)</a></p>` : ''}
     ${past.length ? `<h2 class="band">${icon('record')}Past sessions</h2><div class="grid">${past.map((s) => `<div class="card">${sessRow(s, d.today)}</div>`).join('')}</div>` : ''}`;
   bindSessRows();
   bindRsvp(() => renderTraining());
@@ -756,7 +763,8 @@ async function sessionPage(id) {
       <div class="actions">${!past && s.status === 'published' ? `<button class="btn ghost small" id="ics">${icon('cal').replace('<svg', '<svg width="16" height="16"')} Add to my calendar</button>` : ''}
         ${isStaff() ? `<a class="btn ghost small" href="#/training/${s.id}/edit" onclick="buzz()">Edit</a>
           <button class="btn danger small" id="cancel">${s.status === 'cancelled' ? 'Restore session' : 'Cancel session'}</button>` : ''}</div></div>
-    <div id="att"></div>`;
+    <div id="mail"></div><div id="att"></div>
+    ${isStaff() ? `<p style="margin-top:14px"><a class="btn ghost small" href="/api/admin/export?kind=attendance&session=${s.id}" download onclick="buzz()">${icon('download').replace('<svg', '<svg width="16" height="16"')} Download replies and attendance (CSV)</a></p>` : ''}`;
   bindRsvp(() => sessionPage(id));
   if ($('#ics')) $('#ics').onclick = () => {
     buzz();
@@ -773,7 +781,34 @@ async function sessionPage(id) {
     if (!r.ok) return toast(r.data.error);
     sessionPage(id);
   };
+  if (isStaff() && !past) mailPanel(s);
   if (isStaff() && s.status === 'published') attendancePanel(s, today);
+}
+
+const MAILK = { invite: 'Invitation', reminder: 'Reminder', cancel: 'Cancellation notice' };
+async function mailPanel(s) {
+  const r = await api(`/api/staff/session-mail?session=${s.id}`);
+  const box = $('#mail');
+  if (!r.ok || !box || !box.isConnected) return;
+  const { counts, sent } = r.data;
+  const cancelled = s.status === 'cancelled';
+  const btns = cancelled ? [['cancel', "Tell people it's cancelled", counts.cancel]] : [['invite', 'Email the invitation', counts.invite], ['reminder', 'Email a reminder', counts.reminder]];
+  const who = { invite: 'everyone this session is for', reminder: 'people who said they are going, and the instructors', cancel: 'people who said they are going, and the instructors' };
+  box.innerHTML = `<h2 class="band">${icon('mail')}Email umpires</h2>
+    <div class="card"><p style="margin-top:0">Nothing is emailed until you press a button. ${cancelled ? '' : 'Send the invitation when you publish, and a reminder a few days before.'}</p>
+      <div class="actions" style="margin-top:0">${btns.map(([k, l, n]) => `<button class="btn ${k === 'invite' ? '' : 'ghost'} small" data-mail="${k}" ${n ? '' : 'disabled'}>${icon('mail').replace('<svg', '<svg width="16" height="16"')} ${l} (${n})</button>`).join('')}</div>
+      ${btns.some(([, , n]) => !n) ? `<p class="hint">${cancelled || counts.reminder ? '' : 'The reminder goes to people who have said they are going, so it unlocks once someone replies.'}</p>` : ''}
+      ${sent.length ? `<ul class="att" style="margin-top:12px">${sent.map((m) => `<li><span class="nm">${MAILK[m.kind]} sent<small>${fmtDate(m.sent_at.slice(0, 10))}${m.by ? ' by ' + esc(m.by) : ''}</small></span><span class="muted">${m.recipients} ${m.recipients === 1 ? 'person' : 'people'}</span></li>`).join('')}</ul>` : ''}</div>`;
+  box.querySelectorAll('[data-mail]').forEach((b) => b.onclick = async () => {
+    const k = b.dataset.mail, n = counts[k];
+    const again = sent.some((m) => m.kind === k) ? `\n\nThis kind of email has been sent for this session before.` : '';
+    if (!confirm(`Email ${n} ${n === 1 ? 'person' : 'people'}: ${who[k]}?${again}`)) return;
+    buzz(); b.disabled = true;
+    const res = await api('/api/staff/session-mail', { method: 'POST', body: { sessionId: s.id, kind: k } });
+    if (!res.ok) { b.disabled = false; return toast(res.data.error); }
+    toast(`Sent to ${res.data.sent} ${res.data.sent === 1 ? 'person' : 'people'}.`);
+    state.sessions = null; mailPanel(s);
+  });
 }
 
 async function attendancePanel(s, today) {
@@ -905,7 +940,7 @@ async function sessionForm(id) {
 
 /* ---------- admin ---------- */
 function adminChips(cur) {
-  const c = [['admin', 'Umpires'], ['admin/pilot', 'Pilot'], ['admin/hours', 'Training hours'], ['admin/content', 'Content'], ['admin/exams', 'Exams'], ['admin/import', 'Import']];
+  const c = [['admin', 'Umpires'], ['admin/pilot', 'Pilot'], ['admin/hours', 'Training hours'], ['admin/content', 'Content'], ['admin/exams', 'Exams'], ['admin/activity', 'Activity'], ['admin/import', 'Import']];
   return `<div class="chips" role="tablist">${c.map(([r, l]) => `<a class="chip ${cur === r ? 'on' : ''}" role="tab" aria-selected="${cur === r}" href="#/${r}" onclick="buzz()" style="text-decoration:none">${l}</a>`).join('')}</div>`;
 }
 
@@ -917,6 +952,7 @@ async function renderAdmin() {
   if (p[1] === 'pilot') return adminPilot();
   if (p[1] === 'hours') return adminHours();
   if (p[1] === 'import') return adminImport();
+  if (p[1] === 'activity') return adminActivity();
   if (p[1] === 'content') return adminContent();
   if (p[1] === 'exams') return adminExams();
   state.people = (await api('/api/admin/people')).data.people || [];
@@ -929,7 +965,8 @@ async function renderAdmin() {
     <h2 class="band">${icon('record')}People <span style="margin-left:auto;font-weight:600;font-size:.9rem;color:#cfe3d2">${ppl.length} active</span></h2>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="search" id="q" style="flex:1;min-width:220px" placeholder="Search by name, club or registration number" value="${esc(state.q)}" aria-label="Search people">
       <a class="btn" href="#/admin/person/new" onclick="buzz()">${icon('plus').replace('<svg', '<svg width="18" height="18"')} Add umpire</a>
-      <a class="btn ghost" href="#/admin/person/bulk" onclick="buzz()">Add several</a></div>
+      <a class="btn ghost" href="#/admin/person/bulk" onclick="buzz()">Add several</a>
+      <a class="btn ghost" href="/api/admin/export?kind=people" download onclick="buzz()">${icon('download').replace('<svg', '<svg width="18" height="18"')} Download list</a></div>
     <div class="tablewrap" style="margin-top:10px" id="ptable"></div>`;
   drawPeople();
   $('#q').oninput = (e) => { state.q = e.target.value; drawPeople(); };
@@ -1082,6 +1119,7 @@ async function adminHours() {
     <h2 class="band">${icon('clock')}Who's on track</h2>
     <div class="card">${rows.length ? `<div class="stack" role="img" aria-label="${counts.map((c) => `${STAND[c.k].label} ${c.n}`).join(', ')}">${counts.map((c) => `<span style="width:${(100 * c.n / total).toFixed(2)}%;background:${STAND[c.k].color}" title="${STAND[c.k].label}: ${c.n}"></span>`).join('')}</div>
       <div class="legend">${counts.map((c) => `<span><i style="background:${STAND[c.k].color}"></i>${STAND[c.k].label} <b>${c.n}</b></span>`).join('')}</div>` : '<p class="muted" style="margin:0">No accredited umpires yet.</p>'}
+      <p style="margin:12px 0 0"><a class="btn ghost small" href="/api/admin/export?kind=hours" download onclick="buzz()">${icon('download').replace('<svg', '<svg width="16" height="16"')} Download hours (CSV)</a></p>
       <p class="hint">"On track" means their hours are keeping pace with the time gone in their two-year window. Everyone accredited before 1 July 2027 is in their accreditation year until then.</p></div>
     <div class="tablewrap" style="margin-top:12px" id="htable"></div>
     <h2 class="band">${icon('learn')}Rules updates</h2>
@@ -1101,6 +1139,52 @@ async function adminHours() {
     if (!r.ok) return toast(r.data.error);
     toast('Saved.'); adminHours();
   };
+}
+
+const ACTION = {
+  'person-add': 'Added a person', 'person-bulk-add': 'Added several people', 'person-edit': 'Edited a person', 'person-delete': 'Deleted a person',
+  'accreditation-add': 'Recorded an accreditation', 'accreditation-delete': 'Removed an accreditation', 'hours-add': 'Added training hours', 'hours-delete': 'Removed training hours',
+  'welcome-email': 'Sent a welcome email', 'roster-import': 'Imported a roster', 'rules-update-save': 'Saved a rules update', 'rules-check': 'Recorded a rules check',
+  'session-add': 'Published a session', 'session-edit': 'Edited a session', 'session-cancel': 'Cancelled a session', 'session-restore': 'Restored a session',
+  'session-email-invite': 'Emailed a session invitation', 'session-email-reminder': 'Emailed a session reminder', 'session-email-cancel': 'Emailed a cancellation notice',
+  'attendance-all-going': 'Marked everyone going as present', 'module-status': 'Changed a module status', 'question-status': 'Changed a question status',
+  'question-meta': 'Edited a question', 'approve-module-questions': 'Approved a module\'s questions', 'blueprint-save': 'Saved an exam blueprint',
+  'export-people': 'Downloaded the umpire list', 'export-hours': 'Downloaded training hours', 'export-sessions': 'Downloaded the session list', 'export-attendance': 'Downloaded attendance',
+  'sign-in': 'Signed in',
+};
+const ACT_GROUPS = [['all', 'Everything'], ['people', 'People'], ['sessions', 'Sessions'], ['content', 'Content'], ['exams', 'Exams'], ['data', 'Downloads'], ['signin', 'Sign-ins']];
+async function adminActivity() {
+  const st = state.act || (state.act = { group: 'all', q: '' });
+  const brief = (e) => { const d = e.detail || {}; return [d.title, d.date, d.recipients != null ? `${d.recipients} recipients` : '', d.added != null ? `${d.added} added` : '', d.hours != null ? `${d.hours} h` : ''].filter(Boolean).join(' · '); };
+  const when = (iso) => { const d = new Date(iso); return d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '').toLowerCase(); };
+  $('#app').innerHTML = `
+    ${adminChips('admin/activity')}
+    <h2 class="band">${icon('clock')}Admin activity</h2>
+    <div class="card" id="actchart"></div>
+    <div class="chips" id="actg" role="group" aria-label="Show">${ACT_GROUPS.map(([k, l]) => `<button class="chip ${st.group === k ? 'on' : ''}" data-g="${k}" aria-pressed="${st.group === k}">${l}</button>`).join('')}</div>
+    <input type="search" id="actq" style="width:100%;margin:8px 0" placeholder="Search by person or action" value="${esc(st.q)}" aria-label="Search activity">
+    <div class="tablewrap" id="actt"></div><div class="actions" id="actm"></div>`;
+  let events = [], more = false, first = true;
+  const load = async (reset) => {
+    const before = reset || !events.length ? '' : `&before=${events[events.length - 1].id}`;
+    const r = await api(`/api/admin/audit?group=${st.group}&q=${encodeURIComponent(st.q)}${before}`);
+    if (!r.ok || !$('#actt') || !$('#actt').isConnected) return;
+    events = reset ? r.data.events : events.concat(r.data.events); more = r.data.more;
+    if (first) {
+      first = false;
+      const days = []; const t0 = new Date(r.data.today + 'T00:00:00Z');
+      for (let i = 13; i >= 0; i--) { const d = new Date(t0); d.setUTCDate(d.getUTCDate() - i); days.push(d.toISOString().slice(0, 10)); }
+      const by = Object.fromEntries(r.data.perDay.map((x) => [x.day, x.n])); const vals = days.map((d) => by[d] || 0); const max = Math.max(1, ...vals);
+      $('#actchart').innerHTML = `<div class="cols" role="img" aria-label="Admin actions per day, last 14 days: ${vals.join(', ')}">${days.map((d, i) => `<div class="col"><span class="cv">${vals[i] || ''}</span><i style="height:${(100 * vals[i] / max).toFixed(0)}%;background:var(--g)"></i><span class="cl">${+d.slice(8)}</span></div>`).join('')}</div><p class="hint" style="margin-bottom:0">What admins and instructors did, per day over the last two weeks. Sign-ins aren't counted.</p>`;
+    }
+    $('#actt').innerHTML = events.length ? `<table><thead><tr><th>When</th><th>What happened</th></tr></thead><tbody>${events.map((e) => `<tr><td style="white-space:nowrap;vertical-align:top">${when(e.at)}<small class="muted" style="display:block">${esc(e.actor || '—')}</small></td>
+      <td style="white-space:normal"><b>${esc(ACTION[e.action] || e.action)}</b>${e.targetName ? `<span style="display:block">${esc(e.targetName)}</span>` : ''}${brief(e) ? `<small class="muted" style="display:block">${esc(brief(e))}</small>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="card empty"><div>Nothing here yet.</div></div>';
+    $('#actm').innerHTML = more ? '<button class="btn ghost" id="actmore">Show older</button>' : '';
+    if ($('#actmore')) $('#actmore').onclick = () => { buzz(); load(false); };
+  };
+  document.querySelectorAll('#actg [data-g]').forEach((b) => b.onclick = () => { buzz(); st.group = b.dataset.g; document.querySelectorAll('#actg [data-g]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); load(true); });
+  let tm; $('#actq').oninput = (e) => { st.q = e.target.value; clearTimeout(tm); tm = setTimeout(() => load(true), 250); };
+  load(true);
 }
 
 function adminImport() {

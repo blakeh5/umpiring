@@ -61,6 +61,7 @@ Each new stage that changes the database comes with a file in `d1-console/`. Run
 | `7-blueprints.sql` | Exam blueprints: topic pools, difficulty mix, practice/exam use |
 | `9-review-fixes.sql` | Review fixes: "applies up to" level on questions, problem reports |
 | `10-pilot.sql` | Pilot: sign-in times, welcome emails, module feedback, the pilot survey |
+| `11-session-mail.sql` | Session emails: invitations, reminders and cancellation notices |
 | `8-community-questions.sql` | All Community questions with their topics. Safe to run again whenever questions change |
 
 Check it worked: `SELECT COUNT(*) FROM accreditations;` should be at least 1 (your own); after file 8, `SELECT COUNT(*) FROM questions;` should be 72.

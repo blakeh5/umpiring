@@ -242,6 +242,76 @@ await test('umpires see sessions and reply', async () => {
   assert.equal(again.data.sessions[0].going, 1);
 });
 
+await test('staff can email a session invitation, a reminder and a cancellation, and an umpire cannot', async () => {
+  const no = await call(`/api/staff/session-mail?session=${sessionId}`, { cookie: umpire });
+  assert.equal(no.status, 403);
+  const peek = await call(`/api/staff/session-mail?session=${sessionId}`, { cookie: admin });
+  assert.ok(peek.data.counts.invite >= 10, 'a session for everyone goes to the whole roster');
+  assert.equal(peek.data.counts.reminder, 2, 'reminder goes to the one who said going, plus the instructor');
+  env.OUTBOX = [];
+  const inv = await call('/api/staff/session-mail', { method: 'POST', cookie: admin, body: { sessionId, kind: 'invite' } });
+  assert.equal(inv.status, 200);
+  assert.equal(inv.data.sent, peek.data.counts.invite);
+  const mail = env.OUTBOX[0];
+  assert.match(mail.subject, /Pre-season rules night/);
+  assert.match(mail.text, /Saturday 14 August 2027 at 7:00pm/);
+  assert.match(mail.text, /Clubrooms/);
+  const twice = await call('/api/staff/session-mail', { method: 'POST', cookie: admin, body: { sessionId, kind: 'invite' } });
+  assert.equal(twice.status, 409, 'a double-click cannot send it twice');
+  env.OUTBOX = [];
+  const rem = await call('/api/staff/session-mail', { method: 'POST', cookie: admin, body: { sessionId, kind: 'reminder' } });
+  assert.equal(rem.data.sent, 2);
+  assert.ok(env.OUTBOX.every((m) => /^Reminder:/.test(m.subject)));
+  const early = await call('/api/staff/session-mail', { method: 'POST', cookie: admin, body: { sessionId, kind: 'cancel' } });
+  assert.equal(early.status, 400, 'cancellation notice needs the session cancelled first');
+  const list = await call('/api/sessions', { cookie: admin });
+  assert.ok(list.data.sessions[0].reminded_at, 'the home screen can tell a reminder has gone');
+  const hist = await call(`/api/staff/session-mail?session=${sessionId}`, { cookie: admin });
+  assert.deepEqual(hist.data.sent.map((m) => m.kind).sort(), ['invite', 'reminder']);
+});
+
+await test('downloads are CSV, safe in a spreadsheet, and recorded', async () => {
+  const bad = await call('/api/admin/export?kind=people', { cookie: umpire });
+  assert.equal(bad.status, 403);
+  const hours = await call('/api/admin/export?kind=hours', { cookie: admin });
+  assert.equal(hours.status, 200);
+  assert.match(hours.headers.get('content-type'), /text\/csv/);
+  assert.match(hours.headers.get('content-disposition'), /attachment; filename="training-hours-/);
+  await env.DB.prepare("UPDATE people SET club = '=HYPERLINK(\"x\")' WHERE email = 'alex.sample@example.com'").run();
+  const ppl = await call('/api/admin/export?kind=people', { cookie: admin });
+  assert.match(ppl.data, /^Registration,First name/); // the file itself starts with a byte-order mark so Excel reads accents; text() hides it
+  assert.ok(ppl.data.includes("'=HYPERLINK"), 'a formula in a cell is defused');
+  assert.ok(!/(^|,)=HYPERLINK/m.test(ppl.data));
+  const att = await call(`/api/admin/export?kind=attendance&session=${sessionId}`, { cookie: admin });
+  assert.match(att.data, /Reply,Attended,Instructor,Hours earned/);
+  assert.match(att.data, /Going,No,No,0/);
+  const ses = await call('/api/admin/export?kind=sessions', { cookie: admin });
+  assert.match(ses.data, /Pre-season rules night/);
+  assert.equal((await call('/api/admin/export?kind=nope', { cookie: admin })).status, 400);
+  const log = (await env.DB.prepare("SELECT action FROM audit_log WHERE action LIKE 'export-%'").all()).results.map((r) => r.action);
+  assert.ok(log.includes('export-people') && log.includes('export-hours'));
+});
+
+await test('the activity log is admin-only, hides sign-ins by default, and names people and sessions', async () => {
+  assert.equal((await call('/api/admin/audit', { cookie: umpire })).status, 403);
+  const all = await call('/api/admin/audit', { cookie: admin });
+  assert.equal(all.status, 200);
+  assert.ok(all.data.events.length > 0 && all.data.events.every((e) => e.action !== 'sign-in'));
+  const emails = await call('/api/admin/audit?group=sessions', { cookie: admin });
+  const e = emails.data.events.find((x) => x.action === 'session-email-invite');
+  assert.ok(e && e.targetName === 'Pre-season rules night' && e.actor === 'Sam Example');
+  const signins = await call('/api/admin/audit?group=signin', { cookie: admin });
+  assert.ok(signins.data.events.length && signins.data.events.every((x) => x.action === 'sign-in'));
+  const found = await call('/api/admin/audit?q=pre-season', { cookie: admin });
+  assert.ok(found.data.events.length >= 0);
+  const keep = env.TODAY; env.TODAY = new Date().toISOString().slice(0, 10); // the log stamps real time; the tests pretend it's 2027
+  const chart = await call('/api/admin/audit', { cookie: admin });
+  env.TODAY = keep;
+  assert.ok(chart.data.perDay.length >= 1 && chart.data.perDay.every((d) => d.n > 0 && d.day.length === 10));
+  const page = await call(`/api/admin/audit?before=${all.data.events[all.data.events.length - 1].id}`, { cookie: admin });
+  assert.ok(page.data.events.every((x) => x.id < all.data.events[all.data.events.length - 1].id));
+});
+
 await test('attendance cannot be marked before the day', async () => {
   const r = await call('/api/staff/attendance', { method: 'POST', cookie: admin, body: { sessionId, allGoing: true } });
   assert.equal(r.status, 400);

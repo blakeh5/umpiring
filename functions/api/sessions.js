@@ -13,6 +13,7 @@ export const onRequestGet = handle(async (ctx) => {
     `SELECT s.id, s.title, s.kind, s.level, s.session_date, s.start_time, s.hours, s.venue, s.link, s.notes, s.capacity, s.status,
             (SELECT COUNT(*) FROM rsvps r WHERE r.session_id = s.id AND r.response = 'going') AS going,
             (SELECT COUNT(*) FROM attendance a WHERE a.session_id = s.id) AS attended,
+            (SELECT MAX(m.sent_at) FROM session_mail m WHERE m.session_id = s.id AND m.kind = 'reminder') AS reminded_at,
             (SELECT response FROM rsvps r WHERE r.session_id = s.id AND r.person_id = ?1) AS my_response,
             EXISTS (SELECT 1 FROM attendance a WHERE a.session_id = s.id AND a.person_id = ?1) AS i_attended,
             EXISTS (SELECT 1 FROM session_instructors i WHERE i.session_id = s.id AND i.person_id = ?1) AS i_instruct,
