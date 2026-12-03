@@ -62,3 +62,27 @@ Something not right, or a question? Reply to this email.
 How we look after your details: ${origin}/#/privacy`,
   };
 }
+
+// Several emails at once through Resend's batch endpoint (up to 100 per call, one request).
+// messages: [{ to, subject, text }]. Returns how many were handed to the mail service.
+export async function sendBatch(env, messages) {
+  const list = messages.filter((m) => m && m.to);
+  if (!list.length) return 0;
+  if (env.DEV_MODE === '1') {
+    for (const m of list) { console.log(`[dev] email to ${m.to}: ${m.subject}`); (env.OUTBOX ||= []).push({ to: m.to, subject: m.subject, text: m.text }); }
+    return list.length;
+  }
+  if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
+  let sent = 0;
+  for (let i = 0; i < list.length; i += 100) {
+    const chunk = list.slice(i, i + 100);
+    const res = await fetch('https://api.resend.com/emails/batch', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify(chunk.map((m) => ({ from: env.MAIL_FROM, to: [m.to], subject: m.subject, text: m.text }))),
+    });
+    if (!res.ok) throw new Error(`Email send failed after ${sent}: ${res.status}`);
+    sent += chunk.length;
+  }
+  return sent;
+}

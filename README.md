@@ -62,6 +62,9 @@ Roles: umpire, mentor, assessor, instructor, admin. A roster import can set any 
 | `POST /api/report` | signed in | Report a problem with a lesson or question |
 | `GET/POST /api/admin/pilot` | admin | Pilot dashboard data; open or close the survey |
 | `GET/POST /api/admin/reports` | admin | Problem reports |
+| `GET/POST /api/staff/session-mail` | admin, instructor | Counts and history; email a session invitation, reminder or cancellation notice (one Resend batch call, up to 300 people) |
+| `GET /api/admin/export` | admin (attendance: instructors too) | CSV downloads: `kind=people`, `hours`, `sessions`, `attendance[&session=N]`; formula-safe, each one logged |
+| `GET /api/admin/audit` | admin | Activity log, newest first, filtered by group or text; sign-ins hidden unless asked |
 | `GET /api/health` | anyone | Health check |
 
 ## How exam papers are built
